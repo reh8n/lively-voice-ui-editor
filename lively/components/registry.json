@@ -965,14 +965,27 @@
         "premium"
       ],
       "example": "make the image break into particles when I hover",
-      "phrases": "\\b(particle (?:disintegrat\\w*|scatter\\w*|dissolve\\w*|image|photo)|disintegrat\\w*|(?:break|burst|explode|shatter|dissolve|crumble)s? (?:it |the \\w+ |this |into )?(?:in)?to particles|(?:image|photo|picture) (?:made of|from) particles|particles? (?:scatter|fly) (?:apart|away)|thanos (?:snap|effect))\\b",
+      "phrases": "\\b(particle (?:disintegrat\\w*|scatter\\w*|dissolve\\w*|image|photo|head|model|sculpture)|disintegrat\\w*|(?:break|burst|explode|shatter|dissolve|crumble)s? (?:it |the \\w+ |this |into )?(?:in)?to particles|(?:image|photo|picture|head|model) (?:made (?:of|out of)|from) particles|particles? (?:scatter|fly) (?:apart|away)|thanos (?:snap|effect))\\b",
       "settings": {
-        "--lv-pd-count": "4000",
-        "--lv-pd-radius": "80px",
+        "--lv-pd-radius": "1",
+        "--lv-pd-spin": "1",
         "--lv-pd-auto": "0"
       },
       "source": "reel: \"Particle disintegration\" (described in chat, no capture)",
-      "credits": []
+      "credits": [
+        {
+          "name": "three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "use": "WebGL renderer (loaded as a library, not copied)"
+        },
+        {
+          "name": "Lee Perry-Smith head scan (Infinite Realities)",
+          "url": "https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith",
+          "license": "CC BY 3.0",
+          "use": "the 3D model, resampled into a point cloud (media/head.points)"
+        }
+      ]
     },
     {
       "name": "pixel-tile-reveal",

@@ -511,6 +511,13 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/lively/lively.js') return serveFile(res, path.join(here, 'lively', 'lively.js'));
     if (url.pathname === '/lively/home-link.js') return serveFile(res, path.join(here, 'lively', 'home-link.js'), false);
+    // Third-party libraries some effects load on demand (three.js, matter.js); see lively/vendor/README.md
+    if (url.pathname.startsWith('/lively/vendor/')) {
+      const dir = path.join(here, 'lively', 'vendor');
+      const file = path.join(dir, decodeURIComponent(url.pathname.slice('/lively/vendor/'.length)));
+      if (!file.startsWith(dir + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+      return serveFile(res, file, false).catch(() => notFound(res));
+    }
     if (url.pathname.startsWith('/lively/components/')) {
       const dir = path.join(here, 'lively', 'components');
       const file = path.join(dir, decodeURIComponent(url.pathname.slice('/lively/components/'.length)));
