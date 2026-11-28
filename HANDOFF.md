@@ -22,8 +22,11 @@ Branch: `feat/library-app` (git repo created 2026-11-29; nothing pushed, no remo
 - The DMG was built before this; rebuild with `npm run dist`.
 
 ## Reel effects (other chat)
-- Done: `page-flythrough` (3D page fly-through). Waiting on the user for the next: object-click momentum, particle disintegration, genie scroll, 3D product flip, hyperspace tunnel, click-path reveal, cylinder carousel, agentic build.
-- Known: while the tilt ramps in, scrollHeight grows briefly; Chrome-only check.
+- Done (all in `lively/components/`, all pass apply → remove restores exactly, headless Chrome):
+  `page-flythrough`, `click-momentum`, `particle-disintegrate` (~4000 particles cut from a sharp copy of the photo), `genie-scroll`, `hyperspace-tunnel`, `product-spin` (3D can, label swaps on the hidden back each half turn).
+- Demo photos: `lively/components/media/` (Unsplash via Lorem Picsum, licence in its README). Demos that need motion with no user input use a demo-only var (`--lv-pd-auto`, `--lv-genie-auto`); the tunnel and can drift on their own.
+- Left from the reel: click-path reveal, cylinder carousel, agentic build. Older 60 effects still use coloured boxes in their demos.
+- Known: fly-through grows scrollHeight briefly while tilting in; particle effect needs same-origin images (canvas read); Chrome-only checks.
 
 ## Next steps
 - Add the new effects from the other chat: drop files in `lively/components/`, run `node tools/build-registry.mjs`, they show up in the Library automatically.
