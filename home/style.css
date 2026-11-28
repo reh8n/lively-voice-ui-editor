@@ -234,3 +234,72 @@ main { max-width: 1320px; margin: 0 auto; padding: 36px 28px 120px; outline: 0; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Home ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.home { display: flex; flex-direction: column; align-items: center; padding-top: 2vh; }
+.sign { margin: 0; width: min(860px, 100%); cursor: pointer; }
+.sign svg { width: 100%; height: auto; display: block; overflow: visible; }
+.sign text {
+  font: 400 190px 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+  fill: var(--text);
+  stroke: var(--accent-2); stroke-width: 1.4px; stroke-linejoin: round;
+  stroke-dasharray: 2600; stroke-dashoffset: 2600;
+}
+.sign tspan { fill-opacity: 0; stroke-dashoffset: 2600; }
+.sign .swash { fill: none; stroke: var(--accent); stroke-width: 5px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 10px rgba(139,108,255,.7)); }
+/* Each letter is traced with the pen, then the ink floods in, one after another */
+.sign.go tspan { animation: lv-write 1.05s cubic-bezier(.55,.1,.35,1) calc(var(--i) * .3s) forwards, lv-ink .55s ease-out calc(var(--i) * .3s + .7s) forwards; }
+.sign.go .swash { animation: lv-swash .8s cubic-bezier(.6,.05,.3,1) 2.05s forwards; }
+@keyframes lv-write { to { stroke-dashoffset: 0; } }
+@keyframes lv-ink { to { fill-opacity: 1; stroke-opacity: .35; } }
+@keyframes lv-swash { to { stroke-dashoffset: 0; } }
+
+.home-tag { margin: -6px 0 44px; color: var(--muted); font-size: 19px; letter-spacing: -.01em; opacity: 0; animation: lv-rise .7s ease-out 2.5s forwards; }
+@keyframes lv-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; max-width: 1080px; }
+.door {
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 22px 24px; min-height: 210px;
+  text-decoration: none; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); overflow: hidden;
+  opacity: 0; animation: lv-rise .6s ease-out calc(2.7s + var(--d) * .1s) forwards;
+  transition: border-color .2s, transform .25s cubic-bezier(.2,.8,.2,1), background .2s;
+}
+.door:hover { border-color: var(--line-2); background: var(--panel-2); transform: translateY(-3px); }
+.door-art { position: relative; height: 84px; margin-bottom: 10px; }
+.door-art i { position: absolute; border-radius: 12px; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.door.fx .door-art i { width: 46px; height: 46px; top: 18px; background: #8b6cff; }
+.door.fx .door-art i:nth-child(1) { left: 0; }
+.door.fx .door-art i:nth-child(2) { left: 56px; background: #ff7ab6; border-radius: 50%; }
+.door.fx .door-art i:nth-child(3) { left: 112px; background: #22d3ee; transform: rotate(12deg); }
+.door.fx:hover .door-art i:nth-child(1) { transform: translateY(-8px); }
+.door.fx:hover .door-art i:nth-child(2) { transform: scale(1.15); }
+.door.fx:hover .door-art i:nth-child(3) { transform: rotate(-18deg); }
+.door.ds .door-art i { width: 120px; height: 62px; left: 0; top: 10px; border: 1px solid var(--line-2); background: var(--bg-2); }
+.door.ds .door-art i:nth-child(2) { left: 22px; top: 18px; background: linear-gradient(135deg, #3b2f7a, #8b6cff); border: 0; }
+.door.ds .door-art i:nth-child(3) { left: 44px; top: 26px; background: rgba(255,255,255,.12); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.25); }
+.door.ds:hover .door-art i:nth-child(2) { transform: translate(10px, -4px); }
+.door.ds:hover .door-art i:nth-child(3) { transform: translate(22px, -8px); }
+.door.lb .door-art i { width: 64px; height: 64px; left: 4px; top: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b29dff, #8b6cff 60%, #5a3fd6); box-shadow: 0 0 30px rgba(139,108,255,.55); }
+.door.lb .door-art i:nth-child(2), .door.lb .door-art i:nth-child(3) { background: none; box-shadow: none; border: 2px solid rgba(139,108,255,.5); animation: lv-ring 2.4s ease-out infinite; }
+.door.lb .door-art i:nth-child(3) { animation-delay: 1.2s; }
+@keyframes lv-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(2); opacity: 0; } }
+.door-title { font-size: 19px; font-weight: 650; letter-spacing: -.015em; display: flex; align-items: center; gap: 8px; }
+.door-title .count { font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--line-2); border-radius: 99px; padding: 0 8px; }
+.door-text { color: var(--muted); max-width: 30ch; }
+.door-go { position: absolute; right: 18px; top: 20px; color: var(--faint); transform: rotate(180deg); transition: color .2s, translate .25s; }
+.door:hover .door-go { color: var(--text); translate: 3px 0; }
+
+.newest { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; width: 100%; max-width: 1080px; margin-top: 26px; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); opacity: 0; animation: lv-rise .6s ease-out 3.1s forwards; }
+.newest .frame { border-radius: 0; height: 320px; }
+.newest-body { padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.newest-body h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+.newest-body .card-actions { margin-top: 12px; }
+
+@media (max-width: 860px) { .doors, .newest { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .sign tspan, .sign.go tspan { animation: none; fill-opacity: 1; stroke-dashoffset: 0; stroke-opacity: .35; }
+  .sign .swash, .sign.go .swash { animation: none; stroke-dashoffset: 0; }
+  .home-tag, .door, .newest { animation: none; opacity: 1; }
+  .door.lb .door-art i { animation: none; }
+}

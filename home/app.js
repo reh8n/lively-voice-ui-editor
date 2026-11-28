@@ -364,18 +364,76 @@ function renderSystem(slug) {
   observeFrames();
 }
 
+// Home: the name writes itself in script, then the three ways in
+function renderHome() {
+  const newest = state.effects.find((e) => e.name === 'page-flythrough') || state.effects[state.effects.length - 1];
+  const doors = [
+    { href: '#/effects', cls: 'fx', title: 'Effects', n: state.effects.length, text: 'Animated effects running live. Copy the code or say the phrase.' },
+    { href: '#/designs', cls: 'ds', title: 'Design systems', n: state.systems.length, text: 'Full styles with tokens and components, ready to drop in.' },
+    { href: '/new.html', cls: 'lb', title: 'Live build', n: null, text: 'Start from an empty page and build it by talking.' },
+  ];
+  view.innerHTML = `
+    <section class="home">
+      <h1 class="sign" title="Write it again">
+        <span class="sr">Lively</span>
+        <svg viewBox="0 0 900 290" aria-hidden="true" focusable="false">
+          <text x="450" y="196" text-anchor="middle">${[...'Lively'].map((c, i) => `<tspan style="--i:${i}">${c}</tspan>`).join('')}</text>
+          <path class="swash" pathLength="1" d=""/>
+        </svg>
+      </h1>
+      <p class="home-tag">Talk to your interface. Watch it change.</p>
+      <nav class="doors" aria-label="Start here">
+        ${doors.map((d, i) => `
+          <a class="door ${d.cls}" href="${d.href}" style="--d:${i}">
+            <span class="door-art" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="door-title">${d.title}${d.n != null ? ` <span class="count">${d.n}</span>` : ''}</span>
+            <span class="door-text">${d.text}</span>
+            <span class="door-go" aria-hidden="true">${ICON.back}</span>
+          </a>`).join('')}
+      </nav>
+      ${newest ? `
+      <article class="newest">
+        ${frame({ src: `/hub/fx.html?name=${encodeURIComponent(newest.name)}`, title: `${newest.label} preview`, cls: 'fx' })}
+        <div class="newest-body">
+          <p class="eyebrow">Newest effect</p>
+          <h2>${esc(newest.label)}</h2>
+          <p class="say">Say <q>${esc(newest.example)}</q></p>
+          <div class="card-actions">
+            <button class="btn primary" data-copy-fx="${newest.name}">${ICON.copy} Copy code</button>
+            <a class="btn" href="#/effects">${ICON.grid} All effects</a>
+          </div>
+        </div>
+      </article>` : ''}
+    </section>`;
+  const sign = $('.sign', view);
+  sign.addEventListener('click', () => { sign.classList.remove('go'); void sign.offsetWidth; sign.classList.add('go'); });
+  // Lay the swash under the word once the script font has loaded, then start writing
+  document.fonts.ready.then(() => {
+    const text = $('text', sign), b = text.getBBox();
+    const y = b.y + b.height * 0.9, x0 = b.x + b.width * 0.1, x1 = b.x + b.width * 0.9;
+    $('.swash', sign).setAttribute('d', `M${x0} ${y} C ${x0 + (x1 - x0) * 0.3} ${y - 26}, ${x0 + (x1 - x0) * 0.72} ${y - 30}, ${x1} ${y - 10} S ${x1 + 14} ${y + 8}, ${x1 - 22} ${y + 12}`);
+    sign.classList.add('go');
+  });
+  observeFrames();
+}
+
 // ---------------------------------------------------------------------------
 // Routing + events
+
+const isHome = () => { const page = location.hash.split('/')[1]; return !page || page === 'home'; };
 
 function route() {
   for (const f of view.querySelectorAll('iframe')) io.unobserve(f);
   const [, page, arg] = location.hash.split('/');
-  const tab = page === 'design' || page === 'designs' ? 'designs' : 'effects';
+  const tab = !page || page === 'home' ? 'home' : page === 'design' || page === 'designs' ? 'designs' : 'effects';
+  document.body.dataset.page = tab;
   for (const a of document.querySelectorAll('.tabs a')) {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  if (page === 'design' && arg) renderSystem(decodeURIComponent(arg));
+  delete view.dataset.system;
+  if (tab === 'home') renderHome();
+  else if (page === 'design' && arg) renderSystem(decodeURIComponent(arg));
   else if (tab === 'designs') renderDesigns();
   else renderEffects();
 }
@@ -408,7 +466,11 @@ const q = $('#q');
 let qT;
 q.addEventListener('input', () => {
   clearTimeout(qT);
-  qT = setTimeout(() => { state.q = q.value.trim().toLowerCase(); route(); }, 120);
+  qT = setTimeout(() => {
+    state.q = q.value.trim().toLowerCase();
+    // Searching from home shows the matching effects
+    if (state.q && isHome()) location.hash = '#/effects'; else route();
+  }, 120);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }

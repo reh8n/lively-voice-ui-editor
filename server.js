@@ -347,16 +347,26 @@ async function readJson(req) {
   return JSON.parse(raw || '{}');
 }
 
+// Not found, with a way home instead of a dead end
+const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Not found · Lively</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#09090d;color:#ededf5;font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif}main{text-align:center}h1{font:400 64px 'Snell Roundhand','Brush Script MT',cursive;margin:0}p{color:#9797ad}a{display:inline-block;margin-top:10px;color:#09090d;background:#ededf5;text-decoration:none;padding:9px 16px;border-radius:9px;font-weight:600}</style></head><body><main><h1>Nothing here</h1><p>This page doesn't exist.</p><a href="/hub/#/">Back to home</a></main></body></html>`;
+const notFound = (res) => send(res, 404, NOT_FOUND, 'text/html; charset=utf-8');
+
 function send(res, status, data, type = 'application/json') {
   res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
   res.end(type === 'application/json' ? JSON.stringify(data) : data);
 }
 
-async function serveFile(res, file, inject = true) {
+async function serveFile(res, file, inject = true, homeLink = false) {
   let data = await fs.readFile(file);
   const ext = path.extname(file);
   if (inject && ext === '.html' && !data.includes('lively/lively.js')) {
     data = Buffer.from(String(data).replace(/<\/body>/i, '  <script src="/lively/lively.js"></script>\n</body>'));
+  }
+  // Every page opened outside the Library gets a way back home. Only on real page loads, so
+  // fetched source (the Library's Copy code) and iframe previews stay untouched.
+  if (homeLink && ext === '.html' && !file.startsWith(path.join(here, 'home') + path.sep) && !data.includes('lively/home-link.js')) {
+    const tag = '<script src="/lively/home-link.js" defer></script>';
+    data = Buffer.from(/<\/body>/i.test(String(data)) ? String(data).replace(/<\/body>/i, `  ${tag}\n</body>`) : String(data) + tag);
   }
   send(res, 200, data, TYPES[ext] || 'application/octet-stream');
 }
@@ -431,6 +441,7 @@ const STATIC = { '/hub/': path.join(here, 'home'), '/designs/': path.join(here, 
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  const page = req.headers['sec-fetch-dest'] === 'document';
   // Let lively.js on another local dev server (Vite, Next…) talk to this one
   if (url.pathname.startsWith('/lively/') && localOrigin(req.headers.origin) && req.headers.origin) {
     res.setHeader('access-control-allow-origin', req.headers.origin);
@@ -456,9 +467,9 @@ const server = http.createServer(async (req, res) => {
       const file = path.join(dir, decodeURIComponent(url.pathname.slice(prefix.length)));
       if (file !== dir && !file.startsWith(dir + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
       const stat = await fs.stat(file).catch(() => null);
-      if (stat?.isDirectory()) return serveFile(res, path.join(file, 'index.html'), false).catch(() => send(res, 404, 'Not found', 'text/plain'));
-      if (stat) return serveFile(res, file, false);
-      return send(res, 404, 'Not found', 'text/plain');
+      if (stat?.isDirectory()) return serveFile(res, path.join(file, 'index.html'), false, page).catch(() => notFound(res));
+      if (stat) return serveFile(res, file, false, page);
+      return notFound(res);
     }
     if (url.pathname === '/hub') { res.writeHead(302, { location: '/hub/' }); return res.end(); }
     if (req.method === 'POST' && url.pathname === '/lively/intent') {
@@ -499,19 +510,20 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
     if (url.pathname === '/lively/lively.js') return serveFile(res, path.join(here, 'lively', 'lively.js'));
+    if (url.pathname === '/lively/home-link.js') return serveFile(res, path.join(here, 'lively', 'home-link.js'), false);
     if (url.pathname.startsWith('/lively/components/')) {
       const dir = path.join(here, 'lively', 'components');
       const file = path.join(dir, decodeURIComponent(url.pathname.slice('/lively/components/'.length)));
       if (!file.startsWith(dir + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
-      return serveFile(res, file).catch(() => send(res, 404, 'Not found', 'text/plain'));
+      return serveFile(res, file).catch(() => notFound(res));
     }
 
     const file = path.join(SITE, decodeURIComponent(url.pathname));
     if (!file.startsWith(SITE)) return send(res, 403, 'Forbidden', 'text/plain');
     const stat = await fs.stat(file).catch(() => null);
-    if (stat?.isDirectory()) return serveFile(res, path.join(file, 'index.html'));
-    if (stat) return serveFile(res, file);
-    send(res, 404, 'Not found', 'text/plain');
+    if (stat?.isDirectory()) return serveFile(res, path.join(file, 'index.html'), true, page);
+    if (stat) return serveFile(res, file, true, page);
+    notFound(res);
   } catch (error) {
     send(res, 500, String(error.message), 'text/plain');
   }

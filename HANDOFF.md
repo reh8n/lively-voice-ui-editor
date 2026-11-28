@@ -14,8 +14,16 @@ Branch: `feat/library-app` (git repo created 2026-11-29; nothing pushed, no remo
 - Microphone in the packaged app (needs a real key and a person talking).
 - Intel build (arm64 only). The app is not notarized, so on first launch: right-click → Open.
 
-## In progress elsewhere
-Another session was editing `home/app.js`, `home/index.html`, `home/style.css`, `server.js`, `electron/main.cjs` and added `lively/home-link.js` (a Home page and "Home" links) at the time of this handoff. Those edits are NOT committed here and NOT in the DMG.
+## Home screen + no dead ends (committed)
+- `/hub/` opens on a **Home** route (`#/`): "Lively" writes itself letter by letter in Snell Roundhand (SVG text, per-letter stroke trace then ink fill, then a drawn swash; click it to write again), then doors to Effects, Design systems, Live build, and the newest effect. Brand and a Home tab go back to it; searching from Home jumps to Effects.
+- Every page the server serves outside `/hub/` gets a "Home" pill (`lively/home-link.js`, injected only on real page loads via `Sec-Fetch-Dest: document`, so Copy code and iframe previews are untouched; hidden in Electron).
+- Desktop app: strip now says "← Home" and also shows on design previews (they open in new windows); Go menu has Home ⌘0, Effects ⌘1.
+- 404s are an HTML page with "Back to home".
+- The DMG was built before this; rebuild with `npm run dist`.
+
+## Reel effects (other chat)
+- Done: `page-flythrough` (3D page fly-through). Waiting on the user for the next: object-click momentum, particle disintegration, genie scroll, 3D product flip, hyperspace tunnel, click-path reveal, cylinder carousel, agentic build.
+- Known: while the tilt ramps in, scrollHeight grows briefly; Chrome-only check.
 
 ## Next steps
 - Add the new effects from the other chat: drop files in `lively/components/`, run `node tools/build-registry.mjs`, they show up in the Library automatically.

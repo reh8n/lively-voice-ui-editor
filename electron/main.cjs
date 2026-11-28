@@ -29,14 +29,14 @@ function startServer() {
   });
 }
 
-const isLibrary = (url) => { try { return /^\/(hub|designs)\b/.test(new URL(url).pathname); } catch { return false; } };
+const isLibrary = (url) => { try { return /^\/hub\b/.test(new URL(url).pathname); } catch { return false; } };
 
-// Outside the Library, add a draggable strip with a way back, clear of the traffic lights
+// Outside the Library (including design previews), add a draggable strip with a way home, clear of the traffic lights
 const BACK_BAR = `(() => {
   if (document.getElementById('lively-app-bar')) return;
   const bar = document.createElement('div');
   bar.id = 'lively-app-bar';
-  bar.innerHTML = '<a href="/hub/">&#8592; Library</a>';
+  bar.innerHTML = '<a href="/hub/#/">&#8592; Home</a>';
   const s = bar.style;
   Object.assign(s, { position: 'fixed', top: '0', left: '0', right: '0', height: '30px', zIndex: '2147483646', webkitAppRegion: 'drag', pointerEvents: 'none' });
   const a = bar.firstChild;
@@ -90,7 +90,8 @@ function buildMenu() {
     {
       label: 'Go',
       submenu: [
-        { label: 'Library', accelerator: 'CmdOrCtrl+1', click: go('/hub/#/effects') },
+        { label: 'Home', accelerator: 'CmdOrCtrl+0', click: go('/hub/#/') },
+        { label: 'Effects', accelerator: 'CmdOrCtrl+1', click: go('/hub/#/effects') },
         { label: 'Design systems', accelerator: 'CmdOrCtrl+2', click: go('/hub/#/designs') },
         { label: 'Live build', accelerator: 'CmdOrCtrl+B', click: go('/new.html') },
         { label: 'Live build demo page', click: go('/') },
