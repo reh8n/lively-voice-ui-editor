@@ -946,10 +946,10 @@
       "example": "add a 3d fly-through as I scroll",
       "phrases": "\\b(3[- ]?d (?:page )?fly[- ]?(?:through|thru|over)|fly[- ]?(?:through|thru)s?|fly (?:through|over) (?:the |this |my )?(?:page|site|content)|(?:page|site|it) (?:falls?|tips?|tilts?|drops?) back(?:wards)?(?: into (?:a )?3[- ]?d(?: world| space)?)?|(?:fall|tip|tilt|drop)s? back(?:wards)? into (?:a )?3[- ]?d(?: world| space)?|3[- ]?d (?:scroll(?:ing)? )?(?:world|flight|floor) (?:as|when|while) (?:i |you )?scroll\\w*)\\b",
       "settings": {
-        "--lv-fly-tilt": "56deg",
-        "--lv-fly-depth": "90px",
-        "--lv-fly-perspective": "1100px",
-        "--lv-fly-stand": "0.22"
+        "--lv-fly-tilt": "62deg",
+        "--lv-fly-depth": "120px",
+        "--lv-fly-perspective": "900px",
+        "--lv-fly-grid": "1"
       },
       "source": "reel: \"3D page fly-through\" (described in chat, no capture)",
       "credits": []
