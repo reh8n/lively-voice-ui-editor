@@ -50,7 +50,8 @@
       "category": "public.app-category.developer-tools",
       "icon": "build/icon.png",
       "minimumSystemVersion": "14.0",
-      "identity": null,
+      "identity": "-",
+      "hardenedRuntime": false,
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Lively listens while you hold the talk key so you can describe changes by voice."
       }
