@@ -554,9 +554,10 @@
         "bold"
       ],
       "example": "add a genie pinch when I scroll",
-      "phrases": "\\b(genie(?: effect| scroll\\w*| pinch\\w*)?|(?:cards?|items?|tiles?|it|them) (?:pinch|squeeze|suck)\\w* (?:in )?(?:like a genie|when|as|while) ?(?:i |you )?(?:scroll\\w*)?|pinch(?:es|ing)? (?:on|when|as|while) (?:i |you )?scroll\\w*|mac(?:os)? minimi[sz]e (?:effect|animation))\\b",
+      "phrases": "\\b(genie(?: effect| scroll\\w*| pinch\\w*)?|(?:cards?|items?|tiles?|it|them) (?:pinch|squeeze|suck)\\w* (?:in )?(?:like a genie|when|as|while) ?(?:i |you )?(?:scroll\\w*)?|pinch(?:es|ing)? (?:on|when|as|while) (?:i |you )?scroll\\w*|mac(?:os)? minimi[sz]e (?:effect|animation)|suck(?:ed)? (?:in)?to a point)\\b",
       "settings": {
-        "--lv-genie-pinch": "0.42",
+        "--lv-genie-zone": "0.24",
+        "--lv-genie-dock": "0.06",
         "--lv-genie-auto": "0"
       },
       "source": "reel: \"Genie scroll\" (described in chat, no capture)",
