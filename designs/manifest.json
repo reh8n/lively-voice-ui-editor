@@ -1,0 +1,847 @@
+{
+  "generatedBy": "tools/build-designs.mjs",
+  "systems": [
+    {
+      "slug": "liquid-glass",
+      "name": "Liquid Glass",
+      "tagline": "Thick, curved glass panes over the Earth that merge like water.",
+      "description": "Liquid Glass is a material, not a colour scheme: every surface is a thick, curved pane that bends the world behind it. The world, here, is the Earth on deep space.",
+      "readme": "liquid-glass/README.md",
+      "preview": "liquid-glass/index.html",
+      "previewHead": null,
+      "zip": "_zips/liquid-glass.zip",
+      "setup": [
+        "liquid-glass/tokens.css",
+        "liquid-glass/components/bundle.css",
+        "liquid-glass/components/bundle.js",
+        "liquid-glass/HOW-TO-USE.md"
+      ],
+      "components": [
+        {
+          "name": "Cover",
+          "preview": "liquid-glass/components/Cover/preview.html",
+          "group": null,
+          "subtitle": null,
+          "height": 320,
+          "files": [
+            "liquid-glass/components/Cover/preview.html"
+          ]
+        },
+        {
+          "name": "GlassBox",
+          "preview": "liquid-glass/components/GlassBox/preview.html",
+          "group": "Surfaces",
+          "subtitle": "One piece of glass: drag boxes together to merge, pull apart to neck and split, resize from the corner",
+          "height": 600,
+          "files": [
+            "liquid-glass/components/GlassBox/preview.html",
+            "liquid-glass/components/GlassBox/README.md"
+          ]
+        },
+        {
+          "name": "GlassButton",
+          "preview": "liquid-glass/components/GlassButton/preview.html",
+          "group": "Actions",
+          "subtitle": "Press and release: they squash like a drop and bounce back",
+          "height": 260,
+          "files": [
+            "liquid-glass/components/GlassButton/preview.html",
+            "liquid-glass/components/GlassButton/README.md"
+          ]
+        },
+        {
+          "name": "GlassCard",
+          "preview": "liquid-glass/components/GlassCard/preview.html",
+          "group": "Surfaces",
+          "subtitle": "Drag the card across the globe",
+          "height": 560,
+          "files": [
+            "liquid-glass/components/GlassCard/preview.html",
+            "liquid-glass/components/GlassCard/README.md"
+          ]
+        },
+        {
+          "name": "GlassSlider",
+          "preview": "liquid-glass/components/GlassSlider/preview.html",
+          "group": "Inputs",
+          "subtitle": "Drag fast, or past either end: the droplet stretches and bounces",
+          "height": 300,
+          "files": [
+            "liquid-glass/components/GlassSlider/preview.html",
+            "liquid-glass/components/GlassSlider/README.md"
+          ]
+        },
+        {
+          "name": "LiquidToolbar",
+          "preview": "liquid-glass/components/LiquidToolbar/preview.html",
+          "group": "Actions",
+          "subtitle": "Drag a button up out of the bar: it necks off into its own droplet. Drop it near the bar to flow back in.",
+          "height": 420,
+          "files": [
+            "liquid-glass/components/LiquidToolbar/preview.html",
+            "liquid-glass/components/LiquidToolbar/README.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "retro",
+      "name": "Retro",
+      "tagline": "Pixel-art UI kit: notched borders, arcade colours, 8-bit type.",
+      "description": "A pixel-art UI kit for playful websites: pages that feel like an 8-bit game menu but still behave like a modern site. Inspired by RetroUI (pixel-styled React components with a Minecraft-style font and a cream-and-plum palette). This is an original system in that spirit, not a copy of its code or assets.",
+      "readme": "retro/README.md",
+      "preview": "retro/example.html",
+      "previewHead": "<link rel=\"stylesheet\" href=\"/designs/retro/tokens.css\"><link rel=\"stylesheet\" href=\"/designs/retro/components/bundle.css\"><script src=\"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js\"></script><script src=\"https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js\"></script><script src=\"/designs/retro/components/bundle.js\"></script><style>body{margin:0;padding:24px;background:var(--surface,#fff6e0)}.rt-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}</style>",
+      "zip": "_zips/retro-design-system.zip",
+      "setup": [
+        "retro/tokens.css",
+        "retro/components/bundle.css",
+        "retro/components/bundle.js",
+        "retro/HOW-TO-USE.md"
+      ],
+      "components": [
+        {
+          "name": "Accordion",
+          "preview": "retro/components/Accordion/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 380,
+          "files": [
+            "retro/components/Accordion/README.md",
+            "retro/components/Accordion/preview.html"
+          ]
+        },
+        {
+          "name": "Animate",
+          "preview": "retro/components/Animate/preview.html",
+          "wrap": true,
+          "group": "Motion",
+          "subtitle": null,
+          "height": 360,
+          "files": [
+            "retro/components/Animate/README.md",
+            "retro/components/Animate/preview.html"
+          ]
+        },
+        {
+          "name": "Badge",
+          "preview": "retro/components/Badge/preview.html",
+          "wrap": true,
+          "group": "Status",
+          "subtitle": null,
+          "height": 96,
+          "files": [
+            "retro/components/Badge/README.md",
+            "retro/components/Badge/preview.html"
+          ]
+        },
+        {
+          "name": "Bubble",
+          "preview": "retro/components/Bubble/preview.html",
+          "wrap": true,
+          "group": "Containers",
+          "subtitle": null,
+          "height": 240,
+          "files": [
+            "retro/components/Bubble/README.md",
+            "retro/components/Bubble/preview.html"
+          ]
+        },
+        {
+          "name": "Button",
+          "preview": "retro/components/Button/preview.html",
+          "wrap": true,
+          "group": "Actions",
+          "subtitle": null,
+          "height": 120,
+          "files": [
+            "retro/components/Button/README.md",
+            "retro/components/Button/preview.html"
+          ]
+        },
+        {
+          "name": "Card",
+          "preview": "retro/components/Card/preview.html",
+          "wrap": true,
+          "group": "Containers",
+          "subtitle": null,
+          "height": 220,
+          "files": [
+            "retro/components/Card/README.md",
+            "retro/components/Card/preview.html"
+          ]
+        },
+        {
+          "name": "FeatureCard",
+          "preview": "retro/components/FeatureCard/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 260,
+          "files": [
+            "retro/components/FeatureCard/README.md",
+            "retro/components/FeatureCard/preview.html"
+          ]
+        },
+        {
+          "name": "Footer",
+          "preview": "retro/components/Footer/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 320,
+          "files": [
+            "retro/components/Footer/README.md",
+            "retro/components/Footer/preview.html"
+          ]
+        },
+        {
+          "name": "Hero",
+          "preview": "retro/components/Hero/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 460,
+          "files": [
+            "retro/components/Hero/README.md",
+            "retro/components/Hero/preview.html"
+          ]
+        },
+        {
+          "name": "Input",
+          "preview": "retro/components/Input/preview.html",
+          "wrap": true,
+          "group": "Forms",
+          "subtitle": null,
+          "height": 260,
+          "files": [
+            "retro/components/Input/README.md",
+            "retro/components/Input/preview.html"
+          ]
+        },
+        {
+          "name": "Loader",
+          "preview": "retro/components/Loader/preview.html",
+          "wrap": true,
+          "group": "Motion",
+          "subtitle": null,
+          "height": 100,
+          "files": [
+            "retro/components/Loader/README.md",
+            "retro/components/Loader/preview.html"
+          ]
+        },
+        {
+          "name": "Modal",
+          "preview": "retro/components/Modal/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 340,
+          "files": [
+            "retro/components/Modal/README.md",
+            "retro/components/Modal/preview.html"
+          ]
+        },
+        {
+          "name": "Navbar",
+          "preview": "retro/components/Navbar/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 96,
+          "files": [
+            "retro/components/Navbar/README.md",
+            "retro/components/Navbar/preview.html"
+          ]
+        },
+        {
+          "name": "PricingCard",
+          "preview": "retro/components/PricingCard/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 480,
+          "files": [
+            "retro/components/PricingCard/README.md",
+            "retro/components/PricingCard/preview.html"
+          ]
+        },
+        {
+          "name": "ProgressBar",
+          "preview": "retro/components/ProgressBar/preview.html",
+          "wrap": true,
+          "group": "Status",
+          "subtitle": null,
+          "height": 200,
+          "files": [
+            "retro/components/ProgressBar/README.md",
+            "retro/components/ProgressBar/preview.html"
+          ]
+        },
+        {
+          "name": "Section",
+          "preview": "retro/components/Section/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 460,
+          "files": [
+            "retro/components/Section/README.md",
+            "retro/components/Section/preview.html"
+          ]
+        },
+        {
+          "name": "Toast",
+          "preview": "retro/components/Toast/preview.html",
+          "wrap": true,
+          "group": "Website",
+          "subtitle": null,
+          "height": 300,
+          "files": [
+            "retro/components/Toast/README.md",
+            "retro/components/Toast/preview.html"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "folio-eink",
+      "name": "Folio E-Ink",
+      "tagline": "Calm, paper-like interfaces with e-ink refresh and page turns.",
+      "description": "Use it for reading apps, e-reader interfaces, note-taking and journaling tools, study apps, documentation sites, or any product that should feel like writing on electronic paper instead of browsing a website.",
+      "readme": "folio-eink/README.md",
+      "preview": "folio-eink/index.html",
+      "previewHead": null,
+      "zip": "_zips/folio-eink-design-system-v1.0.0.zip",
+      "setup": [
+        "folio-eink/dist/folio.css",
+        "folio-eink/dist/folio.js",
+        "folio-eink/dist/tokens.css"
+      ],
+      "components": [
+        {
+          "name": "Annotation",
+          "preview": "folio-eink/demo/components/Annotation.html",
+          "files": [
+            "folio-eink/docs/components/Annotation.md",
+            "folio-eink/demo/components/Annotation.html"
+          ]
+        },
+        {
+          "name": "Button",
+          "preview": "folio-eink/demo/components/Button.html",
+          "files": [
+            "folio-eink/docs/components/Button.md",
+            "folio-eink/demo/components/Button.html"
+          ]
+        },
+        {
+          "name": "Card",
+          "preview": "folio-eink/demo/components/Card.html",
+          "files": [
+            "folio-eink/docs/components/Card.md",
+            "folio-eink/demo/components/Card.html"
+          ]
+        },
+        {
+          "name": "Checkbox",
+          "preview": "folio-eink/demo/components/Checkbox.html",
+          "files": [
+            "folio-eink/docs/components/Checkbox.md",
+            "folio-eink/demo/components/Checkbox.html"
+          ]
+        },
+        {
+          "name": "Cover",
+          "preview": "folio-eink/demo/components/Cover.html",
+          "files": [
+            "folio-eink/demo/components/Cover.html"
+          ]
+        },
+        {
+          "name": "Dialog",
+          "preview": "folio-eink/demo/components/Dialog.html",
+          "files": [
+            "folio-eink/docs/components/Dialog.md",
+            "folio-eink/demo/components/Dialog.html"
+          ]
+        },
+        {
+          "name": "Haptics",
+          "preview": "folio-eink/demo/components/Haptics.html",
+          "files": [
+            "folio-eink/docs/components/Haptics.md",
+            "folio-eink/demo/components/Haptics.html"
+          ]
+        },
+        {
+          "name": "Motion",
+          "preview": "folio-eink/demo/components/Motion.html",
+          "files": [
+            "folio-eink/docs/components/Motion.md",
+            "folio-eink/demo/components/Motion.html"
+          ]
+        },
+        {
+          "name": "Reader",
+          "preview": "folio-eink/demo/components/Reader.html",
+          "files": [
+            "folio-eink/docs/components/Reader.md",
+            "folio-eink/demo/components/Reader.html"
+          ]
+        },
+        {
+          "name": "ReadingProgress",
+          "preview": "folio-eink/demo/components/ReadingProgress.html",
+          "files": [
+            "folio-eink/docs/components/ReadingProgress.md",
+            "folio-eink/demo/components/ReadingProgress.html"
+          ]
+        },
+        {
+          "name": "RuledArea",
+          "preview": "folio-eink/demo/components/RuledArea.html",
+          "files": [
+            "folio-eink/docs/components/RuledArea.md",
+            "folio-eink/demo/components/RuledArea.html"
+          ]
+        },
+        {
+          "name": "Scribble",
+          "preview": "folio-eink/demo/components/Scribble.html",
+          "files": [
+            "folio-eink/docs/components/Scribble.md",
+            "folio-eink/demo/components/Scribble.html"
+          ]
+        },
+        {
+          "name": "SearchField",
+          "preview": "folio-eink/demo/components/SearchField.html",
+          "files": [
+            "folio-eink/docs/components/SearchField.md",
+            "folio-eink/demo/components/SearchField.html"
+          ]
+        },
+        {
+          "name": "SideIndex",
+          "preview": "folio-eink/demo/components/SideIndex.html",
+          "files": [
+            "folio-eink/docs/components/SideIndex.md",
+            "folio-eink/demo/components/SideIndex.html"
+          ]
+        },
+        {
+          "name": "Slip",
+          "preview": "folio-eink/demo/components/Slip.html",
+          "files": [
+            "folio-eink/docs/components/Slip.md",
+            "folio-eink/demo/components/Slip.html"
+          ]
+        },
+        {
+          "name": "Tabs",
+          "preview": "folio-eink/demo/components/Tabs.html",
+          "files": [
+            "folio-eink/docs/components/Tabs.md",
+            "folio-eink/demo/components/Tabs.html"
+          ]
+        },
+        {
+          "name": "Tag",
+          "preview": "folio-eink/demo/components/Tag.html",
+          "files": [
+            "folio-eink/docs/components/Tag.md",
+            "folio-eink/demo/components/Tag.html"
+          ]
+        },
+        {
+          "name": "TextField",
+          "preview": "folio-eink/demo/components/TextField.html",
+          "files": [
+            "folio-eink/docs/components/TextField.md",
+            "folio-eink/demo/components/TextField.html"
+          ]
+        },
+        {
+          "name": "Toggle",
+          "preview": "folio-eink/demo/components/Toggle.html",
+          "files": [
+            "folio-eink/docs/components/Toggle.md",
+            "folio-eink/demo/components/Toggle.html"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vector-research",
+      "name": "Vector Research",
+      "tagline": "Blueprint-grid research dashboard: mono type, hand-drawn panels.",
+      "description": "Design system for an internal AI market-prediction research platform: a data-collection tool that ingests YouTube commentary about companies, transcribes it, runs AI extraction to pull structured facts (outcome, ROI, causes, timeframe, confidence), and exposes the labeled dataset to a downstream trading model via /expo",
+      "readme": "vector-research/readme.md",
+      "preview": "vector-research/ui_kits/research-platform/index.html",
+      "previewHead": null,
+      "zip": "_zips/Vector Research Design System.zip",
+      "setup": [
+        "vector-research/styles.css",
+        "vector-research/tokens/colors.css",
+        "vector-research/tokens/typography.css",
+        "vector-research/tokens/spacing.css",
+        "vector-research/tokens/effects.css",
+        "vector-research/tokens/motion.css",
+        "vector-research/tokens/fonts.css"
+      ],
+      "components": [
+        {
+          "name": "ChatBubble",
+          "group": "assistant",
+          "preview": "vector-research/components/assistant/assistant.card.html",
+          "files": [
+            "vector-research/components/assistant/ChatBubble.jsx",
+            "vector-research/components/assistant/ChatBubble.d.ts",
+            "vector-research/components/assistant/ChatBubble.prompt.md"
+          ]
+        },
+        {
+          "name": "PromptInput",
+          "group": "assistant",
+          "preview": "vector-research/components/assistant/assistant.card.html",
+          "files": [
+            "vector-research/components/assistant/PromptInput.jsx",
+            "vector-research/components/assistant/PromptInput.d.ts",
+            "vector-research/components/assistant/PromptInput.prompt.md"
+          ]
+        },
+        {
+          "name": "SuggestionChip",
+          "group": "assistant",
+          "preview": "vector-research/components/assistant/assistant.card.html",
+          "files": [
+            "vector-research/components/assistant/SuggestionChip.jsx",
+            "vector-research/components/assistant/SuggestionChip.d.ts",
+            "vector-research/components/assistant/SuggestionChip.prompt.md"
+          ]
+        },
+        {
+          "name": "Toast",
+          "group": "assistant",
+          "preview": "vector-research/components/assistant/assistant.card.html",
+          "files": [
+            "vector-research/components/assistant/Toast.jsx",
+            "vector-research/components/assistant/Toast.d.ts",
+            "vector-research/components/assistant/Toast.prompt.md"
+          ]
+        },
+        {
+          "name": "Tooltip",
+          "group": "assistant",
+          "preview": "vector-research/components/assistant/assistant.card.html",
+          "files": [
+            "vector-research/components/assistant/Tooltip.jsx",
+            "vector-research/components/assistant/Tooltip.d.ts",
+            "vector-research/components/assistant/Tooltip.prompt.md"
+          ]
+        },
+        {
+          "name": "Button",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/Button.jsx",
+            "vector-research/components/core/Button.d.ts",
+            "vector-research/components/core/Button.prompt.md"
+          ]
+        },
+        {
+          "name": "Checkbox",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/Checkbox.jsx",
+            "vector-research/components/core/Checkbox.d.ts",
+            "vector-research/components/core/Checkbox.prompt.md"
+          ]
+        },
+        {
+          "name": "IconButton",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/IconButton.jsx",
+            "vector-research/components/core/IconButton.d.ts",
+            "vector-research/components/core/IconButton.prompt.md"
+          ]
+        },
+        {
+          "name": "Input",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/Input.jsx",
+            "vector-research/components/core/Input.d.ts",
+            "vector-research/components/core/Input.prompt.md"
+          ]
+        },
+        {
+          "name": "Select",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/Select.jsx",
+            "vector-research/components/core/Select.d.ts",
+            "vector-research/components/core/Select.prompt.md"
+          ]
+        },
+        {
+          "name": "Switch",
+          "group": "core",
+          "preview": "vector-research/components/core/core.card.html",
+          "files": [
+            "vector-research/components/core/Switch.jsx",
+            "vector-research/components/core/Switch.d.ts",
+            "vector-research/components/core/Switch.prompt.md"
+          ]
+        },
+        {
+          "name": "Badge",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/Badge.jsx",
+            "vector-research/components/display/Badge.d.ts",
+            "vector-research/components/display/Badge.prompt.md"
+          ]
+        },
+        {
+          "name": "BarChart",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/BarChart.jsx",
+            "vector-research/components/display/BarChart.d.ts",
+            "vector-research/components/display/BarChart.prompt.md"
+          ]
+        },
+        {
+          "name": "DataTable",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/DataTable.jsx",
+            "vector-research/components/display/DataTable.d.ts",
+            "vector-research/components/display/DataTable.prompt.md"
+          ]
+        },
+        {
+          "name": "StatBlock",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/StatBlock.jsx",
+            "vector-research/components/display/StatBlock.d.ts",
+            "vector-research/components/display/StatBlock.prompt.md"
+          ]
+        },
+        {
+          "name": "StatusDot",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/StatusDot.jsx",
+            "vector-research/components/display/StatusDot.d.ts",
+            "vector-research/components/display/StatusDot.prompt.md"
+          ]
+        },
+        {
+          "name": "Tag",
+          "group": "display",
+          "preview": "vector-research/components/display/display.card.html",
+          "files": [
+            "vector-research/components/display/Tag.jsx",
+            "vector-research/components/display/Tag.d.ts",
+            "vector-research/components/display/Tag.prompt.md"
+          ]
+        },
+        {
+          "name": "Annotation",
+          "group": "surfaces",
+          "preview": "vector-research/components/surfaces/surfaces.card.html",
+          "files": [
+            "vector-research/components/surfaces/Annotation.jsx",
+            "vector-research/components/surfaces/Annotation.d.ts",
+            "vector-research/components/surfaces/Annotation.prompt.md"
+          ]
+        },
+        {
+          "name": "Dialog",
+          "group": "surfaces",
+          "preview": "vector-research/components/surfaces/surfaces.card.html",
+          "files": [
+            "vector-research/components/surfaces/Dialog.jsx",
+            "vector-research/components/surfaces/Dialog.d.ts",
+            "vector-research/components/surfaces/Dialog.prompt.md"
+          ]
+        },
+        {
+          "name": "SketchPanel",
+          "group": "surfaces",
+          "preview": "vector-research/components/surfaces/surfaces.card.html",
+          "files": [
+            "vector-research/components/surfaces/SketchPanel.jsx",
+            "vector-research/components/surfaces/SketchPanel.d.ts",
+            "vector-research/components/surfaces/SketchPanel.prompt.md"
+          ]
+        },
+        {
+          "name": "Tabs",
+          "group": "surfaces",
+          "preview": "vector-research/components/surfaces/surfaces.card.html",
+          "files": [
+            "vector-research/components/surfaces/Tabs.jsx",
+            "vector-research/components/surfaces/Tabs.d.ts",
+            "vector-research/components/surfaces/Tabs.prompt.md"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sars-vortex",
+      "name": "SARs Vortex",
+      "tagline": "Liquid-glass mission control for satellite change detection.",
+      "description": "A React/TypeScript web application for global SAR surface-change monitoring using NASA NISAR data.",
+      "readme": "sars-vortex/README.md",
+      "preview": "sars-vortex/preview/index.html",
+      "previewHead": null,
+      "zip": "_zips/sars-vortex-liquid-glass.zip",
+      "setup": [
+        "sars-vortex/src/index.css",
+        "sars-vortex/src/components/glass/Glass.tsx",
+        "sars-vortex/src/hooks/useGlassProximity.ts",
+        "sars-vortex/src/hooks/useSprings.ts"
+      ],
+      "components": [
+        {
+          "name": "ControlPanel",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/ControlPanel.tsx"
+          ]
+        },
+        {
+          "name": "Hero",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/Hero.tsx"
+          ]
+        },
+        {
+          "name": "MapView",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/MapView.tsx"
+          ]
+        },
+        {
+          "name": "MorphPanel",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/MorphPanel.tsx"
+          ]
+        },
+        {
+          "name": "ObservationInfo",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/ObservationInfo.tsx"
+          ]
+        },
+        {
+          "name": "ResultsPanel",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/ResultsPanel.tsx"
+          ]
+        },
+        {
+          "name": "SearchPanel",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/SearchPanel.tsx"
+          ]
+        },
+        {
+          "name": "Starfield",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/Starfield.tsx"
+          ]
+        },
+        {
+          "name": "StepIcon",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/StepIcon.tsx"
+          ]
+        },
+        {
+          "name": "StepRail",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/StepRail.tsx"
+          ]
+        },
+        {
+          "name": "ui",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/ui.tsx"
+          ]
+        },
+        {
+          "name": "VortexMark",
+          "group": "components",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/VortexMark.tsx"
+          ]
+        },
+        {
+          "name": "Glass",
+          "group": "glass",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/components/glass/Glass.tsx"
+          ]
+        },
+        {
+          "name": "useGlassProximity",
+          "group": "hooks",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/hooks/useGlassProximity.ts"
+          ]
+        },
+        {
+          "name": "useSprings",
+          "group": "hooks",
+          "preview": null,
+          "files": [
+            "sars-vortex/src/hooks/useSprings.ts"
+          ]
+        }
+      ]
+    }
+  ]
+}

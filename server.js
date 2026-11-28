@@ -1,7 +1,9 @@
 // Lively dev server: serves a folder of pages, injects lively.js, and hosts
 //   POST /lively/intent   — Claude turns a phrase the library didn't know into Lively ops
 //   POST /lively/session  — writes the current changes to .lively/session.json for Claude Code
-//   GET/POST /lively/config — the API key and model, set from Lively's settings panel
+//   GET/POST /lively/config — the AI provider (Anthropic or OpenAI), keys and model, set from Lively's settings panel
+//   POST /lively/transcribe — speech to text with OpenAI, for browsers without speech recognition (the desktop app)
+//   /hub/     — the Lively library home page (effects + design systems), /designs/ — the design system files
 //
 // Usage: node server.js [folder] [--port 4400]
 
@@ -16,7 +18,7 @@ const args = process.argv.slice(2);
 const portFlag = args.indexOf('--port');
 const PORT = Number(portFlag >= 0 ? args[portFlag + 1] : process.env.PORT || 4400);
 const SITE = path.resolve(args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--port') || path.join(here, 'demo'));
-const STATE_DIR = path.join(process.cwd(), '.lively');
+const STATE_DIR = process.env.LIVELY_STATE_DIR || path.join(process.cwd(), '.lively');
 const SESSION_FILE = path.join(STATE_DIR, 'session.json');
 const CONFIG_FILE = path.join(STATE_DIR, 'config.json');
 const MODELS = [
@@ -24,14 +26,17 @@ const MODELS = [
   { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 — balanced' },
   { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 — fastest' },
 ];
+// Chat models to offer before the key is checked; the real list comes from the key's /v1/models
+const OPENAI_MODELS = ['gpt-5-mini', 'gpt-5', 'gpt-4.1-mini', 'gpt-4o-mini'];
+const TRANSCRIBE_MODELS = ['gpt-4o-mini-transcribe', 'whisper-1'];
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8', '.jsx': 'text/javascript', '.tsx': 'text/plain; charset=utf-8', '.ts': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.zip': 'application/zip', '.gif': 'image/gif', '.mp4': 'video/mp4' };
 
 // ---------------------------------------------------------------------------
 // Config: a key typed into Lively's settings wins; otherwise the SDK's own
 // lookup (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, `ant auth login`) still works.
 
-let config = { apiKey: null, model: process.env.LIVELY_MODEL || MODELS[0].id };
+let config = { provider: 'anthropic', apiKey: null, model: process.env.LIVELY_MODEL || MODELS[0].id, openaiKey: null, openaiModel: OPENAI_MODELS[0], openaiModels: null };
 try {
   config = { ...config, ...JSON.parse(await fs.readFile(CONFIG_FILE, 'utf8')) };
 } catch {}
@@ -45,10 +50,91 @@ async function saveConfig() {
   client = null;
 }
 
-function keySource() {
+function keySource(provider = config.provider) {
+  if (provider === 'openai') {
+    if (config.openaiKey) return { source: 'settings', hint: `…${config.openaiKey.slice(-4)}` };
+    if (process.env.OPENAI_API_KEY) return { source: 'environment', hint: null };
+    return { source: null, hint: null };
+  }
   if (config.apiKey) return { source: 'settings', hint: `…${config.apiKey.slice(-4)}` };
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return { source: 'environment', hint: null };
   return { source: null, hint: null };
+}
+
+// ---------------------------------------------------------------------------
+// OpenAI: plain fetch, no SDK. Errors carry the HTTP status so apiError can explain them.
+
+class OpenAIError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+const openaiKey = () => config.openaiKey || process.env.OPENAI_API_KEY || null;
+
+async function openai(pathname, init = {}, key = openaiKey()) {
+  if (!key) throw new OpenAIError(0, 'no key');
+  const res = await fetch(`https://api.openai.com/v1${pathname}`, { ...init, headers: { authorization: `Bearer ${key}`, ...(init.headers || {}) } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new OpenAIError(res.status, data.error?.message || res.statusText);
+  return data;
+}
+
+// Chat models this key can use, newest-looking first
+async function openaiChatModels(key) {
+  const { data } = await openai('/models', {}, key);
+  return data.map((m) => m.id)
+    .filter((id) => /^(gpt-|o\d|chatgpt-)/.test(id) && !/(audio|realtime|transcribe|tts|image|search|embedding|instruct|codex)/.test(id))
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+}
+
+// One JSON answer that matches `schema`, from whichever provider is selected
+async function llmJson({ name, system, user, schema, maxTokens }) {
+  if (config.provider === 'openai') {
+    const data = await openai('/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: config.openaiModel,
+        max_completion_tokens: maxTokens,
+        response_format: { type: 'json_schema', json_schema: { name, schema, strict: true } },
+        messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+      }),
+    });
+    const msg = data.choices?.[0]?.message;
+    if (msg?.refusal) return { refusal: true };
+    if (!msg?.content) return { empty: true };
+    return { value: JSON.parse(msg.content) };
+  }
+  client ||= makeClient(config.apiKey);
+  const model = config.model;
+  const fallback = /opus|sonnet|fable/.test(model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {};
+  const response = await client.beta.messages.create({
+    model,
+    max_tokens: maxTokens,
+    ...fallback,
+    output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+    system,
+    messages: [{ role: 'user', content: user }],
+  });
+  if (response.stop_reason === 'refusal') return { refusal: true };
+  const text = response.content.find((b) => b.type === 'text')?.text;
+  if (!text) return { empty: true };
+  return { value: JSON.parse(text) };
+}
+
+// Speech to text for the desktop app, where the browser's own speech recognition isn't available
+async function transcribe(audio, type) {
+  let lastError;
+  for (const model of TRANSCRIBE_MODELS) {
+    const form = new FormData();
+    form.append('file', new Blob([audio], { type }), `speech.${/mp4/.test(type) ? 'mp4' : /ogg/.test(type) ? 'ogg' : 'webm'}`);
+    form.append('model', model);
+    try {
+      return (await openai('/audio/transcriptions', { method: 'POST', body: form })).text || '';
+    } catch (error) {
+      lastError = error;
+      if (!(error instanceof OpenAIError) || ![400, 403, 404].includes(error.status)) throw error;
+    }
+  }
+  throw lastError;
 }
 
 // ---------------------------------------------------------------------------
@@ -129,25 +215,19 @@ Prefer presets, animate, hover and scale over raw style when they fit the reques
 If the request is too vague to act on well, return no ops and a clarify with a short question and 2-4 options, each carrying the ops it would apply. If it can't be done with these ops (e.g. it needs a whole multi-part component, which the component builder handles), return no ops and a one-sentence note saying so.`;
 }
 
+const aiName = () => (config.provider === 'openai' ? 'OpenAI' : 'Claude');
+
 async function intent(body) {
-  client ||= makeClient(config.apiKey);
-  const model = config.model;
-  const fallback = /opus|sonnet|fable/.test(model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {};
-  const response = await client.beta.messages.create({
-    model,
-    max_tokens: 8000,
-    ...fallback,
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: RESULT } },
+  const out = await llmJson({
+    name: 'lively_ops',
+    maxTokens: 8000,
+    schema: RESULT,
     system: systemPrompt(body.catalog),
-    messages: [{
-      role: 'user',
-      content: JSON.stringify({ said: body.transcript, pointingAt: body.target, namedRegions: body.regions }),
-    }],
+    user: JSON.stringify({ said: body.transcript, pointingAt: body.target, namedRegions: body.regions }),
   });
-  if (response.stop_reason === 'refusal') return { ops: [], clarify: null, note: 'Claude declined that request.' };
-  const text = response.content.find((b) => b.type === 'text')?.text;
-  if (!text) return { ops: [], clarify: null, note: 'No answer from Claude — try rephrasing.' };
-  return JSON.parse(text);
+  if (out.refusal) return { ops: [], clarify: null, note: `${aiName()} declined that request.` };
+  if (out.empty) return { ops: [], clarify: null, note: `No answer from ${aiName()} — try rephrasing.` };
+  return out.value;
 }
 
 // ---------------------------------------------------------------------------
@@ -215,25 +295,29 @@ const COMPOSED = {
 };
 
 async function compose({ description, html, name }) {
-  client ||= makeClient(config.apiKey);
-  const model = config.model;
-  const fallback = /opus|sonnet|fable/.test(model) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {};
-  const response = await client.beta.messages.create({
-    model,
-    max_tokens: 16000,
-    ...fallback,
-    output_config: { effort: 'low', format: { type: 'json_schema', schema: COMPOSED } },
+  const out = await llmJson({
+    name: 'lively_component',
+    maxTokens: 16000,
+    schema: COMPOSED,
     system: `You tailor an existing Tailwind CSS component to what a front-end developer described. Keep the component's structure, quality and Tailwind utility classes. Change the copy, the number of items, labels, icons and Tailwind colour classes so it fits the description. Write short, realistic copy — never lorem ipsum. Keep existing image URLs. Return only the component's HTML (no <html>, <body> or <script>), plus a one-line summary of what you changed.`,
-    messages: [{ role: 'user', content: JSON.stringify({ description, startingComponent: name, html }) }],
+    user: JSON.stringify({ description, startingComponent: name, html }),
   });
-  if (response.stop_reason === 'refusal') throw Object.assign(new Error('Claude declined that request.'), { refusal: true });
-  const text = response.content.find((b) => b.type === 'text')?.text;
-  return JSON.parse(text);
+  if (out.refusal) throw Object.assign(new Error(`${aiName()} declined that request.`), { refusal: true });
+  if (out.empty) throw new SyntaxError('empty');
+  return out.value;
 }
 
-const NO_KEY ='Add your Anthropic API key in Lively settings (gear icon) to handle phrases the library doesn\'t know. Library phrases still work.';
+const NO_KEY ='Add your Anthropic or OpenAI API key in Lively settings (gear icon) to handle phrases the library doesn\'t know. Library phrases still work.';
 
 function apiError(error) {
+  if (error instanceof OpenAIError) {
+    if (error.status === 0) return [503, NO_KEY, 'no_key'];
+    if (error.status === 401) return [401, 'That OpenAI key was rejected — check it in Lively settings.', 'no_key'];
+    if (error.status === 403) return [403, `This OpenAI key can't use ${config.openaiModel} — pick another model in Lively settings.`, 'no_key'];
+    if (error.status === 404) return [404, `OpenAI model ${config.openaiModel} wasn't found — pick another in Lively settings.`, 'no_key'];
+    if (error.status === 429) return [429, 'OpenAI is rate limited or out of credit — try again in a moment.'];
+    return [502, `OpenAI API error ${error.status}: ${error.message}`];
+  }
   if (error instanceof Anthropic.AuthenticationError) return [401, 'That API key was rejected — check it in Lively settings.', 'no_key'];
   if (error instanceof Anthropic.PermissionDeniedError) return [403, `This key can't use ${config.model} — pick another model in Lively settings.`, 'no_key'];
   if (error instanceof Anthropic.NotFoundError) return [404, `Model ${config.model} wasn't found — pick another in Lively settings.`, 'no_key'];
@@ -268,36 +352,82 @@ function send(res, status, data, type = 'application/json') {
   res.end(type === 'application/json' ? JSON.stringify(data) : data);
 }
 
-async function serveFile(res, file) {
+async function serveFile(res, file, inject = true) {
   let data = await fs.readFile(file);
   const ext = path.extname(file);
-  if (ext === '.html' && !data.includes('lively/lively.js')) {
+  if (inject && ext === '.html' && !data.includes('lively/lively.js')) {
     data = Buffer.from(String(data).replace(/<\/body>/i, '  <script src="/lively/lively.js"></script>\n</body>'));
   }
   send(res, 200, data, TYPES[ext] || 'application/octet-stream');
 }
 
+function configView() {
+  return {
+    provider: config.provider,
+    ...keySource(),
+    model: config.provider === 'openai' ? config.openaiModel : config.model,
+    models: config.provider === 'openai'
+      ? [...new Set([config.openaiModel, ...(config.openaiModels || OPENAI_MODELS)])].map((id) => ({ id, label: id }))
+      : MODELS,
+    providers: { anthropic: keySource('anthropic'), openai: keySource('openai') },
+    voice: !!openaiKey(),
+  };
+}
+
 async function handleConfig(req, res) {
-  // Only this machine, and only pages served from localhost, may read or change the key
+  // Only this machine, and only pages served from localhost, may read or change the keys
   if (!LOOPBACK.has(req.socket.remoteAddress) || !localOrigin(req.headers.origin)) return send(res, 403, { error: 'Lively settings are only available from localhost.' });
   if (req.method === 'POST') {
     const body = await readJson(req);
-    if (body.model && MODELS.some((m) => m.id === body.model)) config.model = body.model;
-    if (body.removeKey) config.apiKey = null;
+    if (['anthropic', 'openai'].includes(body.provider)) config.provider = body.provider;
+    const isOpenAI = config.provider === 'openai';
+    if (body.model) {
+      if (isOpenAI && /^[\w.:-]{1,80}$/.test(body.model)) config.openaiModel = body.model;
+      if (!isOpenAI && MODELS.some((m) => m.id === body.model)) config.model = body.model;
+    }
+    if (body.removeKey) {
+      if (isOpenAI) { config.openaiKey = null; config.openaiModels = null; } else config.apiKey = null;
+    }
     if (typeof body.apiKey === 'string' && body.apiKey.trim()) {
       const apiKey = body.apiKey.trim();
-      try {
-        await makeClient(apiKey).models.retrieve(config.model);
-      } catch (error) {
-        const [status, message] = error instanceof Anthropic.APIError ? apiError(error) : [502, `Couldn't reach Anthropic to check the key: ${error.message}`];
-        return send(res, status, { error: status === 401 ? 'That key didn\'t work — check it and try again.' : message });
+      if (isOpenAI) {
+        try {
+          const models = await openaiChatModels(apiKey);
+          config.openaiModels = models.length ? models : null;
+          if (models.length && !models.includes(config.openaiModel)) config.openaiModel = OPENAI_MODELS.find((m) => models.includes(m)) || models[0];
+        } catch (error) {
+          const status = error instanceof OpenAIError ? error.status : 502;
+          return send(res, status || 502, { error: status === 401 ? 'That OpenAI key didn\'t work — check it and try again.' : `Couldn't check the key with OpenAI: ${error.message}` });
+        }
+        config.openaiKey = apiKey;
+      } else {
+        try {
+          await makeClient(apiKey).models.retrieve(config.model);
+        } catch (error) {
+          const [status, message] = error instanceof Anthropic.APIError ? apiError(error) : [502, `Couldn't reach Anthropic to check the key: ${error.message}`];
+          return send(res, status, { error: status === 401 ? 'That key didn\'t work — check it and try again.' : message });
+        }
+        config.apiKey = apiKey;
       }
-      config.apiKey = apiKey;
     }
     await saveConfig();
   }
-  send(res, 200, { ...keySource(), model: config.model, models: MODELS });
+  send(res, 200, configView());
 }
+
+async function readBody(req, limit = 25 * 1024 * 1024) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) throw new Error('Recording too long');
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+// Static folders served as-is (no lively.js injected): the library home and the design systems
+const STATIC = { '/hub/': path.join(here, 'home'), '/designs/': path.join(here, 'designs') };
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -310,6 +440,27 @@ const server = http.createServer(async (req, res) => {
   }
   try {
     if (url.pathname === '/lively/config') return handleConfig(req, res);
+    if (req.method === 'POST' && url.pathname === '/lively/transcribe') {
+      if (!LOOPBACK.has(req.socket.remoteAddress) || !localOrigin(req.headers.origin)) return send(res, 403, { error: 'Only available from localhost.' });
+      try {
+        const text = await transcribe(await readBody(req), req.headers['content-type'] || 'audio/webm');
+        console.log(`transcribe → "${text}"`);
+        return send(res, 200, { text });
+      } catch (error) {
+        const [status, message, code] = apiError(error);
+        return send(res, status, { error: message, code });
+      }
+    }
+    for (const [prefix, dir] of Object.entries(STATIC)) {
+      if (!url.pathname.startsWith(prefix)) continue;
+      const file = path.join(dir, decodeURIComponent(url.pathname.slice(prefix.length)));
+      if (file !== dir && !file.startsWith(dir + path.sep)) return send(res, 403, 'Forbidden', 'text/plain');
+      const stat = await fs.stat(file).catch(() => null);
+      if (stat?.isDirectory()) return serveFile(res, path.join(file, 'index.html'), false).catch(() => send(res, 404, 'Not found', 'text/plain'));
+      if (stat) return serveFile(res, file, false);
+      return send(res, 404, 'Not found', 'text/plain');
+    }
+    if (url.pathname === '/hub') { res.writeHead(302, { location: '/hub/' }); return res.end(); }
     if (req.method === 'POST' && url.pathname === '/lively/intent') {
       const body = await readJson(req);
       const started = Date.now();
@@ -366,8 +517,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, '127.0.0.1', () => {
   const { source } = keySource();
+  process.send?.({ ready: true, port: server.address().port });
+  process.parentPort?.postMessage({ ready: true, port: server.address().port });
   console.log(`Lively serving ${SITE}`);
-  console.log(`→ http://localhost:${PORT}   (model: ${config.model}, key: ${source || 'add one in Lively settings'})`);
+  console.log(`→ http://localhost:${PORT}   (${config.provider}, model: ${config.provider === 'openai' ? config.openaiModel : config.model}, key: ${source || 'add one in Lively settings'})`);
 });

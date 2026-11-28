@@ -1862,9 +1862,13 @@
   <section class="panel glass" data-panel="settings">
     <header><h2>Settings</h2><button class="icon close" title="Close">${svg('close', 14)}</button></header>
     <div class="scroll">
-      <p class="muted">Lively's library handles common phrases instantly. Anything it doesn't know goes to Claude — add your Anthropic API key to turn that on.</p>
+      <p class="muted">Lively's library handles common phrases instantly. Anything it doesn't know goes to an AI model — pick a provider and add its API key to turn that on.</p>
       <div class="field">
-        <label for="lv-key">Anthropic API key</label>
+        <label for="lv-provider">AI provider</label>
+        <select id="lv-provider" class="provider"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option></select>
+      </div>
+      <div class="field">
+        <label for="lv-key" class="key-label">Anthropic API key</label>
         <input id="lv-key" class="key" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
       </div>
       <div class="row"><button class="btn save">Save key</button><button class="btn quiet remove">Remove key</button></div>
@@ -1873,7 +1877,7 @@
         <select id="lv-model" class="model"></select>
       </div>
       <div class="status">Checking…</div>
-      <p class="muted">The key is checked with Anthropic, then saved only on this machine in <code>.lively/config.json</code> (git-ignored). The page never reads it back. Without one, Lively uses <code>ANTHROPIC_API_KEY</code> or <code>ant auth login</code> if you have them.</p>
+      <p class="muted key-help">The key is checked with the provider, then saved only on this machine in Lively's <code>config.json</code> (git-ignored). The page never reads it back. Without one, Lively uses <code>ANTHROPIC_API_KEY</code> / <code>OPENAI_API_KEY</code> from the environment if set. An OpenAI key also turns on voice in the desktop app (speech to text).</p>
     </div>
   </section>
 
@@ -2086,10 +2090,16 @@
       }
       const select = $('.model');
       select.innerHTML = data.models.map((m) => `<option value="${m.id}"${m.id === data.model ? ' selected' : ''}>${m.label}</option>`).join('');
+      const openai = data.provider === 'openai';
+      const who = openai ? 'OpenAI' : 'Claude';
+      $('.provider').value = data.provider || 'anthropic';
+      $('.key-label').textContent = openai ? 'OpenAI API key' : 'Anthropic API key';
+      $('.key').placeholder = openai ? 'sk-…' : 'sk-ant-…';
+      cloudVoice = !!data.voice;
       status.className = `status${data.source ? ' ok' : ''}`;
-      status.textContent = data.source === 'settings' ? `Claude is on — using your saved key (${data.hint}).`
-        : data.source === 'environment' ? 'Claude is on — using the key from the server\'s environment. Saving one here takes priority.'
-          : 'No key yet. Library phrases work; add a key so Claude can handle the rest.';
+      status.textContent = data.source === 'settings' ? `${who} is on — using your saved key (${data.hint}).`
+        : data.source === 'environment' ? `${who} is on — using the key from the server's environment. Saving one here takes priority.`
+          : `No key yet. Library phrases work; add a key so ${who} can handle the rest.`;
       $('.remove').disabled = data.source !== 'settings';
       return true;
     } catch {
@@ -2371,7 +2381,12 @@
   let S = null;
   let hovered = null;
   let mouse = { x: innerWidth / 2, y: innerHeight / 2 };
-  let voiceBroken = !(window.SpeechRecognition || window.webkitSpeechRecognition);
+  // The desktop app (Electron) has no working browser speech recognition, so it records
+  // audio and has the server transcribe it with OpenAI when an OpenAI key is set.
+  const IS_ELECTRON = /Electron\//.test(navigator.userAgent);
+  let voiceBroken = IS_ELECTRON || !(window.SpeechRecognition || window.webkitSpeechRecognition);
+  let cloudVoice = false;
+  const noVoice = () => voiceBroken && !(cloudVoice && window.MediaRecorder && navigator.mediaDevices);
 
   function componentize(el) {
     let n = el;
@@ -2397,7 +2412,7 @@
 
   function start(mode) {
     if (S) return;
-    if (mode === 'voice' && voiceBroken) mode = 'type';
+    if (mode === 'voice' && noVoice()) mode = 'type';
     closeBubble();
     // With the builder open, everything said is a component description
     S = { mode, target: null, locked: false, base: clone(history[histIdx]), key: '', cmds: [], text: '', regions: regions(), working: null, build: !!builderMode };
@@ -2419,7 +2434,47 @@
     }
   }
 
+  // Record while the key is held; on release, send the audio to /lively/transcribe
+  function listenCloud() {
+    const s = S;
+    const rec = { cloud: true, stop() { this.stopped = true; if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop(); else if (s.recDone) s.recDone(); } };
+    s.rec = rec;
+    const fail = (msg) => {
+      if (S !== s) return;
+      s.rec = null;
+      toast(msg, 4000);
+      s.mode = 'type';
+      ui.line.hidden = true;
+      ui.typed.hidden = false;
+      ui.typed.focus();
+    };
+    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      const chunks = [];
+      const recorder = new MediaRecorder(stream);
+      rec.recorder = recorder;
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = async () => {
+        for (const t of stream.getTracks()) t.stop();
+        if (!chunks.length) { if (s.recDone) s.recDone(); return; }
+        ui.line.textContent = 'Transcribing…';
+        try {
+          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+          const res = await fetch(`${ENDPOINT}/transcribe`, { method: 'POST', headers: { 'content-type': blob.type }, body: blob });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Transcription failed');
+          if (S === s) onText(data.text || '');
+        } catch (error) {
+          toast(error.message, 4000);
+        }
+        if (s.recDone) s.recDone();
+      };
+      recorder.start();
+      if (rec.stopped) recorder.stop();
+    }).catch(() => fail('Microphone blocked — type your change instead'));
+  }
+
   function listen() {
+    if (voiceBroken && cloudVoice) return listenCloud();
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const rec = new Rec();
     rec.continuous = true;
@@ -2494,7 +2549,7 @@
     if (s.rec) {
       await new Promise((resolve) => {
         s.recDone = resolve;
-        setTimeout(resolve, 900);
+        setTimeout(resolve, s.rec.cloud ? 20000 : 900);
         try { s.rec.stop(); } catch { resolve(); }
       });
     }
@@ -2695,7 +2750,7 @@
   ui.mic.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     if (S) return;
-    start(voiceBroken ? 'type' : 'voice');
+    start(noVoice() ? 'type' : 'voice');
   });
   ui.mic.addEventListener('pointerup', () => { if (S && S.mode === 'voice') end(); });
   $('.undo').addEventListener('click', undo);
@@ -2728,10 +2783,11 @@
     if (!key) return toast('Paste your API key first');
     $('.save').disabled = true;
     $('.status').className = 'status';
-    $('.status').textContent = 'Checking the key with Anthropic…';
-    const ok = await loadSettings({ apiKey: key, model: $('.model').value });
+    const openai = $('.provider').value === 'openai';
+    $('.status').textContent = `Checking the key with ${openai ? 'OpenAI' : 'Anthropic'}…`;
+    const ok = await loadSettings({ provider: $('.provider').value, apiKey: key, model: $('.model').value });
     $('.save').disabled = false;
-    if (ok) { $('.key').value = ''; toast('Key saved — Claude will handle new phrases'); }
+    if (ok) { $('.key').value = ''; toast(`Key saved — ${openai ? 'OpenAI' : 'Claude'} will handle new phrases`); }
   });
   $('.remove').addEventListener('click', () => loadSettings({ removeKey: true }));
   $('.open-builder').addEventListener('click', () => (builderMode ? closeBuilder() : setBuilder('docked')));
@@ -2743,13 +2799,14 @@
     if (e.key === 'Escape') closeBuilder();
   });
   $('.model').addEventListener('change', () => loadSettings({ model: $('.model').value }));
+  $('.provider').addEventListener('change', () => loadSettings({ provider: $('.provider').value }));
 
   (document.body ? Promise.resolve() : new Promise((r) => addEventListener('DOMContentLoaded', r))).then(() => {
     document.head.appendChild(pageStyle);
     document.body.appendChild(host);
     loadComponents();
     if (isEmptyPage()) { setBuilder('center'); ensureTailwind(); }
-    else if (voiceBroken) toast('Voice isn\'t supported here — press / to type changes', 4000);
+    else loadSettings().then(() => { if (noVoice()) toast(IS_ELECTRON ? 'Add an OpenAI key in settings to talk — or press / to type changes' : 'Voice isn\'t supported here — press / to type changes', 4000); });
   });
 
   // ---------------------------------------------------------------------------
