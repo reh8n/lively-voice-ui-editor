@@ -121,14 +121,11 @@ Lively.component({
     <div data-demo-target style="padding:28px 28px 360px;color:#f1f0ff;font:15px/1.5 system-ui,sans-serif">
       <h3 style="margin:0 0 6px;font:800 40px/1.05 system-ui,sans-serif;letter-spacing:-.02em">Scroll me. Then keep going.</h3>
       <p style="margin:0 0 28px;color:#a9a6c8;max-width:440px">The page scrolls like normal, then tips back into a 3D floor and you fly over it.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px">
-        <div style="height:110px;border-radius:12px;background:#8b6cff"></div><div style="height:110px;border-radius:12px;background:#2a2550"></div><div style="height:110px;border-radius:12px;background:#ff7ab6"></div>
-      </div>
-      <div style="height:150px;border-radius:14px;background:linear-gradient(135deg,#1d1b38,#3b2f7a);margin-bottom:18px;padding:20px;font:700 22px system-ui">Feature block</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px"><div style="height:130px;border-radius:12px;background:#22d3ee"></div><div style="height:130px;border-radius:12px;background:#1e1e2e"></div></div>
-      <div style="height:160px;border-radius:14px;background:#14141f;border:1px solid #2c2c44;margin-bottom:18px;padding:20px;color:#a9a6c8">Testimonials, pricing, whatever comes next</div>
-      <div style="height:120px;border-radius:12px;background:#f5b941;margin-bottom:18px"></div>
-      <div style="height:140px;border-radius:14px;background:linear-gradient(135deg,#3b2f7a,#8b6cff);padding:20px;font:700 22px system-ui">Footer lands flat</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px"><img src="/lively/components/media/fjord.jpg" alt="" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:12px"><img src="/lively/components/media/aurora.jpg" alt="" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:12px"><img src="/lively/components/media/canyon.jpg" alt="" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:12px"></div>
+      <div style="position:relative;margin-bottom:18px"><img src="/lively/components/media/castle.jpg" alt="" style="display:block;width:100%;height:170px;object-fit:cover;border-radius:14px"><b style="position:absolute;left:20px;bottom:16px;font:700 22px system-ui;text-shadow:0 2px 12px #000">Feature block</b></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px"><img src="/lively/components/media/jellyfish.jpg" alt="" style="display:block;width:100%;height:130px;object-fit:cover;border-radius:12px"><img src="/lively/components/media/waves.jpg" alt="" style="display:block;width:100%;height:130px;object-fit:cover;border-radius:12px"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px"><img src="/lively/components/media/fox.jpg" alt="" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:12px"><img src="/lively/components/media/bear.jpg" alt="" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:12px"><img src="/lively/components/media/lion.jpg" alt="" style="display:block;width:100%;height:120px;object-fit:cover;border-radius:12px"></div>
+      <div style="position:relative"><img src="/lively/components/media/valley.jpg" alt="" style="display:block;width:100%;height:150px;object-fit:cover;border-radius:14px"><b style="position:absolute;left:20px;bottom:16px;font:700 22px system-ui;text-shadow:0 2px 12px #000">Footer lands flat</b></div>
     </div>
   </div>`,
   source: 'reel: "3D page fly-through" (described in chat, no capture)',
