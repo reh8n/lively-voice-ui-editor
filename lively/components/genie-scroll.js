@@ -109,7 +109,8 @@ Lively.component({
           const w0 = w(d0), w1 = w(d1), sx = Math.max(w0, w1), sy = Math.max(0.001, (yb - ya) / o.sh);
           const c0 = dockX + (cx - dockX) * ((w0 - cfg.dock) / (1 - cfg.dock)), c1 = dockX + (cx - dockX) * ((w1 - cfg.dock) / (1 - cfg.dock)), cm = (c0 + c1) / 2;
           const W = o.w, L = (c, ww) => W / 2 + (c - cm) / sx - (W * ww) / sx / 2, R = (c, ww) => W / 2 + (c - cm) / sx + (W * ww) / sx / 2;
-          s.style.clipPath = `polygon(${L(c0, w0).toFixed(1)}px 0, ${R(c0, w0).toFixed(1)}px 0, ${R(c1, w1).toFixed(1)}px 100%, ${L(c1, w1).toFixed(1)}px 100%)`;
+          const bot = (o.sh + Math.min(1.5, 0.8 / sy)).toFixed(2); // just enough overlap to hide seams
+          s.style.clipPath = `polygon(${L(c0, w0).toFixed(1)}px 0, ${R(c0, w0).toFixed(1)}px 0, ${R(c1, w1).toFixed(1)}px ${bot}px, ${L(c1, w1).toFixed(1)}px ${bot}px)`;
           s.style.transform = `translate(${(cm - cx).toFixed(2)}px, ${(ya - a).toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
           const d = Math.min(d0, d1);
           s.style.opacity = d < 0.08 ? Math.max(0, d / 0.08).toFixed(3) : '';
