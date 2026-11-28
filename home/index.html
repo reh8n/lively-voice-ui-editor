@@ -1,1 +1,106 @@
-hi
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lively Library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%238b6cff%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/hub/style.css">
+  <script src="/hub/fx-runtime.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/effects" aria-label="Lively library home">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="word">Lively</span>
+      <span class="sub">Library</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/effects" data-tab="effects">Effects <span class="count" data-count="effects"></span></a>
+      <a href="#/designs" data-tab="designs">Design systems <span class="count" data-count="designs"></span></a>
+    </nav>
+    <div class="actions">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search effects and components" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <button class="icon-btn" id="open-settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <a class="live-btn" href="/new.html" id="live-build">
+        <span class="pulse" aria-hidden="true"></span>
+        Live build
+      </a>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <!-- Code viewer -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-scrim" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer-head">
+        <div>
+          <p class="eyebrow" id="drawer-eyebrow"></p>
+          <h2 id="drawer-title"></h2>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="drawer-note" id="drawer-note"></p>
+      <div class="file-tabs" id="file-tabs" role="tablist"></div>
+      <div class="code-wrap">
+        <button class="copy-btn floating" id="copy-file">Copy</button>
+        <pre class="code" id="code"><code></code></pre>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Settings -->
+  <div class="drawer" id="settings" hidden>
+    <div class="drawer-scrim" data-close></div>
+    <aside class="drawer-panel narrow" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <header class="drawer-head">
+        <div>
+          <p class="eyebrow">Lively</p>
+          <h2 id="settings-title">Settings</h2>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form class="settings-form" id="settings-form">
+        <p class="muted">Live build understands common phrases on its own. Anything else goes to an AI model. An OpenAI key also turns on voice in the desktop app.</p>
+        <label class="field">
+          <span>AI provider</span>
+          <select id="s-provider">
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </label>
+        <label class="field">
+          <span id="s-key-label">API key</span>
+          <input id="s-key" type="password" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <button class="btn primary" type="submit" id="s-save">Save key</button>
+          <button class="btn" type="button" id="s-remove">Remove key</button>
+        </div>
+        <label class="field">
+          <span>Model</span>
+          <select id="s-model"></select>
+        </label>
+        <p class="status" id="s-status" role="status">Checking…</p>
+        <p class="muted small">Keys are checked with the provider, then saved only on this Mac. Pages never read them back.</p>
+      </form>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/hub/app.js"></script>
+</body>
+</html>

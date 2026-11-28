@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effect preview</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { background: #0b0b10; color: #ececf4; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; display: grid; place-items: center; overflow: hidden; }
+    #stage { width: 100%; max-width: 760px; padding: 20px; box-sizing: border-box; }
+    .sample { padding: 40px; border-radius: 12px; background: #1a1a26; text-align: center; }
+  </style>
+  <script src="/hub/fx-runtime.js"></script>
+</head>
+<body>
+  <div id="stage"></div>
+  <script>
+    // Renders one effect's demo with the effect switched on: /hub/fx.html?name=magnetic
+    // Settings from the page: ?strength=1&speed=1&color=%238b6cff
+    const q = new URLSearchParams(location.search);
+    const name = q.get('name');
+    fetch('/lively/components/registry.json').then((r) => r.json()).then(({ components }) => {
+      const entry = components.find((c) => c.name === name);
+      if (!entry) return;
+      const s = document.createElement('script');
+      s.src = `/lively/components/${entry.file}`;
+      s.onload = () => {
+        const def = Lively.effects().find((d) => d.name === name);
+        const stage = document.getElementById('stage');
+        stage.innerHTML = def.demo || '<div data-demo-target class="sample">Sample element</div>';
+        const target = stage.querySelector('[data-demo-target]') || stage.firstElementChild;
+        if (q.get('strength')) target.style.setProperty('--lv-fx-strength', q.get('strength'));
+        if (q.get('speed')) target.style.setProperty('--lv-fx-speed', q.get('speed'));
+        if (q.get('color')) target.style.setProperty('--lv-fx-color', q.get('color'));
+        const kids = [...target.children];
+        for (const t of def.target === 'children' && kids.length ? kids : [target]) {
+          t.setAttribute('data-lv-fx', name);
+          t.animate([{ '--lv-fx-in': 0 }, { '--lv-fx-in': 1 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        }
+      };
+      document.head.append(s);
+    });
+  </script>
+</body>
+</html>
