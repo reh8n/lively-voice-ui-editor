@@ -681,10 +681,17 @@
       "phrases": "\\b(hyper ?space(?: tunnel| jump)?|warp (?:speed|drive|tunnel)|(?:image|photo|media|picture) tunnel|tunnel of (?:images|photos|media|pictures)|fly (?:down|through|into) a tunnel|star ?wars jump)\\b",
       "settings": {
         "--lv-tunnel-cruise": "1",
-        "--lv-tunnel-gap": "340px"
+        "--lv-tunnel-auto": "0"
       },
       "source": "reel: \"Hyperspace tunnel\" (described in chat, no capture)",
-      "credits": []
+      "credits": [
+        {
+          "name": "three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "use": "WebGL renderer (loaded as a library, not copied)"
+        }
+      ]
     },
     {
       "name": "label-follower-cursor",
