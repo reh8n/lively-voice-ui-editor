@@ -1057,11 +1057,18 @@
       "example": "turn this into a 3d can that spins as I scroll",
       "phrases": "\\b(3[- ]?d (?:product|can|bottle) (?:flip|spin|turn)\\w*|(?:product|can|bottle) (?:flip|spin|turn)s? (?:as|when|while|on) (?:i |you )?scroll\\w*|(?:spinning|rotating) (?:3[- ]?d )?(?:can|soda can|product)|(?:turn|make) (?:it|this|the \\w+) (?:into )?a (?:3[- ]?d )?(?:soda )?can|swap(?:s|ping)? (?:the )?labels? (?:mid|half)[- ]?(?:turn|way|spin))\\b",
       "settings": {
-        "--lv-can-turn": "0.5",
-        "--lv-can-idle": "14"
+        "--lv-can-turn": "1",
+        "--lv-can-idle": "1"
       },
       "source": "reel: \"3D product flip\" (described in chat, no capture)",
-      "credits": []
+      "credits": [
+        {
+          "name": "three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "use": "WebGL renderer and RoomEnvironment (loaded as a library, not copied)"
+        }
+      ]
     },
     {
       "name": "retro-perspective-grid",
