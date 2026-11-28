@@ -15,9 +15,9 @@ Lively.component({
   target: 'self',
   vars: {
     '--lv-fly-tilt': ['<angle>', '56deg'],
-    '--lv-fly-depth': ['<length>', '120px'],
+    '--lv-fly-depth': ['<length>', '90px'],
     '--lv-fly-perspective': ['<length>', '1100px'],
-    '--lv-fly-stand': ['<number>', '0.4'],
+    '--lv-fly-stand': ['<number>', '0.22'],
     '--lv-fly-k': ['<number>', '0', 'internal'],
     '--lv-fly-oy': ['<length>', '0px', 'internal'],
   },
@@ -55,8 +55,9 @@ Lively.component({
     const pos = () => (win ? scrollY : box.scrollTop);
     const viewH = () => (win ? innerHeight : box.clientHeight);
     // Keep the lifted blocks from widening the page: clip sideways on the parent (not on el,
-    // which would flatten the 3D). Skipped for <html>, where overflow would reach the viewport.
-    const par = el.parentElement;
+    // which would flatten the 3D). On <body> itself the value moves to the viewport, so it doesn't
+    // flatten; <html> is never touched.
+    const par = el === document.body ? el : el.parentElement;
     const clipPar = par && par !== document.documentElement;
     const prevOx = clipPar ? [par.style.getPropertyValue('overflow-x'), par.style.getPropertyPriority('overflow-x')] : null;
     if (clipPar && getComputedStyle(par).overflowX === 'visible') par.style.overflowX = 'clip';
