@@ -1,0 +1,400 @@
+/* Instrument Sans (SIL Open Font License, fonts/OFL-LICENSE.txt), bundled so it works offline */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/instrument-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------
+   Liquid Glass — material + GlassCard
+   Every colour, length and shadow comes from tokens.css.
+   ------------------------------------------------------------------ */
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--space-ground);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Backdrop: the Earth on deep space ---------- */
+
+.lg-backdrop {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(closest-side circle at 50% 50%, var(--space-haze) 0%, transparent 100%) center / 92% 92% no-repeat,
+    var(--space-ground);
+}
+/* a sparse star field, dark theme only */
+.lg-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 64%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 72%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 90%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 6%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 30%, var(--ink) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 44%, var(--ink) 50%, transparent 51%);
+}
+[data-theme="light"] .lg-backdrop::before { display: none; }
+
+.lg-backdrop__globe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(86%, 86vh, 980px);
+  aspect-ratio: 975 / 984;
+  transform: translate(-50%, -50%);
+  background: url("../assets/Backgrounds/earth-globe.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- The material ---------- */
+
+.lg-glass {
+  --lg-blur: var(--glass-blur);
+  --lg-mx: 28%;
+  --lg-my: 0%;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background:
+    linear-gradient(var(--glass-fill), var(--glass-fill)),
+    linear-gradient(var(--glass-tint), var(--glass-tint));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.04);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 0 var(--glass-rim),
+    inset 0 16px 22px -20px var(--glass-rim),
+    inset 0 0 0 1px var(--glass-rim-soft),
+    inset 0 -14px 28px -18px var(--glass-caustic);
+  transition: box-shadow .35s ease, transform .45s cubic-bezier(.2, .9, .25, 1.15);
+}
+
+/* rim: a light-catching edge, brightest top-left, fading round the curve */
+.lg-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(135deg,
+    var(--glass-rim) 0%,
+    transparent 30%,
+    transparent 64%,
+    var(--glass-rim-soft) 82%,
+    var(--glass-rim) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* specular bloom that follows the pointer + a caustic pooled bottom-right */
+.lg-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at var(--lg-mx) var(--lg-my), var(--glass-specular), transparent 55%),
+    radial-gradient(55% 45% at 92% 104%, var(--glass-caustic), transparent 70%);
+  mix-blend-mode: screen;
+  transition: background-position .2s;
+}
+
+.lg-glass--clear {
+  --lg-blur: var(--glass-blur-clear);
+  background: linear-gradient(var(--glass-fill), var(--glass-fill));
+}
+.lg-glass--frost { --lg-blur: var(--glass-blur-frost); }
+
+.lg-glass.is-lifted {
+  transform: scale(1.025);
+  box-shadow:
+    var(--glass-shadow-lifted),
+    inset 0 1px 0 0 var(--glass-rim),
+    inset 0 16px 22px -20px var(--glass-rim),
+    inset 0 0 0 1px var(--glass-rim-soft),
+    inset 0 -14px 28px -18px var(--glass-caustic);
+}
+
+.lg-glass:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-glass, .lg-glass::after { transition: none; }
+  .lg-glass.is-lifted { transform: none; }
+}
+
+/* ---------- GlassCard content ---------- */
+
+.lg-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  width: 360px;
+  max-width: 100%;
+}
+.lg-card__eyebrow {
+  margin: 0;
+  font-size: 12px; line-height: 16px; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.lg-card__title {
+  margin: var(--space-2) 0 0;
+  font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em;
+  color: var(--ink);
+}
+.lg-card__body {
+  margin: 0;
+  font-size: 15px; line-height: 22px;
+  color: var(--ink-muted);
+}
+.lg-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--glass-rim-soft);
+  font-size: 13px; line-height: 18px; font-weight: 500;
+  color: var(--ink-muted);
+}
+.lg-card__status { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--land); }
+.lg-card__status::before {
+  content: ""; width: 8px; height: 8px; border-radius: var(--radius-pill);
+  background: var(--land);
+}
+.lg-card__value { margin-left: auto; color: var(--ocean); font-variant-numeric: tabular-nums; }
+
+/* ---------- Accent glass ---------- */
+
+.lg-glass--accent {
+  background: linear-gradient(var(--glass-accent), var(--glass-accent));
+  color: var(--on-ocean);
+}
+
+/* ==================================================================
+   MagneticField — merged liquid layers drawn by bundle.js
+   ================================================================== */
+
+.lg-field { position: relative; touch-action: none; }
+.lg-field__shadow,
+.lg-field__glass,
+.lg-field__rim { position: absolute; left: 0; top: 0; pointer-events: none; }
+.lg-field__shadow { z-index: 1; overflow: visible; }
+.lg-field__glass {
+  --lg-blur: var(--glass-blur);
+  z-index: 2;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--glass-fill), var(--glass-fill)),
+    linear-gradient(var(--glass-tint), var(--glass-tint));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.8) brightness(1.04);
+}
+.lg-field__glass--clear { --lg-blur: var(--glass-blur-clear); background: linear-gradient(var(--glass-fill), var(--glass-fill)); }
+.lg-field__glass--frost { --lg-blur: var(--glass-blur-frost); }
+.lg-field__spec {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(240px circle at var(--lg-mx, 30%) var(--lg-my, 0), var(--glass-specular), transparent 70%);
+}
+.lg-field__rim { z-index: 3; overflow: visible; }
+.lg-field__shadow-path { fill: var(--glass-shadow-color); }
+.lg-field__edge { fill: none; stroke-width: 1.5; }
+.lg-field__bevel { fill: none; stroke: var(--glass-rim); stroke-width: 12; opacity: .3; }
+.lg-stop-rim { stop-color: var(--glass-rim); }
+.lg-stop-clear { stop-color: var(--glass-rim); stop-opacity: 0; }
+.lg-stop-soft { stop-color: var(--glass-rim-soft); }
+
+.lg-body {
+  z-index: 4;
+  box-sizing: border-box;
+  background: none;
+  color: var(--ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform-origin: center;
+  will-change: transform;
+  outline: none;
+}
+.lg-body.is-dragging { cursor: grabbing; }
+.lg-body:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+/* ---------- ResizableGlass grip ---------- */
+
+.lg-resize-handle {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  cursor: nwse-resize;
+  touch-action: none;
+  outline: none;
+}
+.lg-resize-handle::before,
+.lg-resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  border-bottom-right-radius: 6px;
+}
+.lg-resize-handle::before { width: 10px; height: 10px; }
+.lg-resize-handle::after { width: 4px; height: 4px; }
+.lg-resize-handle:hover::before, .lg-resize-handle:hover::after,
+.is-resizing .lg-resize-handle::before, .is-resizing .lg-resize-handle::after { border-color: var(--ink); }
+.lg-resize-handle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* ==================================================================
+   GlassButton
+   ================================================================== */
+
+.lg-button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  cursor: pointer;
+  transform-origin: center;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-button.lg-glass { transition: box-shadow .35s ease; }
+.lg-button.lg-glass:not(.lg-glass--accent) { color: var(--ink); }
+.lg-button--sm { height: 36px; padding: 0 16px; font-size: 13px; line-height: 18px; }
+.lg-button--icon { width: 44px; padding: 0; }
+.lg-button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ==================================================================
+   GlassSlider
+   ================================================================== */
+
+.lg-slider {
+  position: relative;
+  height: 44px;
+  min-width: 160px;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+}
+.lg-slider__track.lg-glass {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  top: 50%;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: linear-gradient(var(--glass-track), var(--glass-track));
+  box-shadow: inset 0 1px 2px 0 var(--glass-shadow-color), inset 0 -1px 0 0 var(--glass-rim-soft);
+}
+.lg-slider__track.lg-glass::after { display: none; }
+.lg-slider__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--glass-accent);
+}
+.lg-slider__thumb.lg-glass {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  transform-origin: center;
+  transition: box-shadow .35s ease;
+  box-shadow:
+    0 6px 14px -4px var(--glass-shadow-color),
+    inset 0 1px 0 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-rim-soft),
+    inset 0 -6px 12px -8px var(--glass-caustic);
+  will-change: transform;
+}
+/* at rest a bright droplet; held, it turns to clear glass and magnifies the fill */
+.lg-slider__thumb.lg-glass { background: none; background-color: var(--glass-rim); transition: background-color .25s ease, box-shadow .35s ease; }
+.lg-slider.is-dragging .lg-slider__thumb.lg-glass { background-color: var(--glass-fill); }
+.lg-slider:focus-visible .lg-slider__thumb { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+/* ==================================================================
+   LiquidToolbar
+   ================================================================== */
+
+[data-liquid-toolbar] { display: inline-flex; flex-wrap: nowrap; gap: 0; width: max-content; }
+.lg-toolbar { pointer-events: none; z-index: 4; }
+.lg-toolbar__item {
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 52px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lg-toolbar__item[aria-pressed="true"] { color: var(--ocean); }
+.lg-toolbar__item.is-dragging { cursor: grabbing; }

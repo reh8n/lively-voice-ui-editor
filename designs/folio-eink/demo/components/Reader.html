@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:32px">
+  <div class="fo-book fo-eink" id="book">
+    <div class="fo-book__page" id="left"></div>
+    <div class="fo-book__page" id="under"></div>
+    <div class="fo-leaf" id="leaf" role="button" tabindex="0" aria-label="Turn page">
+      <div class="fo-leaf__front fo-book__page" id="front"></div>
+      <div class="fo-leaf__back fo-book__page" id="back"></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+    <span class="fo-field__help" id="where"></span>
+    <button class="fo-btn fo-btn--quiet" id="restart" data-haptic="none">Back to the beginning</button>
+  </div>
+</div>
+<script>
+  var text = [
+    "The page does not hurry you. It waits, perfectly still, until you are ready to go on.",
+    "This is the first kindness of paper: it has no opinion about how long you take.",
+    "A screen, by contrast, is always asking for something — a tap, a glance, a reply.",
+    "Electronic paper borrows the old patience. It holds an image without spending light.",
+    "When it changes, it changes all at once, with a small flicker, like a breath.",
+    "Then it is quiet again, and the only thing moving is your attention.",
+    "Readers have always written back: in margins, between lines, on the endpapers.",
+    "Those marks are a conversation that outlasts the reader, the book, and sometimes the language."
+  ];
+  function page(i) { return i < text.length ? "<p>" + text[i] + "</p><span class='fo-book__folio'>" + String(i + 41).padStart(3, "0") + "</span>" : "<p style='color:var(--ink-500);font-style:italic'>End of chapter.</p>"; }
+  var p = 0, busy = false;
+  var $ = function (id) { return document.getElementById(id); };
+  function paint() {
+    $("left").innerHTML = page(p); $("front").innerHTML = page(p + 1); $("under").innerHTML = page(p + 1);
+    $("where").textContent = "Pages " + (p + 41) + "–" + (p + 42) + " of 48";
+  }
+  function turn() {
+    if (busy || p + 2 >= text.length) return;
+    busy = true;
+    $("under").innerHTML = page(p + 3); $("back").innerHTML = page(p + 2);
+    var leaf = $("leaf"); leaf.classList.add("is-turning");
+    leaf.addEventListener("animationend", function done(e) {
+      if (e.target !== leaf) return;
+      leaf.removeEventListener("animationend", done);
+      p += 2; $("left").innerHTML = page(p); $("front").innerHTML = page(p + 1);
+      leaf.classList.remove("is-turning"); paint(); busy = false;
+    });
+  }
+  $("leaf").addEventListener("click", turn);
+  $("leaf").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") { e.preventDefault(); turn(); } });
+  $("restart").addEventListener("click", function () {
+    var f = document.createElement("div"); f.className = "fo-eink__flash"; $("book").appendChild(f); window.Folio && Folio.haptic("refresh");
+    setTimeout(function () { p = 0; paint(); }, 200);
+    setTimeout(function () { f.remove(); }, 900);
+  });
+  paint();
+</script>
+
+</body>
+</html>

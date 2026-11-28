@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelpal — Retro Design System example</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="components/bundle.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function blk(bg, w, ht) { return h('div', { style: { width: w, height: ht, background: bg, boxShadow: '0 0 0 4px var(--border)', margin: 4 } }); }
+  function App() {
+    var m = React.useState(false), modal = m[0], setModal = m[1];
+    var t = React.useState(false), toast = t[0], setToast = t[1];
+    var art = h('div', { style: { position: 'relative', width: 280, height: 220 } },
+      h('div', { style: { position: 'absolute', left: 0, bottom: 0 } }, blk('var(--plum)', 120, 160)),
+      h('div', { style: { position: 'absolute', left: 136, bottom: 0 } }, blk('var(--mint)', 64, 96)),
+      h('div', { style: { position: 'absolute', left: 216, bottom: 0 } }, blk('var(--surface-sunken)', 56, 56)),
+      h('div', { style: { position: 'absolute', left: 156, top: 24 } }, h(X.Animate, { type: 'bounce' }, blk('var(--sun)', 24, 24))));
+    return h(React.Fragment, null,
+      h(X.Navbar, { brand: 'Pixelpal', links: [{ label: 'Features', href: '#features' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }], cta: { label: 'Play free', onClick: function () { setModal(true); } } }),
+      h('main', null,
+        h(X.Hero, { eyebrow: 'New: level 2', title: h(React.Fragment, null, 'Build sites that ', h('mark', null, 'feel like games')),
+          subtitle: 'Pixel borders, arcade colours and sprite-timed motion, ready to drop into your next landing page.',
+          actions: h(React.Fragment, null, h(X.Button, { size: 'lg', onClick: function () { setModal(true); } }, 'Get started'), h(X.Button, { variant: 'secondary', size: 'lg', href: '#features' }, 'See features')), art: art }),
+        h(X.Section, { id: 'features', eyebrow: 'Why it works', title: 'Everything you need to ship', intro: 'Drop these blocks into any page. They read the tokens, so dark mode comes free.', tone: 'sunken' },
+          h(X.FeatureCard, { icon: 'A', title: 'Pixel borders' }, 'Notched 4px frames on every card, button and field.'),
+          h(X.FeatureCard, { icon: 'B', title: 'Sprite motion', tone: 'sun' }, 'Frame-stepped animations that stay snappy.'),
+          h(X.FeatureCard, { icon: 'C', title: 'Two themes', tone: 'mint' }, 'Cream by day, deep plum-black by night.')),
+        h(X.Section, { id: 'pricing', title: 'Pick your plan', intro: 'Start free. Level up when you need to.' },
+          h(X.PricingCard, { name: 'Starter', price: '$0', period: '/ month', description: 'For trying things out.', features: ['3 projects', 'Community support', 'Light + dark themes'], cta: { label: 'Start free' } }),
+          h(X.PricingCard, { name: 'Pro', price: '$12', period: '/ month', featured: true, description: 'For people shipping sites.', features: ['Unlimited projects', 'All components', 'Priority support'], cta: { label: 'Go pro', onClick: function () { setToast(true); } } }),
+          h(X.PricingCard, { name: 'Team', price: '$39', period: '/ month', description: 'For studios and teams.', features: ['Everything in Pro', '10 seats', 'Shared libraries'], cta: { label: 'Contact us' } })),
+        h(X.Section, { id: 'faq', title: 'Questions', tone: 'sunken', grid: false },
+          h('div', { style: { maxWidth: 720, margin: '0 auto' } }, h(X.Accordion, { defaultOpen: 0, items: [
+            { title: 'Is there a free plan?', content: 'Yes. Starter is free forever with up to 3 projects.' },
+            { title: 'Does it work in dark mode?', content: 'Yes. Set data-theme="dark" on <html>, or let it follow the system setting.' },
+            { title: 'Can I turn the animations off?', content: 'They switch off automatically for visitors who ask for reduced motion.' } ] })))),
+      h(X.Footer, { brand: 'Pixelpal', note: 'Pixel-perfect components for playful websites.', legal: '© 2026 Pixelpal', extra: h('a', { className: 'rt-link', href: '#' }, 'Back to top'),
+        columns: [{ title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'Pricing', href: '#pricing' }] }, { title: 'Help', links: [{ label: 'FAQ', href: '#faq' }] }] }),
+      h(X.Modal, { open: modal, onClose: function () { setModal(false); }, title: 'Start playing?',
+        actions: h(React.Fragment, null, h(X.Button, { variant: 'secondary', onClick: function () { setModal(false); } }, 'Cancel'), h(X.Button, { onClick: function () { setModal(false); setToast(true); } }, 'Start')) },
+        'Create your free account and get your first 3 projects.'),
+      h('div', { className: 'rt-toast-dock' }, toast ? h(X.Toast, { tone: 'mint', duration: 4000, onClose: function () { setToast(false); } }, 'You are in. Have fun!') : null));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>

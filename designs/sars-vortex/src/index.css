@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+/*
+ * Vortex liquid-glass theme.
+ * The app-* tokens keep their names so every existing component picks up the
+ * dark theme without per-component colour edits.
+ */
+@theme {
+  --color-app-bg: #000000;
+  --color-app-subtle: rgba(255, 255, 255, 0.06);
+  --color-app-field: rgba(255, 255, 255, 0.06);
+  --color-app-text: #f2f4f7;
+  --color-app-muted: #a9b2bf;
+  --color-app-border: rgba(255, 255, 255, 0.12);
+  --color-app-accent: #4f46e5;
+  --color-app-flare: #9db8ff;
+  --color-app-cyan: #7cc4ff;
+  --color-app-nebula: #9d74f0;
+  --font-sans: "Sora", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Metamorphous", "Sora", serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--color-app-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+/* Metamorphous carries headings, section titles and buttons; Sora stays on
+   dense data text and numbers (tabular figures, readable at 10–12 px). */
+h1,
+h2,
+h3,
+button,
+.font-display {
+  font-family: var(--font-display);
+  font-synthesis-weight: none;
+}
+.tabular-nums,
+[style*="tabular-nums"] {
+  font-family: var(--font-sans);
+}
+
+/* The indigo accent fill (#4F46E5) passes 6.3:1 behind white text; as text on
+   black it is too dark, so text and link uses switch to the lighter star tone. */
+.text-app-accent {
+  color: var(--color-app-flare);
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  color: var(--color-app-text);
+}
+select option {
+  background: #111214;
+  color: #f2f4f7;
+}
+input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-app-flare);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Liquid glass                                                        */
+/* --p (0–1) is driven per element by useGlassProximity:               */
+/*   0   = no cursor nearby  → clear, rippling liquid                  */
+/*   .45 = cursor within ~170 px → partly frosted                      */
+/*   1   = cursor on it      → fully frosted glass                     */
+/* ------------------------------------------------------------------ */
+/* In a layer so Tailwind utilities (absolute, fixed, …) can override. */
+@layer components {
+:root {
+  --lg-t0: 0.02;
+  --lg-tf: 0.14;
+  --lg-b0: 4px;
+  --lg-bf: 26px;
+}
+
+.lg {
+  --p: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.lg-liq,
+.lg-solid,
+.lg-tint,
+.lg-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.lg-liq {
+  backdrop-filter: blur(var(--lg-b0)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--lg-b0)) saturate(150%);
+  filter: url(#lgDistort);
+  opacity: calc(1 - var(--p));
+}
+.lg-solid {
+  backdrop-filter: blur(var(--lg-bf)) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--lg-bf)) saturate(190%) brightness(1.08);
+  opacity: var(--p);
+}
+.lg-tint {
+  background: rgba(
+    255,
+    255,
+    255,
+    calc(var(--lg-t0) + (var(--lg-tf) - var(--lg-t0)) * var(--p))
+  );
+}
+.lg-rim {
+  overflow: hidden;
+  opacity: calc(0.45 + 0.55 * var(--p));
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 28px rgba(255, 255, 255, 0.05);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.03) 24%,
+    transparent 55%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+.lg-rim::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 44%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 56%
+  );
+  animation: lg-sheen 11s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+.lg-c {
+  position: relative;
+  z-index: 1;
+}
+
+.lg-btn {
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lg-btn:active {
+  transform: scale(0.94);
+}
+.lg-btn[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+}
+
+@keyframes lg-sheen {
+  0% {
+    transform: translateX(-45%);
+  }
+  55%,
+  100% {
+    transform: translateX(45%);
+  }
+}
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4vw, 3vh) scale(1.12);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes hdr-in {
+  from {
+    opacity: 0;
+    transform: translateY(-130%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.step-in {
+  animation: step-in 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) backwards;
+}
+.hdr-in {
+  animation: hdr-in 1s cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+}
+@keyframes hero-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg);
+  }
+}
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ws-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes step-flash {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(157, 184, 255, 0);
+  }
+  25% {
+    box-shadow: inset 0 0 0 1px rgba(157, 184, 255, 0.9);
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px rgba(157, 184, 255, 0);
+  }
+}
+.hero-pop {
+  animation: hero-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.ws-in {
+  animation: ws-in 0.9s cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+}
+.step-flash {
+  animation: step-flash 1.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaflet on black                                                    */
+/* ------------------------------------------------------------------ */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  font-family: var(--font-sans);
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: rgba(20, 22, 26, 0.85);
+  color: #f2f4f7;
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+.leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: #a9b2bf !important;
+}
+.leaflet-control-attribution a {
+  color: #9db8ff !important;
+}
+.leaflet-tooltip,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: rgba(20, 22, 26, 0.92);
+  color: #f2f4f7;
+  border-color: rgba(255, 255, 255, 0.14);
+}

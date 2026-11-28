@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="position:relative;width:960px;height:288px;overflow:hidden">
+  <style>
+    .cv-ink{fill:var(--ink-900)} .cv-graphite{fill:var(--ink-500)} .cv-wash{fill:var(--highlight)} .cv-pen{fill:var(--sepia)}
+    .cv-blk{rx:var(--radius-0)}
+    .cv-rule{stroke:var(--hairline-300);stroke-width:var(--stroke-hair);fill:none}
+    .cv-name{position:absolute;left:48px;bottom:64px;margin:0;font:400 120px/.92 var(--font-serif);letter-spacing:-0.03em;color:var(--ink-900);max-width:440px}
+    .cv-tag{position:absolute;left:52px;bottom:36px;margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-500);max-width:440px}
+  </style>
+  <svg width="960" height="288" viewBox="0 0 960 288" style="position:absolute;inset:0" aria-hidden="true">
+    <!-- blocks: ink-900 144×240 slab, ink-500 168×192, highlight 144×144, sepia 48×72 (space-18, space-12, space-6 multiples)
+         arrangement: one tall ink slab bleeding off the top with a graphite block bleeding right/bottom, a wash leaf and a small pen block bleeding bottom
+         pattern: "editorial serif, borders not shadows" → four ruled notebook lines at the reading pitch rounded to space-18 (72px), hairline-300 at stroke-hair
+         scales: spacing space-6/space-12/space-18; radius-0 (pages have square corners) -->
+    <rect class="cv-wash cv-blk" x="504" y="72" width="144" height="144"/>
+    <rect class="cv-ink cv-blk" x="648" y="0" width="144" height="240"/>
+    <rect class="cv-graphite cv-blk" x="792" y="96" width="168" height="192"/>
+    <rect class="cv-pen cv-blk" x="600" y="216" width="48" height="72"/>
+    <line class="cv-rule" x1="480" y1="36" x2="960" y2="36"/>
+    <line class="cv-rule" x1="480" y1="108" x2="960" y2="108"/>
+    <line class="cv-rule" x1="480" y1="180" x2="960" y2="180"/>
+    <line class="cv-rule" x1="480" y1="252" x2="960" y2="252"/>
+  </svg>
+  <h1 class="cv-name">Folio</h1>
+  <p class="cv-tag">A study sanctuary on electronic paper.</p>
+</div>
+
+</body>
+</html>

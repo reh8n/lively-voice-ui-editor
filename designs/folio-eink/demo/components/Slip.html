@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slip — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+  <button class="fo-btn" id="show">Save page</button>
+  <div id="slot"></div>
+</div>
+<script>
+  var slot = document.getElementById("slot"), t;
+  function show() {
+    clearTimeout(t);
+    slot.innerHTML = '<div class="fo-slip" role="status">Page saved to “Seminar”.<button class="fo-btn fo-btn--quiet">Undo</button></div>';
+    var s = slot.firstChild;
+    t = setTimeout(function () { s.classList.add("is-leaving"); setTimeout(function () { s.remove(); }, 200); }, 4000);
+  }
+  document.getElementById("show").addEventListener("click", show);
+  show();
+</script>
+
+</body>
+</html>

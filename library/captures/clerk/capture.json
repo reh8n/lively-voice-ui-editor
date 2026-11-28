@@ -1,0 +1,1309 @@
+{
+  "url": "https://clerk.com",
+  "capturedAt": "2026-11-03T05:43:24.769Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png"
+  ],
+  "hovers": [
+    {
+      "x": -1,
+      "y": -1,
+      "w": 148.59375,
+      "h": 30,
+      "moving": true,
+      "text": "Skip to main content",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(66, 67, 77) 0px 0px 0px 0.5px, oklab(0.999994 0.0000455678 0.0000200868 / 0.07) 0px 1px 0px 0px inset, oklab(0.249859 0.00254738 -0.00901626 / 0.2) 0px 1px 3px 0px",
+        "background": "rgb(66, 67, 77)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 1185.484375,
+      "y": 56,
+      "w": 63.234375,
+      "h": 26,
+      "moving": true,
+      "text": "Sign in",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(19, 19, 22, 0.02)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, box-shadow 0.1s cubic-bezier(0.33, 1, 0.68, 1)"
+      }
+    },
+    {
+      "x": 1258.21875,
+      "y": 56,
+      "w": 67.78125,
+      "h": 26,
+      "moving": true,
+      "text": "Sign up",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(19, 19, 22, 0.02)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, box-shadow 0.1s cubic-bezier(0.33, 1, 0.68, 1)"
+      }
+    },
+    {
+      "x": 627.640625,
+      "y": 1675.40625,
+      "w": 184.703125,
+      "h": 24,
+      "moving": true,
+      "text": "Explore user authentication",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 112,
+      "y": 3580.40625,
+      "w": 150.953125,
+      "h": 24,
+      "moving": true,
+      "text": "Explore Multi-tenancy",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 300,
+      "y": 4840.09375,
+      "w": 160.265625,
+      "h": 24,
+      "moving": true,
+      "text": "Explore the MCP server",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 608,
+      "y": 4840.09375,
+      "w": 110.046875,
+      "h": 24,
+      "moving": true,
+      "text": "Explore the CLI",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 916,
+      "y": 4840.09375,
+      "w": 163.421875,
+      "h": 24,
+      "moving": true,
+      "text": "Explore Clerk for agents",
+      "shots": [
+        "hover-07-before.png",
+        "hover-07-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(19, 19, 22)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 350.234375,
+      "y": 5377.09375,
+      "w": 107.53125,
+      "h": 24,
+      "moving": true,
+      "text": "All frameworks",
+      "shots": [
+        "hover-08-before.png",
+        "hover-08-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0.4, 0.36, 0, 1)"
+      }
+    },
+    {
+      "x": 120,
+      "y": 5465.09375,
+      "w": 189.984375,
+      "h": 140,
+      "moving": true,
+      "text": "Next.js",
+      "shots": [
+        "hover-09-before.png",
+        "hover-09-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(19, 19, 22)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "border-color, z-index 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    }
+  ],
+  "title": "Clerk | Authentication and User Management",
+  "height": 7153,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "ynmefG_tabs-fade-start",
+      "target": "div.relative.flex.items-stretch",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "ynmefG_tabs-fade-end",
+      "target": "div.relative.flex.items-stretch",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "marquee",
+      "target": "div.animate-marquee.flex.w-max",
+      "duration": 100000,
+      "delay": -40000,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "translate": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "translate": "-50%",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "marquee",
+      "target": "div.animate-marquee.flex.w-max",
+      "duration": 57000,
+      "delay": -10000,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "translate": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "translate": "-50%",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "marquee",
+      "target": "div.animate-marquee.flex.w-max",
+      "duration": 44000,
+      "delay": -30000,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "replace",
+          "translate": "none",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "translate": "-50%",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes fade-in { \n  0% { opacity: var(--fade-in-from,0); }\n  100% { opacity: var(--fade-in-to,1); }\n}",
+    "@keyframes letter-reveal { \n  0% { opacity: 0; filter: blur(2px); }\n  100% { opacity: 1; filter: blur(); }\n}",
+    "@keyframes blink { \n  0%, 100% { opacity: 1; }\n  50% { opacity: 0; }\n}",
+    "@keyframes float { \n  0%, 100% { translate: 0px; }\n  50% { translate: 0 var(--float-distance,-.75rem); }\n}",
+    "@keyframes marquee { \n  100% { translate: -50%; }\n}",
+    "@keyframes spin { \n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes ynmefG_tabs-fade-start { \n  0% { --tabs-fade-start: 0px; }\n  100% { --tabs-fade-start: var(--tabs-fade); }\n}",
+    "@keyframes ynmefG_tabs-fade-end { \n  0% { --tabs-fade-end: var(--tabs-fade); }\n  100% { --tabs-fade-end: 0px; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "a.group.relative.isolate",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "div.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "div.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "ellipse.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "ellipse.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "path.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "div.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "svg.[transition:color_450ms_cubic-bezier(0.33,1,0.68,1),background-color_450ms_cubic-bezier(0.33,1,0.68,1),fill_450ms_cubic-bezier(0.33,1,0.68,1),stroke_450ms_cubic-bezier(0.33,1,0.68,1),transform_200ms_cubic-bezier(0.33,1,0.68,1),opacity_200ms_cubic-bezier(0.33,1,0.68,1)].h-full.w-full",
+      "property": "color, background-color, fill, stroke, transform, opacity",
+      "duration": "0.45s, 0.45s, 0.45s, 0.45s, 0.2s, 0.2s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "svg.[transition:color_450ms_cubic-bezier(0.33,1,0.68,1),background-color_450ms_cubic-bezier(0.33,1,0.68,1),fill_450ms_cubic-bezier(0.33,1,0.68,1),stroke_450ms_cubic-bezier(0.33,1,0.68,1),transform_200ms_cubic-bezier(0.33,1,0.68,1),opacity_200ms_cubic-bezier(0.33,1,0.68,1)].h-full.w-full",
+      "property": "color, background-color, fill, stroke, transform, opacity",
+      "duration": "0.45s, 0.45s, 0.45s, 0.45s, 0.2s, 0.2s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "svg.[transition:color_450ms_cubic-bezier(0.33,1,0.68,1),background-color_450ms_cubic-bezier(0.33,1,0.68,1),fill_450ms_cubic-bezier(0.33,1,0.68,1),stroke_450ms_cubic-bezier(0.33,1,0.68,1),transform_200ms_cubic-bezier(0.33,1,0.68,1),opacity_200ms_cubic-bezier(0.33,1,0.68,1)].h-full.w-full",
+      "property": "color, background-color, fill, stroke, transform, opacity",
+      "duration": "0.45s, 0.45s, 0.45s, 0.45s, 0.2s, 0.2s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "svg.[transition:color_450ms_cubic-bezier(0.33,1,0.68,1),background-color_450ms_cubic-bezier(0.33,1,0.68,1),fill_450ms_cubic-bezier(0.33,1,0.68,1),stroke_450ms_cubic-bezier(0.33,1,0.68,1),transform_200ms_cubic-bezier(0.33,1,0.68,1),opacity_200ms_cubic-bezier(0.33,1,0.68,1)].h-full.w-full",
+      "property": "color, background-color, fill, stroke, transform, opacity",
+      "duration": "0.45s, 0.45s, 0.45s, 0.45s, 0.2s, 0.2s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "svg.[transition:color_450ms_cubic-bezier(0.33,1,0.68,1),background-color_450ms_cubic-bezier(0.33,1,0.68,1),fill_450ms_cubic-bezier(0.33,1,0.68,1),stroke_450ms_cubic-bezier(0.33,1,0.68,1),transform_200ms_cubic-bezier(0.33,1,0.68,1),opacity_200ms_cubic-bezier(0.33,1,0.68,1)].h-full.w-full",
+      "property": "color, background-color, fill, stroke, transform, opacity",
+      "duration": "0.45s, 0.45s, 0.45s, 0.45s, 0.2s, 0.2s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background].duration-450.ease-[cubic-bezier(0.33,1,0.68,1)]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "button.group.label-3.relative",
+      "property": "color, background-color, border-color, box-shadow",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "a.group.label-3.relative",
+      "property": "color, background-color, border-color, box-shadow",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "#react-aria-_R_5mb5tabdb_",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow, background",
+      "duration": "0.45s",
+      "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+    },
+    {
+      "target": "span.group.relative.isolate",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "svg.ml-2.h-2.5.w-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "svg.-ml-2.5.h-2.5.w-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "div.w-(--bar-w).max-w-full.motion-reduce:transition-none!",
+      "property": "width",
+      "duration": "0.35s",
+      "easing": "linear(0 0%, 0.2658 9.09091%, 0.6328 18.1818%, 0.8659 27.2727%, 0.972 36.3636%, 1.0063 45.4545%, 1.0109 54.5455%, 1.0073 63.6364%, 1.0034 72.7273%, 1.0012 81.8182%, 1.0002 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.flex.min-w-0.flex-1",
+      "property": "opacity",
+      "duration": "0.35s",
+      "easing": "linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.35s",
+      "easing": "linear(0 0%, 0.2831 9.09091%, 0.6655 18.1818%, 0.8966 27.2727%, 0.9918 36.3636%, 1.0156 45.4545%, 1.0135 54.5455%, 1.007 63.6364%, 1.0025 72.7273%, 1.0004 81.8182%, 1 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.35s",
+      "easing": "linear(0 0%, 0.2312 9.09091%, 0.5856 18.1818%, 0.8388 27.2727%, 0.9684 36.3636%, 1.0154 45.4545%, 1.0222 54.5455%, 1.0156 63.6364%, 1.0079 72.7273%, 1.0028 81.8182%, 1.0004 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.size-(--bubble).[grid-area:1/1]",
+      "property": "translate, opacity, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%), linear(0 0%, 0.1812 9.09091%, 0.4669 18.1818%, 0.6943 27.2727%, 0.8403 36.3636%, 0.9233 45.4545%, 0.9664 54.5455%, 0.9869 63.6364%, 0.9958 72.7273%, 0.9992 81.8182%, 1.0003 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.grid.size-full.place-items-center",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "linear(0 0%, 0.2068 8.33333%, 0.5454 16.6667%, 0.8077 25%, 0.9556 33.3333%, 1.0168 41.6667%, 1.0299 50%, 1.0237 58.3333%, 1.0135 66.6667%, 1.0057 75%, 1.0013 83.3333%, 0.9995 91.6667%, 1 100%)"
+    },
+    {
+      "target": "span.relative.grid.h-(--bubble)",
+      "property": "--prompt-press",
+      "duration": "0.3s",
+      "easing": "linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.body-3.grid.origin-right",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.-my-1.px-4.py-1",
+      "property": "opacity, filter",
+      "duration": "0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.absolute.inset-y-0.right-0",
+      "property": "opacity, filter, transform",
+      "duration": "0.35s, 0.35s, 0.3s",
+      "easing": "linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3763 11.1111%, 0.782 22.2222%, 0.9614 33.3333%, 1.0079 44.4444%, 1.0098 55.5556%, 1.0045 66.6667%, 1.0012 77.7778%, 1.0001 88.8889%, 1 100%)"
+    },
+    {
+      "target": "span.will-change-[opacity,filter,scale].[grid-area:1/1]",
+      "property": "opacity, filter, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%)"
+    },
+    {
+      "target": "svg.size-3.5.translate-[0.5px].will-change-[opacity,filter,scale]",
+      "property": "opacity, filter, scale",
+      "duration": "0.35s, 0.35s, 0.35s",
+      "easing": "linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%), linear(0 0%, 0.3049 9.09091%, 0.6506 18.1818%, 0.8453 27.2727%, 0.936 36.3636%, 0.9746 45.4545%, 0.9902 54.5455%, 0.9963 63.6364%, 0.9986 72.7273%, 0.9995 81.8182%, 1 90.9091%, 1 100%)"
+    },
+    {
+      "target": "span.absolute.inset-0.-z-10",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.absolute.inset-0.-z-10",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "linear"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.absolute.inset-0.-z-10",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "linear"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.absolute.inset-0.-z-10",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "linear"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.translate-x-(--x-mob).translate-y-(--y-mob).md:translate-x-(--x)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.hidden.md:block",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.top-(--tm).left-(--lm)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.translate-x-(--x-mob).translate-y-(--y-mob).md:translate-x-(--x)",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.transition",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.transition",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.transition",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.transition",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.transition",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-[calc(506/16*1rem)].w-[calc(720/16*1rem)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-fit.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-fit.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-fit.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-fit.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-fit.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-[calc(506/16*1rem)].w-[calc(720/16*1rem)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.isolate.rounded-lg",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.origin-top-left.transition-opacity",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-[calc(506/16*1rem)].w-[calc(720/16*1rem)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.group.flex.h-7.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.group.flex.h-7.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.group.flex.h-7.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "label.group.relative.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "label.group.relative.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "label.group.relative.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.relative.inline-block.size-2",
+      "property": "border",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.isolate",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "svg.ml-2.h-2.5.w-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "svg.-ml-2.5.h-2.5.w-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    },
+    {
+      "target": "div.text-2xs/4.font-mono.text-gray-500",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.inset-0.z-30",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.ring-gray-850.mt-6.rounded-md",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.inset-0.z-30",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.md:text-2xs.font-mono.text-[10px]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.isolate",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0.36, 0, 1)"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 1,
+    "video": 0
+  },
+  "scripts": [
+    "https://www.redditstatic.com/ads/pixel.js",
+    "https://static.ads-twitter.com/uwt.js",
+    "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+    "https://clerk.com/_next/static/immutable/chunks/3k1qpfp-k-7_g.js",
+    "https://clerk.com/_next/static/immutable/chunks/2y9bonsgryd2y.js",
+    "https://clerk.com/_next/static/immutable/chunks/0rbu4ao3j4q2_.js",
+    "https://clerk.com/_next/static/immutable/chunks/turbopack-1byz1flvc-bu1.js",
+    "https://clerk.com/_next/static/immutable/chunks/2qvfbhrijd8re.js",
+    "https://clerk.com/_next/static/immutable/chunks/2jsba3armr6g7.js",
+    "https://clerk.com/_next/static/immutable/chunks/26x9c7o-re10a.js",
+    "https://clerk.com/_next/static/immutable/chunks/2bnhga5waid40.js",
+    "https://clerk.com/_next/static/immutable/chunks/3rxdsyf_t4kys.js",
+    "https://clerk.com/_next/static/immutable/chunks/0_2enhvf-n9-8.js",
+    "https://clerk.com/_next/static/immutable/chunks/0f64rwcbofjog.js",
+    "https://clerk.com/_next/static/immutable/chunks/2tt5d662bz0re.js",
+    "https://clerk.com/_next/static/immutable/chunks/10r-adoyjq-mg.js",
+    "https://clerk.com/_next/static/immutable/chunks/2ndreqz_vddjq.js",
+    "https://clerk.com/_next/static/immutable/chunks/322qc5gxq32zy.js",
+    "https://clerk.com/_next/static/immutable/chunks/3yx3cg6xj-2kr.js",
+    "https://clerk.com/_next/static/immutable/chunks/20x6plt8gdhuf.js",
+    "https://clerk.com/_next/static/immutable/chunks/30ku7lf1z0igb.js",
+    "https://clerk.com/_next/static/immutable/chunks/2-rzu2ql2js-v.js",
+    "https://clerk.com/_next/static/immutable/chunks/39xjxqhulov5a.js",
+    "https://clerk.com/_next/static/immutable/chunks/1by_m0sknhs6l.js",
+    "https://clerk.com/_next/static/immutable/chunks/0lohz-e4xjhty.js",
+    "https://clerk.com/_next/static/immutable/chunks/00eh0gdg0ri5l.js",
+    "https://clerk.com/_next/static/immutable/chunks/11w5mxvivsszf.js",
+    "https://clerk.com/_next/static/immutable/chunks/3ewjinpqgwrh2.js",
+    "https://clerk.com/_next/static/immutable/chunks/42msc_woz58qh.js",
+    "https://clerk.com/_next/static/immutable/chunks/3q008x55qxuqb.js",
+    "https://clerk.com/_next/static/immutable/chunks/2z9n-0-yv7mqx.js",
+    "https://clerk.com/_next/static/immutable/chunks/19ntlr6xa1wy0.js",
+    "https://clerk.com/_next/static/immutable/chunks/2bjhva52sn05l.js",
+    "https://clerk.com/_next/static/immutable/chunks/0_bwrj-tvs70c.js",
+    "https://clerk.com/_next/static/immutable/chunks/32gr9cobkwswe.js",
+    "https://clerk.com/_next/static/immutable/chunks/10yd3fel208u0.js",
+    "https://clerk.com/_next/static/immutable/chunks/2l7b51w2152pc.js",
+    "https://clerk.clerk.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js",
+    "https://clerk.com/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+    "https://clerk.com/_proxy/dub/script.js"
+  ]
+}

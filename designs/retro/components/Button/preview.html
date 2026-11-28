@@ -1,0 +1,12 @@
+<!-- @dsCard group="Actions" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root" class="rt-row"></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, h(X.Button, null, 'Start'), h(X.Button, { variant: 'secondary' }, 'Options'), h(X.Button, { variant: 'warning', size: 'sm' }, 'Hint'), h(X.Button, { variant: 'success' }, 'Save'), h(X.Button, { variant: 'danger' }, 'Quit'), h(X.Button, { disabled: true }, 'Locked')));
+</script>
+</body>
+</html>

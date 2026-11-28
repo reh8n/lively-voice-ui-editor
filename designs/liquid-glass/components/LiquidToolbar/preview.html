@@ -1,0 +1,39 @@
+<!-- @dsCard group="Actions" height=420 subtitle="Drag a button up out of the bar: it necks off into its own droplet. Drop it near the bar to flow back in." -->
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "dark");</script>
+<script src="../bundle.js"></script>
+
+<meta charset="utf-8">
+<title>LiquidToolbar — preview</title>
+<style>
+  .stage { height: 420px; }
+  .stage .lg-backdrop__globe { width: 760px; top: 46%; }
+  .bar { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); }
+  .dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: currentColor; }
+</style>
+</head>
+<body>
+<div class="stage lg-backdrop" id="stage">
+  <div class="lg-backdrop__globe"></div>
+  <div class="bar" id="bar" aria-label="Globe tools">
+    <button type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span>Orbit</button>
+    <button type="button" aria-pressed="false">Weather</button>
+    <button type="button" aria-pressed="false">Night</button>
+    <button type="button">Share</button>
+  </div>
+</div>
+<script>
+  var stage = document.getElementById('stage');
+  var field = window.LiquidGlass.MagneticField(stage);
+  window.LiquidGlass.LiquidToolbar(document.getElementById('bar'), { field: field, label: 'Globe tools' });
+  // toggles keep working: a drag never counts as a click
+  document.querySelectorAll('#bar [aria-pressed]').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  });
+</script>
+</body>
+</html>

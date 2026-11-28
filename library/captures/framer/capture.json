@@ -1,0 +1,392 @@
+{
+  "url": "https://www.framer.com",
+  "capturedAt": "2026-11-03T05:42:48.362Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png",
+    "scroll-10.png",
+    "scroll-11.png",
+    "scroll-12.png",
+    "scroll-13.png",
+    "scroll-14.png",
+    "scroll-15.png",
+    "scroll-16.png",
+    "scroll-17.png",
+    "scroll-18.png"
+  ],
+  "hovers": [],
+  "title": "Framer: Free website builder and AI design agent",
+  "height": 12365,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer-Raqqoqkleua76l5dp",
+      "target": "p.text-shimmer-Raqqoqkleua76l5dp",
+      "duration": 5000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "50%",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-100%",
+          "backgroundPositionY": "50%",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "Animation",
+      "name": null,
+      "target": "div.framer-tgz4ad-container",
+      "duration": 400,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.001",
+          "computedOffset": 0
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0233881",
+          "computedOffset": 0.025
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0803091",
+          "computedOffset": 0.05
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.158921",
+          "computedOffset": 0.075
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.249346",
+          "computedOffset": 0.1
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.34419",
+          "computedOffset": 0.125
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.438108",
+          "computedOffset": 0.15
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.527408",
+          "computedOffset": 0.175
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.609709",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.683645",
+          "computedOffset": 0.225
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.748619",
+          "computedOffset": 0.25
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.804589",
+          "computedOffset": 0.275
+        }
+      ]
+    },
+    {
+      "type": "Animation",
+      "name": null,
+      "target": "div.framer-2ycu6x-container",
+      "duration": 400,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.001",
+          "computedOffset": 0
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0233881",
+          "computedOffset": 0.025
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0803091",
+          "computedOffset": 0.05
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.158921",
+          "computedOffset": 0.075
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.249346",
+          "computedOffset": 0.1
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.34419",
+          "computedOffset": 0.125
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.438108",
+          "computedOffset": 0.15
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.527408",
+          "computedOffset": 0.175
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.609709",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.683645",
+          "computedOffset": 0.225
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.748619",
+          "computedOffset": 0.25
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.804589",
+          "computedOffset": 0.275
+        }
+      ]
+    },
+    {
+      "type": "Animation",
+      "name": null,
+      "target": "div.framer-cb9ku1-container",
+      "duration": 1000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.001",
+          "computedOffset": 0
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.00500525",
+          "computedOffset": 0.01
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0160754",
+          "computedOffset": 0.02
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0329329",
+          "computedOffset": 0.03
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.054471",
+          "computedOffset": 0.04
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.0797327",
+          "computedOffset": 0.05
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.107894",
+          "computedOffset": 0.06
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.138246",
+          "computedOffset": 0.07
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.170184",
+          "computedOffset": 0.08
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.203192",
+          "computedOffset": 0.09
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.236833",
+          "computedOffset": 0.1
+        },
+        {
+          "offset": null,
+          "easing": "linear",
+          "composite": "auto",
+          "opacity": "0.270738",
+          "computedOffset": 0.11
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes __framer-blink-input { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes shimmer-Raqqoqkleua76l5dp { \n  0%, 0% { background-position: 200% center; }\n  100% { background-position: -100% center; }\n}",
+    "@keyframes __framer-editorbar-spinner-spin { \n  100% { transform: rotate(360deg); }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "#__framer-flap",
+      "property": "all",
+      "duration": "0.3s",
+      "easing": "ease-in-out"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "lottie": false,
+    "framerMotion": true,
+    "webgl": 0,
+    "video": 6
+  },
+  "scripts": [
+    "https://js-eu1.hs-analytics.net/analytics/1793684400000/144411337.js",
+    "https://js-eu1.hs-banner.com/v2/144411337/banner.js",
+    "https://bzrcdn.openai.com/sdk/oaiq.min.js",
+    "https://d34r8q7sht0t9k.cloudfront.net/tag.js",
+    "https://static.ads-twitter.com/uwt.js",
+    "https://www.googletagmanager.com/gtag/js?id=G-QZ2MPXED80&cx=c&gtm=4e6au1h1",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-KQFN6BX",
+    "https://www.dubcdn.com/analytics/script.js",
+    "https://ingest.promptwatch.com/js/client.min.js",
+    "https://www.dubcdn.com/analytics/script.js",
+    "https://events.framer.com/script?v=2",
+    "https://framerusercontent.com/sites/3BJ9zINIeWtEEVRMAcoTL8/script_main.KfKH69lY.mjs",
+    "https://accounts.google.com/gsi/client",
+    "https://js-eu1.hs-scripts.com/144411337.js"
+  ]
+}

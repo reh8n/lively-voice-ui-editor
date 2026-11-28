@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lively Effects</title>
+  <style>
+    :root { --bg: #0b0b10; --panel: #14141c; --line: #26263a; --text: #ececf4; --muted: #9a9ab0; --accent: #8b6cff; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 16px 120px; }
+    h1 { font-size: 32px; margin: 0 0 6px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); margin: 0 0 40px; max-width: 640px; }
+    .fx { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); margin-bottom: 32px; overflow: hidden; }
+    .fx-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 18px 20px 0; }
+    .fx-head h2 { font-size: 18px; margin: 0; }
+    .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; }
+    .say { width: 100%; color: var(--muted); font-size: 14px; }
+    .say q { color: var(--text); }
+    .stage { margin: 16px 20px; padding: 32px; border-radius: 12px; background: #07070b; border: 1px solid var(--line); min-height: 220px; display: grid; place-items: center; overflow: hidden; }
+    .stage > * { width: 100%; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 0 20px 18px; font-size: 13px; color: var(--muted); }
+    .controls label { display: flex; gap: 8px; align-items: center; }
+    .controls input[type=range] { width: 120px; accent-color: var(--accent); }
+    .controls output { min-width: 3.5em; color: var(--text); font-variant-numeric: tabular-nums; }
+    button { font: inherit; color: var(--text); background: #1e1e2c; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .credits { padding: 0 20px 18px; font-size: 12px; color: var(--muted); }
+    .credits a { color: var(--muted); }
+    .empty { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap" data-lively-root>
+    <h1>Lively effects</h1>
+    <p class="lead">Animated effects Lively can add to any element. Say the phrase while pointing at something, or try them here: toggle each one and adjust its settings.</p>
+    <div id="list"><p class="empty">Loading components…</p></div>
+  </div>
+  <script src="/lively/lively.js"></script>
+  <script>
+    const list = document.getElementById('list');
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // Lively loads components asynchronously; render once the registry's components are all in
+    async function ready() {
+      const reg = await fetch('/lively/components/registry.json').then((r) => r.json()).catch(() => ({ components: [] }));
+      const names = reg.components.map((c) => c.name);
+      for (let i = 0; i < 100 && !names.every((n) => window.Lively?.effects().some((c) => c.name === n)); i++) await new Promise((r) => setTimeout(r, 50));
+      return names;
+    }
+
+    function toggle(target, name, on) {
+      const tokens = new Set((target.getAttribute('data-lv-fx') || '').split(' ').filter(Boolean));
+      if (on) {
+        tokens.add(name);
+        target.setAttribute('data-lv-fx', [...tokens].join(' '));
+        target.style.setProperty('--lv-fx-in', '1');
+        target.animate([{ '--lv-fx-in': 0 }, { '--lv-fx-in': 1 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      } else {
+        target.animate([{ '--lv-fx-in': 1 }, { '--lv-fx-in': 0 }], { duration: 400, easing: 'ease-in' }).onfinish = () => {
+          tokens.delete(name);
+          if (tokens.size) target.setAttribute('data-lv-fx', [...tokens].join(' '));
+          else target.removeAttribute('data-lv-fx');
+          target.style.removeProperty('--lv-fx-in');
+        };
+      }
+    }
+
+    function slider(target, prop, label, min, max, step, value, unit = '') {
+      const row = document.createElement('label');
+      row.innerHTML = `${esc(label)} <input type="range" min="${min}" max="${max}" step="${step}" value="${value}"> <output>${value}${unit}</output>`;
+      const input = row.querySelector('input');
+      input.addEventListener('input', () => { target.style.setProperty(prop, input.value + unit); row.querySelector('output').textContent = input.value + unit; });
+      return row;
+    }
+
+    ready().then((names) => {
+      list.innerHTML = names.length ? '' : '<p class="empty">No components yet.</p>';
+      for (const name of names) {
+        const def = window.Lively.effects().find((c) => c.name === name);
+        if (!def) continue; // listed in the registry but its file hasn't loaded (not built yet, or a 404)
+        const full = window.Lively._fx?.[name] || def;
+        const card = document.createElement('section');
+        card.className = 'fx';
+        card.innerHTML = `
+          <div class="fx-head"><h2>${esc(def.label)}</h2><span class="tag">${esc(def.category)}</span>${(def.vibe || []).map((v) => `<span class="tag">${esc(v)}</span>`).join('')}
+            <div class="say">Say <q>${esc(def.example)}</q></div></div>
+          <div class="stage">${full.demo || '<div data-demo-target style="padding:40px;border-radius:12px;background:#1a1a26">Sample element</div>'}</div>
+          <div class="controls"></div>
+          <div class="credits"></div>`;
+        list.append(card);
+        const stageTarget = card.querySelector('[data-demo-target]');
+        const targets = full.target === 'children' ? [...stageTarget.children] : [stageTarget];
+        const controls = card.querySelector('.controls');
+        const btn = document.createElement('button');
+        btn.textContent = 'On';
+        btn.setAttribute('aria-pressed', 'true');
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(on));
+          btn.textContent = on ? 'On' : 'Off';
+          for (const t of targets) toggle(t, name, on);
+        });
+        controls.append(btn);
+        const all = (fn) => (el) => { for (const t of targets) fn(t); };
+        // Sliders write to the demo target; children inherit the registered variables
+        controls.append(slider(stageTarget, '--lv-fx-strength', 'Strength', 0.2, 3, 0.1, 1));
+        controls.append(slider(stageTarget, '--lv-fx-speed', 'Duration ×', 0.25, 3, 0.05, 1));
+        const color = document.createElement('label');
+        color.innerHTML = 'Colour <input type="color" value="#8b6cff">';
+        color.querySelector('input').addEventListener('input', (e) => stageTarget.style.setProperty('--lv-fx-color', e.target.value));
+        controls.append(color);
+        for (const [prop, [syntax, initial, internal]] of Object.entries(full.vars || {})) {
+          if (internal) continue;
+          const m = /^(-?[\d.]+)(px|ms|s|deg|%)?$/.exec(initial);
+          if (!m) continue;
+          const v = parseFloat(m[1]);
+          const max = Math.max(1, Math.abs(v) * 3);
+          controls.append(slider(stageTarget, prop, prop.replace(/^--lv-[a-z]+-/, ''), 0, max, max / 100, v, m[2] || ''));
+        }
+        card.querySelector('.credits').innerHTML = [
+          full.source ? `Motion studied from: ${esc(full.source)}` : '',
+          ...(full.credits || []).map((c) => `Technique: <a href="${esc(c.url)}">${esc(c.name)}</a> (${esc(c.license)}, ${esc(c.use)})`),
+        ].filter(Boolean).join(' · ');
+        for (const t of targets) toggle(t, name, true);
+      }
+    });
+  </script>
+</body>
+</html>

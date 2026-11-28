@@ -1,0 +1,1236 @@
+{
+  "url": "https://vercel.com",
+  "capturedAt": "2026-11-03T05:42:37.798Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png"
+  ],
+  "hovers": [
+    {
+      "x": 1152.328125,
+      "y": 16,
+      "w": 100.578125,
+      "h": 32,
+      "moving": true,
+      "text": "Get a Demo",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(235, 235, 235) 0px 0px 0px 1px",
+        "background": "rgb(242, 242, 242)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "all 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 1264.90625,
+      "y": 16,
+      "w": 63.9375,
+      "h": 32,
+      "moving": true,
+      "text": "Log In",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(235, 235, 235) 0px 0px 0px 1px",
+        "background": "rgb(242, 242, 242)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "all 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 1340.84375,
+      "y": 16,
+      "w": 75.15625,
+      "h": 32,
+      "moving": true,
+      "text": "Sign Up",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(56, 56, 56)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "all 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 176,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 216,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 256,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 296,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 336,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-07-before.png",
+        "hover-07-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 376,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-08-before.png",
+        "hover-08-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 12,
+      "y": 468,
+      "w": 1416,
+      "h": 40,
+      "moving": true,
+      "text": "",
+      "shots": [
+        "hover-09-before.png",
+        "hover-09-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    }
+  ],
+  "title": "Agentic Infrastructure - Vercel",
+  "height": 5333,
+  "animations": [],
+  "keyframes": [
+    "@keyframes soft-fade-in { \n  0% { opacity: 0.3; }\n  100% { opacity: 1; }\n}",
+    "@keyframes show { \n  0% { transform: translate3d(0, var(--translate-y-start), 0); opacity: 0; }\n  100% { transform: translate3d(0, var(--translate-y-end), 0); opacity: 1; }\n}",
+    "@keyframes hide { \n  0% { transform: translate3d(0, var(--translate-y-end), 0); opacity: 1; }\n  100% { transform: translate3d(0, var(--translate-y-start), 0); opacity: 0; }\n}",
+    "@keyframes fade-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes fade-out { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes spinner-opacity { \n  0% { opacity: 1; }\n  100% { opacity: 0.15; }\n}",
+    "@keyframes slide-in { \n  0% { opacity: 0; transform: translateY(75%); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes fade-slide-in { \n  0% { opacity: 0; transform: translateY(-8px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes blue-glow { \n  0%, 100% { box-shadow: 0 0 10px var(--ds-blue-200), 0 0 20px var(--ds-blue-100); }\n  50% { box-shadow: 0 0 30px var(--ds-blue-400), 0 0 60px var(--ds-blue-200); }\n}",
+    "@keyframes thinking-loader { \n  0% { background-position: 100% center; }\n  100% { background-position: 0% center; }\n}",
+    "@keyframes bar-pulse { \n  0%, 100% { transform: scaleY(0.5); }\n  50% { transform: scaleY(1); }\n}",
+    "@keyframes logo-carousel { \n  0% { opacity: 0; }\n  3% { opacity: 1; }\n  22% { opacity: 1; }\n  25% { opacity: 0; }\n  100% { opacity: 0; }\n}",
+    "@keyframes sandbox-left { \n  0% { transform: translate(0px) rotate(0deg); }\n  50% { transform: translate(-80px) rotate(-6deg); }\n  100% { z-index: 0; opacity: 0.5; transform: translate(0px) rotate(0deg); }\n}",
+    "@keyframes sandbox-right { \n  0% { transform: translate(0px) rotate(0deg); }\n  50% { transform: translate(80px) rotate(6deg); }\n  100% { z-index: 10; transform: translate(0px) rotate(0deg); }\n}",
+    "@keyframes sandbox-left-reverse { \n  0% { z-index: 0; opacity: 0.5; transform: translate(0px) rotate(0deg); }\n  50% { transform: translate(-80px) rotate(-6deg); }\n  100% { z-index: 10; opacity: 1; transform: translate(0px) rotate(0deg); }\n}",
+    "@keyframes sandbox-right-reverse { \n  0% { z-index: 10; transform: translate(0px) rotate(0deg); }\n  50% { transform: translate(80px) rotate(6deg); }\n  100% { z-index: 0; transform: translate(0px) rotate(0deg); }\n}",
+    "@keyframes blink { \n  0% { opacity: 0.2; }\n  20% { opacity: 1; }\n  100% { opacity: 0.2; }\n}",
+    "@keyframes flip-front { \n  0% { transform: rotateY(0deg); }\n  100% { transform: rotateY(180deg); }\n}",
+    "@keyframes flip-back { \n  0% { transform: rotateY(180deg); }\n  100% { transform: rotateY(0deg); }\n}",
+    "@keyframes accordion-down { \n  0% { height: 0px; }\n  100% { height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); }\n}",
+    "@keyframes accordion-up { \n  0% { height: var(--radix-accordion-content-height,var(--bits-accordion-content-height,var(--reka-accordion-content-height,var(--kb-accordion-content-height,var(--ngp-accordion-content-height,auto))))); }\n  100% { height: 0px; }\n}",
+    "@keyframes marquee { \n  0% { transform: translate(0px); }\n  100% { transform: translateX(calc(-100% - var(--marquee-gap))); }\n}",
+    "@keyframes fadein-inplace { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes slideUpFadeIn { \n  0% { opacity: 0; transform: translateY(8px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes barPulse { \n  0%, 100% { transform: scaleY(1); }\n  50% { transform: scaleY(0.4); }\n}",
+    "@keyframes progress-bar { \n  0% { transform: scaleX(0); }\n  100% { transform: scaleX(1); }\n}",
+    "@keyframes border-trail { \n  0% { offset-distance: 0%; }\n  100% { offset-distance: 100%; }\n}",
+    "@keyframes float-y { \n  0%, 100% { transform: translateY(0px); }\n  50% { transform: translateY(-6px); }\n}",
+    "@keyframes bubble-nudge { \n  0%, 100% { transform: translateY(0px) scale(1); }\n  25% { transform: translateY(-6px) scale(1.03); }\n  55% { transform: translateY(1.5px) scale(0.995); }\n  80% { transform: translateY(-0.5px) scale(1.002); }\n}",
+    "@keyframes bubble-shimmer { \n  0% { transform: translate(-180%) skew(-12deg); }\n  100% { transform: translate(280%) skew(-12deg); }\n}",
+    "@keyframes ping { \n  75%, 100% { opacity: 0; transform: scale(2); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes bounce { \n  0%, 100% { animation-timing-function: cubic-bezier(0.8, 0, 1, 1); transform: translateY(-25%); }\n  50% { animation-timing-function: cubic-bezier(0, 0, 0.2, 1); transform: none; }\n}",
+    "@keyframes enter { \n  0% { opacity: var(--tw-enter-opacity,1); transform: translate3d(var(--tw-enter-translate-x,0), var(--tw-enter-translate-y,0), 0) scale3d(var(--tw-enter-scale,1), var(--tw-enter-scale,1), var(--tw-enter-scale,1)) rotate(var(--tw-enter-rotate,0)); filter: blur(var(--tw-enter-blur,0)); }\n}",
+    "@keyframes exit { \n  100% { opacity: var(--tw-exit-opacity,1); transform: translate3d(var(--tw-exit-translate-x,0), var(--tw-exit-translate-y,0), 0) scale3d(var(--tw-exit-scale,1), var(--tw-exit-scale,1), var(--tw-exit-scale,1)) rotate(var(--tw-exit-rotate,0)); filter: blur(var(--tw-exit-blur,0)); }\n}",
+    "@keyframes loading { \n  0% { background-position: 200% 0px; }\n  100% { background-position: -200% 0px; }\n}",
+    "@keyframes loading-skeleton { \n  100% { transform: translate(-50%); }\n}",
+    "@keyframes fadeInTooltip { \n  0% { opacity: 0; }\n  100% { opacity: 1; pointer-events: all; }\n}",
+    "@keyframes feedbackAppear { \n  0% { opacity: 0; transform: translateY(5px); }\n  100% { opacity: 1; transform: none; }\n}",
+    "@keyframes feedbackFadeIn { \n  0% { opacity: 0; scale: 0.95; }\n  100% { opacity: 1; scale: 1; }\n}",
+    "@keyframes feedbackFadeOut { \n  0% { opacity: 1; scale: 1; }\n  100% { opacity: 0; scale: 0.95; }\n}",
+    "@keyframes fadeOut { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes cmdkLoading { \n  0% { opacity: 1; transform: translate(-100%); }\n  100% { opacity: 1; transform: translate(300%); }\n}",
+    "@keyframes cmdkFadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 0.8; }\n}",
+    "@keyframes cmdkFadeOut { \n  0% { opacity: 0.8; }\n  100% { opacity: 0; }\n}",
+    "@keyframes cmdkScaleIn { \n  0% { transform: scale(var(--ds-motion-overlay-scale)); opacity: 0; }\n  100% { opacity: 1; transform: scale(1); }\n}",
+    "@keyframes cmdkScaleOut { \n  0% { opacity: 1; transform: scale(1); }\n  100% { transform: scale(var(--ds-motion-overlay-scale)); opacity: 0; }\n}",
+    "@keyframes Ckk_Qa_loading { \n  0% { background-position: 200% 0px; }\n  100% { background-position: -200% 0px; }\n}",
+    "@keyframes zm99lG_fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes pFnISG_mount-li { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes pFnISG_scroll { \n  0% { transform: translate(0px, 0px); }\n  100% { transform: translate3d(calc(100% / var(--copies) * -1), 0, 0); }\n}",
+    "@keyframes disV0a_fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes eaE5iq_reveal { \n  100% { transform: translate(100%); }\n}",
+    "@keyframes eaE5iq_fluctuate { \n  0% { opacity: 1; height: 0px; }\n  10% { opacity: 1; height: 24px; }\n  45% { opacity: 1; height: 24px; }\n  80% { opacity: 1; height: 55.92px; }\n  82.5% { opacity: 1; height: 55.92px; }\n  96.5% { opacity: 1; height: 0px; }\n  100% { opacity: 1; height: 0px; }\n}",
+    "@keyframes knmcua_drawPath { \n  0% { stroke-dashoffset: var(--start-offset,2); }\n  100% { stroke-dashoffset: var(--end-offset,1); }\n}",
+    "@keyframes HXoBNa_invisibleReveal { \n  100% { opacity: 1; }\n}",
+    "@keyframes HXoBNa_letterReveal { \n  100% { opacity: 0; filter: blur(4px); transform: scale(1.3); }\n}",
+    "@keyframes EwR1lq_dynamic { \n  0% { transform: translateY(10%); }\n  50% { transform: translateY(-10%); }\n  100% { transform: translateY(10%); }\n}",
+    "@keyframes EwR1lq_twinkle { \n  0% { opacity: 0.2; }\n  50% { opacity: 1; }\n  100% { opacity: 0.2; }\n}",
+    "@keyframes EwR1lq_fade-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "#marketing-header",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "#logo-branding-menu",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "summary.flex.min-h-11.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "summary.flex.min-h-11.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.inset-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "linear"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.left-1/2",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.col-start-1.row-start-1.justify-self-center",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.col-start-1.row-start-1.justify-self-center",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "canvas.absolute.inset-0.block",
+      "property": "opacity",
+      "duration": "1.2s",
+      "easing": "linear"
+    },
+    {
+      "target": "header.relative.z-10.mx-auto",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.hidden.relative.z-10",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.group.z-10",
+      "property": "height",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-heading-16.transition-colors",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-copy-16.text-gray-900",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.group.z-10",
+      "property": "height",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-heading-16.transition-colors",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-copy-16.text-gray-900",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.group.z-10",
+      "property": "height",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-heading-16.transition-colors",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline.text-copy-16.text-gray-900",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.transition-opacity.duration-300.motion-reduce:transition-none",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.inset-0.z-0",
+      "property": "opacity",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.size-full.transition-opacity",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.outline-none.m-0.p-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.flex.size-6.items-center",
+      "property": "background, box-shadow",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.flex.size-6.items-center",
+      "property": "background, box-shadow",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.flex.size-6.items-center",
+      "property": "background, box-shadow",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.absolute.inset-0.flex",
+      "property": "opacity, scale",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "span.absolute.inset-0.flex",
+      "property": "opacity, scale",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-pointer.focus-visible:outline-2.outline-[var(--ds-focus-color)]",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "#fides-modal-link",
+      "property": "opacity",
+      "duration": "1s",
+      "easing": "ease"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 1,
+    "video": 0
+  },
+  "scripts": [
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1c7_tofr1wvbz.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3kwlzq7a125nq.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3ysmcq9bvpkq3.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3m9qyg5mnq4eo.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1s963jirbog_g.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/turbopack-2vufcljv96rfs.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3mxs68cop9t3p.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0op4kpntvb8yp.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3l9mpq2zu86eg.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/39_z7n6ro0f0b.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3cr2zxkg0gy1f.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2uy95dg3xlndm.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1g20ioi0jlwul.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1jc0ftavcrt15.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3po4yz2c-99do.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1he4kc02sllt6.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0ukp7yo9gqcol.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/393_nla9x9_l7.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/25s-2tbugvkzh.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0hf8z5544nd88.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2si4pnhdjsbt2.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1-ai461-p2213.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2jteybr92in9e.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3g6780jrx4wuw.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1phvwjh-5m-km.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/33ptg3d5xhnet.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3yme6vhi6n1f8.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1uisyw38-ltem.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/2bwld41ujalcu.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/27vf_lx_8cbk5.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/08in_hhnpp47t.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/1jt_g86h3wqnm.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0mi1a00sd5b41.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0-fxt-i-33o5z.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0tkcdbky0yo7d.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3q0_g3isqd-6_.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/3pi0yc05o1kut.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0n1j9wnzjpwt0.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/0i1u6jqeomyob.js",
+    "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/chunks/179l8kttaz3zx.js"
+  ]
+}

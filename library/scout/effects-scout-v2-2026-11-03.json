@@ -1,0 +1,3227 @@
+{
+  "scoutedAt": "2026-11-03",
+  "effects": [
+    {
+      "name": "marker-highlight",
+      "label": "Marker Highlight",
+      "category": "text",
+      "description": "A hand-drawn marker stroke sketches itself behind (or around, under, through) a phrase when it scrolls into view.",
+      "novelty": "Nothing excluded draws a sketchy SVG annotation; underline-draw is a straight CSS line on hover only.",
+      "trigger": "enter-view",
+      "appliesTo": "text",
+      "motion": "SVG path stroke-dashoffset: full length → 0 for each of 2 rough passes; highlight box or underline, circle, bracket, strike-through variants.",
+      "timing": {
+        "duration": "600ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-out (rough-notation default)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Measure the text's bounding box, generate a slightly irregular SVG path (rough rectangle or wavy line) in an absolutely positioned overlay, and animate stroke-dashoffset to reveal it. Trigger with IntersectionObserver. The rough-notation library does exactly this and is MIT.",
+      "settings": [
+        "color",
+        "style (highlight/underline/circle/box/bracket/strike)",
+        "strokeWidth",
+        "passes",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "phrases": [
+        "highlight this phrase like a marker",
+        "draw a circle around this word",
+        "hand-drawn underline on the key words",
+        "make it look like someone highlighted it",
+        "scribble a box around the price"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/highlighter.tsx",
+          "where": "Highlighter component demo (magicui.design/docs/components/highlighter)",
+          "evidence": "Library source: wraps rough-notation annotate() with animationDuration = 600, iterations = 2, strokeWidth = 1.5, triggered by in-view."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/highlighter.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "rough-notation",
+          "url": "https://github.com/rough-stuff/rough-notation",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Overlay is aria-hidden; the text keeps its own semantics (wrap in <mark> if meaning is emphasis). Reduced motion: draw the final stroke instantly. Recompute on resize because the overlay is measured.",
+      "confidence": "high"
+    },
+    {
+      "name": "word-slot-rotator",
+      "label": "Word Rotator",
+      "category": "text",
+      "description": "One word in a sentence cycles through alternatives in a fixed slot: the current word drops out and the next one slides in from above.",
+      "novelty": "typewriter-text types characters and scramble-text randomises glyphs; this swaps whole words with a vertical slide on a timer.",
+      "trigger": "loop",
+      "appliesTo": "text",
+      "motion": "Outgoing word: translateY 0 → 50px, opacity 1 → 0. Incoming: translateY -50px → 0, opacity 0 → 1. Motion-Primitives variant: y 20 → 0 → -20.",
+      "timing": {
+        "duration": "250ms",
+        "delay": "2500ms hold between words",
+        "stagger": "0ms",
+        "easing": "easeOut",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Keep the slot inline-block with overflow clipped to its line box. setInterval advances an index; the old and new spans cross-animate with the Web Animations API (transform + opacity). Reserve width with the longest word (min-width in ch measured from the list, applied to an inner wrapper, not the host) to avoid reflow.",
+      "settings": [
+        "words",
+        "interval",
+        "direction",
+        "speed"
+      ],
+      "vibe": [
+        "minimal",
+        "bold"
+      ],
+      "phrases": [
+        "cycle through a few words in the headline",
+        "rotate the word 'designers' with 'developers' and 'teams'",
+        "flip between words in this spot",
+        "animated changing word in the title"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/word-rotate.tsx",
+          "where": "WordRotate demo",
+          "evidence": "Library source: setInterval duration = 2500; initial {opacity:0,y:-50}, exit {opacity:0,y:50}, transition {duration:0.25, ease:'easeOut'}."
+        },
+        {
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/text-loop.tsx",
+          "where": "TextLoop demo (motion-primitives.com/docs/text-loop)",
+          "evidence": "Library source: transition {duration: 0.3}, initial y:20 → animate y:0 → exit y:-20 with opacity."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/word-rotate.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/text-loop.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Use aria-live='off' and put all words in an sr-only sentence, or the slot will spam screen readers. Pause on hover/focus and stop entirely under reduced motion (show the first word).",
+      "confidence": "high"
+    },
+    {
+      "name": "gooey-text-morph",
+      "label": "Gooey Text Morph",
+      "category": "text",
+      "description": "Words melt into one another: the outgoing word blurs and dissolves while the next solidifies out of the blur, with blobby, liquid edges.",
+      "novelty": "Not a scramble or typewriter; uses blur + an SVG alpha-threshold filter to morph glyph shapes, which nothing on the list does.",
+      "trigger": "loop",
+      "appliesTo": "heading",
+      "motion": "Two stacked copies: incoming filter blur(8/f − 8 px) → 0, opacity f^0.4; outgoing the inverse. Parent has SVG threshold filter + blur(0.6px).",
+      "timing": {
+        "duration": "1500ms",
+        "delay": "500ms cooldown",
+        "stagger": "0ms",
+        "easing": "linear progress, opacity curve pow(f,0.4)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Stack two copies of the text. A requestAnimationFrame loop advances a 0–1 fraction over the morph time and sets each copy's CSS filter blur and opacity. The container applies an SVG filter (feColorMatrix boosting alpha) so overlapping blurry glyphs fuse with crisp, gooey edges.",
+      "settings": [
+        "words",
+        "morphTime",
+        "pause",
+        "threshold"
+      ],
+      "vibe": [
+        "techy",
+        "premium"
+      ],
+      "phrases": [
+        "make the words melt into each other",
+        "liquid morphing text",
+        "blobby text transition between words",
+        "gooey word change in the hero"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/morphing-text.tsx",
+          "where": "MorphingText demo",
+          "evidence": "Library source: morphTime = 1.5, cooldownTime = 0.5; style.filter = blur(min(8/fraction − 8, 100)px); opacity = pow(fraction, 0.4); SVG <filter id='threshold'>."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/morphing-text.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Keep the real text in an aria-label; mark the copies aria-hidden. Reduced motion: crossfade without blur, or hold the first word.",
+      "confidence": "high"
+    },
+    {
+      "name": "cube-letter-flip",
+      "label": "Cube Letter Flip",
+      "category": "text",
+      "description": "On hover each letter rotates like a tiny 3D cube to reveal a duplicate face, rippling across the word with a stagger.",
+      "novelty": "label-roll slides a flat duplicate line; this rotates each character in 3D (rotateX/rotateY with translateZ) with configurable stagger origin.",
+      "trigger": "hover",
+      "appliesTo": "text",
+      "motion": "Each char: front face rotateY 0 → 90deg (or rotateX ±90deg) while the back face (rotated −90deg, translateZ 0.5lh) comes to 0.",
+      "timing": {
+        "duration": "spring",
+        "delay": "0ms",
+        "stagger": "50ms",
+        "easing": "spring (Inspira: stiffness 300, damping 30)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Split text into per-character spans with two faces each, transform-style: preserve-3d and perspective on the wrapper. Rotate the cube 90deg with a stagger computed from first/last/center/random origin, then snap back with duration 0. Web Animations API or CSS transitions with transition-delay per char.",
+      "settings": [
+        "direction (top/right/bottom/left)",
+        "staggerFrom",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "techy"
+      ],
+      "phrases": [
+        "flip each letter in 3D on hover",
+        "letters rotate like cubes",
+        "rolling 3D text on the button",
+        "make the nav links flip letter by letter"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/text-3d-flip.tsx",
+          "where": "Text3DFlip demo",
+          "evidence": "Library source: staggerDuration = 0.05, staggerFrom 'first'|'last'|'center'|'random'; rotate faces rotateY(90deg)/rotateX(±90deg) with translateZ(0.5lh)."
+        },
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/screw-text/ScrewText.vue",
+          "where": "ScrewText component",
+          "evidence": "Library source: staggerDuration 0.05, transition {type:'spring', damping:30, stiffness:300}."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/text-3d-flip.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/screw-text/ScrewText.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Split text needs aria-label on the parent and aria-hidden on letter spans. Trigger on :focus-visible too. Reduced motion: no flip.",
+      "confidence": "high"
+    },
+    {
+      "name": "proximity-font-weight",
+      "label": "Cursor Weight Text",
+      "category": "text",
+      "description": "Letters near the cursor swell to a heavier font weight, falling off smoothly with distance, like a magnifying wave following the pointer.",
+      "novelty": "No excluded effect touches variable-font axes; magnetic moves the element, this changes the wght axis per letter.",
+      "trigger": "pointer-move",
+      "appliesTo": "heading",
+      "motion": "Per-letter font-variation-settings 'wght' minWeight → maxWeight based on distance; radius 50px; linear / exponential / gaussian falloff.",
+      "timing": {
+        "duration": "700ms",
+        "delay": "0ms",
+        "stagger": "30ms (on enter/leave)",
+        "easing": "spring, duration 0.7",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Requires a variable font (Inter, Roboto Flex…). Split into letter spans, cache their centers, and on pointermove compute distance to each, map to a weight with falloff, and write font-variation-settings. Throttle with requestAnimationFrame.",
+      "settings": [
+        "radius",
+        "falloff",
+        "minWeight",
+        "maxWeight"
+      ],
+      "vibe": [
+        "techy",
+        "playful",
+        "premium"
+      ],
+      "phrases": [
+        "letters get bolder near my mouse",
+        "variable font hover effect",
+        "text that thickens where the cursor is",
+        "weight follows the pointer on the headline"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/variable-text/VariableText.vue",
+          "where": "VariableText component",
+          "evidence": "Library source: radius 50, falloff linear|exponential|gaussian (exp(−(d/(r/2))²/2)), transition {type:'spring', duration:0.7}, staggerDuration 0.03."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/variable-text/VariableText.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Weight changes can shift glyph widths; use a font with uniform-width wght axis or accept slight jitter. Desktop pointer only. Reduced motion: disable.",
+      "confidence": "high"
+    },
+    {
+      "name": "weight-breathe",
+      "label": "Breathing Weight",
+      "category": "text",
+      "description": "The heading's letters pulse between thin and bold in a soft rolling wave, like the text is breathing.",
+      "novelty": "breathe (built-in) scales the element; this animates the variable-font wght axis per letter with a stagger.",
+      "trigger": "loop",
+      "appliesTo": "heading",
+      "motion": "Per-letter font-variation-settings 'wght' min → max, alternate infinite.",
+      "timing": {
+        "duration": "1500ms",
+        "delay": "0ms",
+        "stagger": "250ms",
+        "easing": "cubic-bezier(0.37, 0, 0.63, 1)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Split into letter spans; a single @keyframes animates font-variation-settings between two weights with animation-direction: alternate, and each span gets animation-delay = index × multiplier (can be mapped from the center outwards). Pure CSS once split.",
+      "settings": [
+        "minWeight",
+        "maxWeight",
+        "speed",
+        "delay"
+      ],
+      "vibe": [
+        "calm",
+        "premium"
+      ],
+      "phrases": [
+        "make the title breathe bold and thin",
+        "pulsing font weight wave",
+        "letters thicken and thin in a loop",
+        "variable font wave animation"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/font-weight-text.tsx",
+          "where": "FontWeightText component",
+          "evidence": "Library source: animation `breath ${1.5}s alternate cubic-bezier(0.37, 0, 0.63, 1) infinite`, delayMultiplier = 0.25s per letter, @keyframes breath on font-variation-settings 'wght'."
+        }
+      ],
+      "references": [
+        {
+          "name": "Eldora UI",
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/font-weight-text.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Needs a variable font. Pause under reduced motion. Keep aria-label on the parent.",
+      "confidence": "high"
+    },
+    {
+      "name": "scroll-word-fill",
+      "label": "Scroll Word Fill",
+      "category": "text",
+      "description": "A paragraph starts faint and each word lights up to full colour in order as you scroll through it.",
+      "novelty": "blur-rise and focus-spy are entry/active-item effects; this maps scroll progress to per-word opacity, like reading highlighting.",
+      "trigger": "scroll-position",
+      "appliesTo": "text",
+      "motion": "Each word: opacity 0.3 (ghost copy) → 1, mapped linearly across its slice [i/n, (i+1)/n] of the section's scroll progress.",
+      "timing": {
+        "duration": "scroll-linked (no duration)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Split into word spans with a dim ghost layer. Modern: CSS scroll-driven animations (animation-timeline: view()) with per-word animation-range. Fallback: compute section progress from getBoundingClientRect on scroll (rAF) and set each word's opacity.",
+      "settings": [
+        "dimOpacity",
+        "color",
+        "range"
+      ],
+      "vibe": [
+        "premium",
+        "calm",
+        "minimal"
+      ],
+      "phrases": [
+        "words light up as I scroll",
+        "fill the paragraph with colour while scrolling",
+        "scroll-highlighted text like Apple",
+        "text reveals word by word on scroll"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/text-reveal.tsx",
+          "where": "TextReveal demo",
+          "evidence": "Library source: useScroll({target}) → each word useTransform(progress, [start,end], [0,1]) over a base span with opacity-30."
+        },
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-scroll-reveal/TextScrollReveal.vue",
+          "where": "TextScrollReveal",
+          "evidence": "Library source: each ScrollWord gets range [i/words.length, (i+1)/words.length]."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/text-reveal.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-scroll-reveal/TextScrollReveal.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Dim words must still meet contrast or screen-reader users lose nothing but sighted low-vision users do; keep the dim opacity ≥0.3 on strong contrast colours. Reduced motion: show full colour.",
+      "confidence": "high"
+    },
+    {
+      "name": "slice-glitch",
+      "label": "Slice Glitch",
+      "category": "text",
+      "description": "On hover the text jitters with horizontal slices offset sideways in two tinted copies, like a corrupted video frame.",
+      "novelty": "power-on-reveal is a one-time wipe+flicker; this is a continuous clip-path slice displacement with RGB-split copies.",
+      "trigger": "hover",
+      "appliesTo": "heading",
+      "motion": "::before/::after copies: clip-path inset(top 0 bottom 0) jumping between bands (e.g. 20%/50% → 10%/60% → 40%/20%), translate ±(intensity × 0.05em), tinted red/cyan.",
+      "timing": {
+        "duration": "2500ms (Animata loop) / per-copy durations (Inspira)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear, alternate-reverse",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Duplicate the text into ::before and ::after via attr(data-text) (or a Lively-generated aria-hidden clone), colour-tint and offset them, and step through clip-path: inset() bands with @keyframes. Use different durations for each copy so they never sync.",
+      "settings": [
+        "intensity",
+        "speed",
+        "colors"
+      ],
+      "vibe": [
+        "techy",
+        "retro",
+        "bold"
+      ],
+      "phrases": [
+        "glitch effect on hover",
+        "make the title glitch like a broken screen",
+        "RGB split glitch text",
+        "cyberpunk glitchy heading"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-glitch/TextGlitch.vue",
+          "where": "TextGlitch component",
+          "evidence": "Library source: @keyframes animate-glitch steps clip-path inset(20% 0 50% 0) → inset(10% 0 60% 0) … ; animation linear infinite alternate-reverse on ::before/::after."
+        },
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/text/glitch-text.css",
+          "where": "GlitchText",
+          "evidence": "Library source: --glitch-duration 2.5s, --glitch-intensity 5; em-relative translate offsets on two layers."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-glitch/TextGlitch.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/text/glitch-text.css",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Flashing: keep it to hover only and well under 3 flashes per second of large areas. Reduced motion: disable. Clones aria-hidden.",
+      "confidence": "high"
+    },
+    {
+      "name": "outline-trace-text",
+      "label": "Outline Trace Text",
+      "category": "text",
+      "description": "Hovering a large heading traces its letter outlines with a stroke, and a colourful gradient glows through the stroke wherever the cursor is.",
+      "novelty": "Not shimmer (no sweep) or spotlight-card (that lights a card); this draws SVG glyph outlines and masks a gradient to the cursor.",
+      "trigger": "hover",
+      "appliesTo": "heading",
+      "motion": "SVG <text> stroke-dashoffset 1000 → 0; radial-gradient mask center follows cursor (r 25%).",
+      "timing": {
+        "duration": "4000ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-in-out (stroke); mask follows with 200ms",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Render the heading as SVG text with fill none and a stroke. Animate stroke-dasharray/dashoffset to draw outlines. A second stroked copy uses a multi-stop gradient and a radialGradient mask whose cx/cy are set from pointer position.",
+      "settings": [
+        "strokeColor",
+        "gradientColors",
+        "speed"
+      ],
+      "vibe": [
+        "techy",
+        "bold"
+      ],
+      "phrases": [
+        "outline the big title when I hover",
+        "gradient follows my mouse over the outlined text",
+        "draw the letter outlines",
+        "stroke text hover effect"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-hover-effect/TextHoverEffect.vue",
+          "where": "TextHoverEffect",
+          "evidence": "Library source: strokeDashoffset hovered ? 0 : 1000; transition 'stroke-dashoffset 4s ease-in-out, stroke-dasharray 4s ease-in-out'; radial gradient r='25%' tracks clientX/Y; duration prop 200ms."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/text-hover-effect/TextHoverEffect.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Converting to SVG text loses some text semantics; keep an sr-only copy or role='img' with aria-label. Reduced motion: show final outline, no drawing.",
+      "confidence": "medium"
+    },
+    {
+      "name": "line-shadow-text",
+      "label": "Line Shadow Text",
+      "category": "text",
+      "description": "A heading gets an offset shadow made of fine diagonal stripes that slowly scroll, giving a retro print-like depth.",
+      "novelty": "hatch-drift is a moving stripe background behind content; this clips moving stripes to an offset copy of the glyphs as a shadow.",
+      "trigger": "loop",
+      "appliesTo": "heading",
+      "motion": "::after copy offset ~0.04em down-right, background-image repeating linear stripes at bg-size 0.06em, background-position 0 0 → 100% −100%.",
+      "timing": {
+        "duration": "15000ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Create a pseudo-element copy of the text (content: attr(data-text)), offset it, give it a striped linear-gradient with background-clip: text and transparent colour, and animate background-position. CSS only.",
+      "settings": [
+        "shadowColor",
+        "stripeSize",
+        "speed",
+        "offset"
+      ],
+      "vibe": [
+        "retro",
+        "bold"
+      ],
+      "phrases": [
+        "striped shadow under the title",
+        "retro line shadow text",
+        "animated hatched text shadow",
+        "give the heading a moving stripe shadow"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/line-shadow-text.tsx",
+          "where": "LineShadowText demo",
+          "evidence": "Library source: after:bg-size-[0.06em_0.06em] after:bg-clip-text after:animate-line-shadow; globals.css --animate-line-shadow: line-shadow 15s linear infinite, keyframes background-position 0 0 → 100% −100%."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/line-shadow-text.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative pseudo-element, no screen-reader impact. Reduced motion: keep the static stripes.",
+      "confidence": "high"
+    },
+    {
+      "name": "sparkle-text",
+      "label": "Sparkle Text",
+      "category": "text",
+      "description": "Little four-point stars pop in, twinkle and vanish at random spots over a word, continuously.",
+      "novelty": "glow/neon are static light; this spawns randomised star particles with scale+rotate twinkles.",
+      "trigger": "loop",
+      "appliesTo": "text",
+      "motion": "Each sparkle: opacity [0,1,0], scale [0, 0.3–1.3, 0], rotate 75 → 120 → 150deg; new positions every 100ms; random 0–2s delay.",
+      "timing": {
+        "duration": "800ms",
+        "delay": "0–2000ms random",
+        "stagger": "0ms",
+        "easing": "default",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Overlay absolutely positioned SVG star shapes inside a positioned wrapper; a timer recycles each star with random position, colour and scale; a CSS @keyframes handles the twinkle. Josh Comeau's writeup splits scale and rotation onto nested elements.",
+      "settings": [
+        "colors",
+        "density",
+        "size",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "phrases": [
+        "add sparkles to this word",
+        "twinkling stars around the text",
+        "make the badge sparkle",
+        "magic sparkle effect on hover"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/sparkles-text.tsx",
+          "where": "SparklesText demo",
+          "evidence": "Library source: animate opacity [0,1,0], scale [0,scale,0], rotate [75,120,150], transition {duration:0.8, repeat:Infinity, delay: random×2}; scale = random+0.3; setInterval 100ms."
+        },
+        {
+          "url": "https://www.joshwcomeau.com/react/animated-sparkles-in-react/",
+          "where": "Article body demos",
+          "evidence": "Writeup (May 2020): four-point star SVG, twinkle keyframes, generate and clean up sparkles on an interval; respects prefers-reduced-motion."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/sparkles-text.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Stars aria-hidden. Reduced motion: render a few static stars. Cap density to keep the paint cost low.",
+      "confidence": "high"
+    },
+    {
+      "name": "letter-wave",
+      "label": "Letter Wave",
+      "category": "text",
+      "description": "A gentle wave passes through the letters: each one bobs forward, scales up slightly and turns, one after another, in a continuous loop.",
+      "novelty": "shimmer-text is a gradient sweep and bounce is whole-element; this is a per-letter 3D wave (translateZ/scale/rotateY).",
+      "trigger": "loop",
+      "appliesTo": "text",
+      "motion": "Per letter: translateZ 0 → z → 0, translateY 0 → y → 0, scale 1 → 1.1 → 1, rotateY 0 → 10deg → 0, colour base → highlight.",
+      "timing": {
+        "duration": "1000ms",
+        "delay": "0ms",
+        "stagger": "duration × (1/spread) / letters",
+        "easing": "easeInOut",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Split into letter spans and give each a shared @keyframes with animation-delay proportional to index. Add perspective on the wrapper for the Z/rotate parts. Also works on hover only (play once).",
+      "settings": [
+        "speed",
+        "height",
+        "scale",
+        "spread"
+      ],
+      "vibe": [
+        "playful",
+        "calm"
+      ],
+      "phrases": [
+        "wave the letters",
+        "make the text ripple letter by letter",
+        "bouncy wave through the word",
+        "each letter bobs in a wave"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer-wave.tsx",
+          "where": "TextShimmerWave demo",
+          "evidence": "Library source: duration 1, scaleDistance 1.1, rotateYDistance 10, delay = (i × duration × (1/spread)) / length; keyframes translateZ/X/Y [0,d,0], scale [1,1.1,1]."
+        },
+        {
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/wavy-text.tsx",
+          "where": "WavyText",
+          "evidence": "Library source: y 10 → −10, duration 0.5, delay i × 0.2."
+        }
+      ],
+      "references": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/text-shimmer-wave.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Eldora UI",
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/wavy-text.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "aria-label on parent. Reduced motion: off. Keep amplitude small on body text.",
+      "confidence": "high"
+    },
+    {
+      "name": "sliding-highlight-pill",
+      "label": "Sliding Highlight Pill",
+      "category": "hover",
+      "description": "A single soft pill glides between nav items, tabs or cards to sit behind whichever one you hover, stretching to its size.",
+      "novelty": "Not focus-spy (dims siblings) or fill-pill (fills one button); one shared indicator travels between siblings.",
+      "trigger": "hover",
+      "appliesTo": "nav",
+      "motion": "One indicator element: translateX/Y and scaleX/Y (or width via FLIP) from previous item rect → hovered item rect; opacity 0 → 1 on first enter, → 0 on leave.",
+      "timing": {
+        "duration": "300ms (tabs) / 600ms (cards)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring, bounce 0.2",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Add one absolutely positioned decorative indicator inside the nav (pointer-events none, z-index below labels). On pointerenter/focus of a child, read its offsetLeft/Top/Width/Height and animate the indicator's transform with the Web Animations API (FLIP: translate + scale, then correct border-radius). Motion uses a shared layoutId to do the same.",
+      "settings": [
+        "color",
+        "radius",
+        "spring bounce",
+        "follow (hover|active)"
+      ],
+      "vibe": [
+        "premium",
+        "minimal"
+      ],
+      "phrases": [
+        "sliding hover background on the nav",
+        "pill that follows my mouse between tabs",
+        "highlight slides between menu items",
+        "Vercel-style nav hover",
+        "moving background behind the hovered card"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/animated-background.tsx",
+          "where": "AnimatedBackground component",
+          "evidence": "Library source: a single motion.div with shared layoutId moves to the active/hovered child."
+        },
+        {
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/app/docs/animated-background/animated-tabs-hover.tsx",
+          "where": "Tabs-hover demo",
+          "evidence": "Library demo: transition {type:'spring', bounce:0.2, duration:0.3}; card demo animated-card-background-hover.tsx uses bounce 0.2, duration 0.6."
+        }
+      ],
+      "references": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/animated-background.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Drive it from :focus-visible as well as hover so keyboard users see the pill move. Reduced motion: jump without travel (fade only). Indicator aria-hidden.",
+      "confidence": "high"
+    },
+    {
+      "name": "direction-aware-overlay",
+      "label": "Direction-Aware Overlay",
+      "category": "hover",
+      "description": "A colour or caption overlay slides into a card from whichever edge the cursor entered, and leaves through the edge it exits.",
+      "novelty": "fill-pill expands from the pointer point; this computes entry edge (top/right/bottom/left) and slides a panel from that side.",
+      "trigger": "hover",
+      "appliesTo": "card",
+      "motion": "Overlay translate(-100% | 100%) on the entry axis → 0; inner image scale 1 → 1.5 on desktop.",
+      "timing": {
+        "duration": "300ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease (Tailwind default cubic-bezier(.4,0,.2,1))",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "On pointerenter, compute the angle from the card centre to the pointer (normalised for aspect ratio), round to one of four edges, place the overlay on that side without transition, then transition transform to 0. Repeat on pointerleave toward the exit edge.",
+      "settings": [
+        "color",
+        "opacity",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "phrases": [
+        "overlay slides in from where my mouse came from",
+        "direction aware hover on the gallery",
+        "caption follows the mouse direction",
+        "card hover that knows which side I entered"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/direction-aware-hover/DirectionAwareHover.vue",
+          "where": "DirectionAwareHover",
+          "evidence": "Library source: getDirection() from clientX/Y relative to rect (x scaled by h/w), overlay classes -translate-y-full etc., transition-all duration-300; image md:scale-150."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/direction-aware-hover/DirectionAwareHover.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Show overlay on :focus-within from a default edge. Touch: tap toggles. Reduced motion: fade instead of slide.",
+      "confidence": "high"
+    },
+    {
+      "name": "arrow-nudge",
+      "label": "Arrow Nudge",
+      "category": "hover",
+      "description": "An arrow icon inside a link or button hops diagonally up-right (or right) and brightens on hover, hinting at 'go'.",
+      "novelty": "hover lift moves the whole button; this moves only the trailing icon along its pointing direction.",
+      "trigger": "hover",
+      "appliesTo": "link",
+      "motion": "Icon: translate(0,0) → translate(4px,-4px), scale 1 → 1.1, opacity 0.75 → 1.",
+      "timing": {
+        "duration": "150ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "cubic-bezier(.4,0,.2,1)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Target the trailing svg/icon child and add a CSS transition on transform and opacity driven by the parent's :hover/:focus-visible. For an infinite variant, loop translateX 0 → 3px → 0.",
+      "settings": [
+        "distance",
+        "direction",
+        "speed"
+      ],
+      "vibe": [
+        "minimal",
+        "premium"
+      ],
+      "phrases": [
+        "nudge the arrow on hover",
+        "arrow moves right when I hover the link",
+        "make the external link icon jump",
+        "arrow slides on the CTA"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/button/external-link-button.tsx",
+          "where": "ExternalLinkButton",
+          "evidence": "Library source: group-hover:-translate-y-1 translate-x-1 scale-110 opacity-75 → 100 with Tailwind transition-all (150ms default)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/button/external-link-button.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Purely decorative. Keep on :focus-visible. Reduced motion: colour change only.",
+      "confidence": "high"
+    },
+    {
+      "name": "slide-cover-arrow",
+      "label": "Slide-Cover Arrow",
+      "category": "hover",
+      "description": "A coloured panel sweeps in from the left over the button carrying an arrow, while the original label slides out to the right.",
+      "novelty": "fill-pill grows from the pointer and label-roll moves vertically; this is a horizontal cover wipe that swaps text for an arrow icon.",
+      "trigger": "hover",
+      "appliesTo": "button",
+      "motion": "Cover: translateX(-100%) → 0. Label: translateX(0) → 100%.",
+      "timing": {
+        "duration": "300ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-in-out",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Two decorative layers clipped by the button (overflow: hidden is usually already present; if not, use clip-path: inset(0 round radius) on a wrapper pseudo). Transition transforms in opposite directions. The arrow can be a mask-image pseudo element.",
+      "settings": [
+        "color",
+        "icon",
+        "direction",
+        "speed"
+      ],
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "phrases": [
+        "swipe in an arrow on hover",
+        "button fills from the left with an arrow",
+        "text slides away and an arrow appears",
+        "sweep cover hover on the CTA"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/button/arrow-button.tsx",
+          "where": "ArrowButton",
+          "evidence": "Library source: cover -translate-x-full → group-hover:translate-x-0 duration-300; label group-hover:translate-x-full transition-transform duration-300 ease-in-out."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/button/arrow-button.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Label must remain the accessible name (aria-label) since it slides out of view. Reduced motion: crossfade.",
+      "confidence": "high"
+    },
+    {
+      "name": "clip-skew-frame",
+      "label": "Clip-Skew Frame",
+      "category": "hover",
+      "description": "An image's frame tilts into a subtle parallelogram and shrinks a little while the picture inside zooms, giving a dynamic, cut-paper feel.",
+      "novelty": "tilt-3d rotates in 3D toward the cursor; this animates a 2D clip-path polygon and counter-scales the inner image.",
+      "trigger": "hover",
+      "appliesTo": "image",
+      "motion": "Frame clip-path polygon(0 0,100% 0,100% 100%,0 100%) → polygon(0 5%,100% 0,100% 95%,0 100%), scale 1 → 0.95; inner img scale 1 → 1.25 (150ms delay).",
+      "timing": {
+        "duration": "300ms",
+        "delay": "150ms on inner image",
+        "stagger": "0ms",
+        "easing": "ease-in-out",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Transition clip-path between two polygons with the same point count on the wrapper (or the img itself if no wrapper) and transform: scale on the image. No layout change because clip-path and transform don't affect flow.",
+      "settings": [
+        "skewAmount",
+        "zoom",
+        "speed"
+      ],
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "phrases": [
+        "skew the image frame on hover",
+        "image corners slant when I hover",
+        "zoom inside a tilted frame",
+        "clip-path hover on gallery images"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/image/skew-image.tsx",
+          "where": "SkewImage",
+          "evidence": "Library source: transition-all duration-300 ease-in-out; hover:scale-95 hover:[clip-path:polygon(0_5%,100%_0,100%_95%,0%_100%)] and [&>img]:scale-125 with delay-150."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/image/skew-image.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative. Reduced motion: skip the zoom. Works on :focus-visible for linked images.",
+      "confidence": "high"
+    },
+    {
+      "name": "list-image-follow",
+      "label": "Hover Image Follow",
+      "category": "hover",
+      "description": "Hovering a row in a list (projects, menu, services) reveals a preview image that floats near the cursor, trailing it with lag and tilting with speed.",
+      "novelty": "magnetic moves the element itself and blend-cursor is a generic cursor; this floats a row-specific image that follows the pointer.",
+      "trigger": "hover",
+      "appliesTo": "list",
+      "motion": "Preview: opacity 0 → 1, scale 0.8 → 1 on enter; translate follows pointer via lerp (amt ~0.1); rotation up to ±60deg mapped from horizontal speed; brightness and inner scale settle.",
+      "timing": {
+        "duration": "lerp per frame; reveal ~400–1200ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "Sine.easeOut / Expo.easeOut (Codrops GSAP)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "One fixed-position preview layer (pointer-events none) that takes its image from the row (an <img> already in the row, or a data-image attribute). On pointerenter set the src and fade in; a requestAnimationFrame loop lerps translate toward the pointer and maps velocity to rotate. CSS-only variant: the row's own image scales from 0 to 1 at a corner on hover.",
+      "settings": [
+        "lag",
+        "rotation",
+        "size",
+        "offset"
+      ],
+      "vibe": [
+        "premium",
+        "bold"
+      ],
+      "phrases": [
+        "show an image following my mouse when I hover each project",
+        "preview image on list hover",
+        "menu items reveal a picture by the cursor",
+        "floating thumbnail on hover"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codrops/RapidImageHoverMenu/blob/master/src/js/menuItem.js",
+          "where": "Codrops 'Rapid Image Hover Menu' demo, menu rows",
+          "evidence": "Repo source: lerp() on tx/ty/rotation/brightness each frame; rotation = map(mouseDistanceX, 0, 100, 0, ±60); GSAP tweens ease 'Sine.easeOut'; menu.js rotation amt 0.08, duration 1.2 'Expo.easeOut'."
+        },
+        {
+          "url": "https://tympanus.net/codrops/2020/07/01/creating-a-menu-image-animation-on-hover/",
+          "where": "Codrops tutorial",
+          "evidence": "Writeup: menu item reveals image with animation, cursor element + menu class (found via search; not opened)."
+        },
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/list/reveal-image.tsx",
+          "where": "Animata RevealImage",
+          "evidence": "Library source: CSS-only variant scale-0 → group-hover:scale-100, duration-500 delay-100; image rotates 12deg, translate 6 units."
+        }
+      ],
+      "references": [
+        {
+          "name": "Codrops RapidImageHoverMenu",
+          "url": "https://github.com/codrops/RapidImageHoverMenu",
+          "license": "MIT (uses GSAP)",
+          "use": "reference-only"
+        },
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/list/reveal-image.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Needs an image per row; Lively can only use images already on the page or a provided URL (no new content). Image is decorative: aria-hidden, alt=''. Touch: disable. Reduced motion: no lag/rotation, just fade at a fixed corner.",
+      "confidence": "high"
+    },
+    {
+      "name": "gooey-button",
+      "label": "Gooey Button",
+      "category": "hover",
+      "description": "Blobs of the button's colour stretch, merge and drip off its edges on hover, as if it were made of liquid.",
+      "novelty": "Not glassmorphism/clay (static styles); uses the SVG blur + alpha-contrast 'goo' filter on moving blobs.",
+      "trigger": "hover",
+      "appliesTo": "button",
+      "motion": "Decorative blob pseudo-elements translate/scale outward (≈0 → 1); parent filter url(#goo): feGaussianBlur stdDeviation 10 + feColorMatrix alpha row 19 −9.",
+      "timing": {
+        "duration": "~500ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-out",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Inject one inline SVG <filter> (blur then feColorMatrix that multiplies alpha and subtracts an offset), apply filter: url(#goo) to a decorative layer behind the label (not the label itself, so text stays sharp), and animate small circles out from the edges with transforms.",
+      "settings": [
+        "color",
+        "blobCount",
+        "gooeyness",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "phrases": [
+        "liquid blob button",
+        "gooey hover effect",
+        "button that drips on hover",
+        "blobs merge out of the button"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codrops/CreativeGooeyEffects/blob/master/menu.html",
+          "where": "Codrops 'Creative Gooey Effects' menu demo",
+          "evidence": "Repo source: <feGaussianBlur stdDeviation='10'/> + <feColorMatrix values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9'/>. Timing not stated for the button; estimated."
+        },
+        {
+          "url": "https://css-tricks.com/?p=195076",
+          "where": "CSS-Tricks gooey effect article (Lucas Bebber)",
+          "evidence": "Writeup: blur + alpha-contrast via feColorMatrix; notes CPU cost (found via search; not opened)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Codrops CreativeGooeyEffects",
+          "url": "https://github.com/codrops/CreativeGooeyEffects",
+          "license": "Codrops license (no as-is redistribution)",
+          "use": "reference-only"
+        }
+      ],
+      "accessibility": "SVG filters are paint-heavy; limit to a single element. Keep the label outside the filter for legibility. Reduced motion: no blobs.",
+      "confidence": "medium"
+    },
+    {
+      "name": "icon-pop-spin",
+      "label": "Icon Pop-Spin",
+      "category": "hover",
+      "description": "On hover a small icon springs in beside the label, spinning from a tilted, half-size state to upright and full size.",
+      "novelty": "spin/pop-in are generic entrances; this is a hover-only icon reveal with a damped spring rotate+scale.",
+      "trigger": "hover",
+      "appliesTo": "button",
+      "motion": "Icon: scale 0.5 → 1, rotate 100deg → 0, opacity 0 → 1; exit reverses in 300ms.",
+      "timing": {
+        "duration": "300ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring (stiffness 100, damping 15)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Target the icon child (or a pseudo-element mask icon). Use Web Animations API with a spring-approximating linear() easing, or CSS transition with cubic-bezier(.34,1.56,.64,1).",
+      "settings": [
+        "icon",
+        "spring bounce",
+        "rotation"
+      ],
+      "vibe": [
+        "playful"
+      ],
+      "phrases": [
+        "make the icon spin in on hover",
+        "icon pops up when I hover the button",
+        "rotate the icon into place",
+        "springy icon reveal"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/icon/hover-interaction.tsx",
+          "where": "Animata HoverInteraction",
+          "evidence": "Library source: hidden {scale:0.5, rotate:100} → visible {scale:1, rotate:0, transition {type:'spring', stiffness:100, damping:15, duration:0.3}}; exit duration 0.3."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/icon/hover-interaction.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative icon aria-hidden. Reduced motion: fade only.",
+      "confidence": "high"
+    },
+    {
+      "name": "meteor-shower",
+      "label": "Meteor Shower",
+      "category": "background",
+      "description": "Thin glowing streaks with fading tails shoot diagonally across a section at random intervals.",
+      "novelty": "Not hatch-drift or dot-wave (regular patterns); sparse randomised diagonal streaks with tails.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "Each meteor: rotate(215deg) translateX 0 → −500px, opacity 1 (until 70%) → 0; tail is a 50px gradient line.",
+      "timing": {
+        "duration": "2–10s random per meteor (CSS default 5s)",
+        "delay": "0.2–1.2s random",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Spawn ~20 tiny absolutely positioned dots with a ::before gradient tail, each with random left position, animation-duration and animation-delay, sharing one @keyframes that rotates by a CSS variable angle and translates along it. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "count",
+        "angle",
+        "speed",
+        "color"
+      ],
+      "vibe": [
+        "techy",
+        "calm"
+      ],
+      "phrases": [
+        "shooting stars across the hero",
+        "meteor shower background",
+        "streaks flying across the section",
+        "add meteors to the card"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/meteors.tsx",
+          "where": "Meteors demo",
+          "evidence": "Library source: angle = 215, random animationDelay between minDelay/maxDelay and duration between min/max; globals.css --animate-meteor: meteor 5s linear infinite; keyframes rotate(var(--angle)) translateX 0 → −500px, opacity 1 → 0 after 70%."
+        },
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/background/shooting-stars.tsx",
+          "where": "Animata ShootingStars",
+          "evidence": "Library source: angle rand(15,31)deg, duration rand(1.3,3.6)s, delay rand(0,4)s first run then rand(0,1.8)s, over a twinkling starfield."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/meteors.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/background/shooting-stars.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative and aria-hidden. Reduced motion: hide meteors or freeze them. Keep count modest on mobile.",
+      "confidence": "high"
+    },
+    {
+      "name": "flicker-grid",
+      "label": "Flickering Grid",
+      "category": "background",
+      "description": "A fine grid of tiny squares softly flickers on and off at random, like a field of dim LEDs.",
+      "novelty": "dot-wave is a stepped, ordered wave; this is random per-cell opacity flicker drawn on canvas.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "Per cell opacity random(0 → maxOpacity 0.3), re-rolled with probability flickerChance(0.3) × deltaTime each frame.",
+      "timing": {
+        "duration": "continuous (rAF)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "none (stepwise)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Canvas 2D sized to the section (devicePixelRatio aware) via ResizeObserver; store an opacity per cell in a Float32Array; each rAF re-roll a random subset and repaint small fillRects. Pause with IntersectionObserver when off-screen. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "squareSize",
+        "gap",
+        "flickerChance",
+        "maxOpacity",
+        "color"
+      ],
+      "vibe": [
+        "techy",
+        "minimal"
+      ],
+      "phrases": [
+        "flickering pixel grid behind the hero",
+        "LED grid background",
+        "random twinkling squares",
+        "subtle flicker grid pattern"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/flickering-grid.tsx",
+          "where": "FlickeringGrid demo",
+          "evidence": "Library source: flickerChance = 0.3, maxOpacity = 0.3; if (Math.random() < flickerChance × deltaTime) squares[i] = Math.random() × maxOpacity; canvas 2D render in rAF."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/flickering-grid.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/flickering-grid",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Low contrast, no flashing; still pause under reduced motion. Stop the loop when off-screen.",
+      "confidence": "high"
+    },
+    {
+      "name": "grid-cell-sparks",
+      "label": "Lit Grid Cells",
+      "category": "background",
+      "description": "A faint line grid where random cells softly light up and fade out, a few at a time, scattered around the section.",
+      "novelty": "Not dot-wave (ordered) or flicker-grid (every cell); a sparse set of highlighted SVG squares that wander to new cells.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "~50 highlighted squares: opacity 0 → 0.5 → 0, then jump to a new random cell.",
+      "timing": {
+        "duration": "4000ms",
+        "delay": "0.5s repeatDelay, staggered by index",
+        "stagger": "0ms",
+        "easing": "easeInOut",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "SVG <pattern> draws the grid lines. Overlay a handful of <rect>s sized to one cell; animate opacity with CSS keyframes, and on animationiteration move each rect to a random cell (x,y attributes). Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "cellSize",
+        "numSquares",
+        "maxOpacity",
+        "speed",
+        "color"
+      ],
+      "vibe": [
+        "techy",
+        "minimal",
+        "calm"
+      ],
+      "phrases": [
+        "random squares light up in the grid",
+        "animated grid pattern background",
+        "glowing grid cells",
+        "grid background with blinking tiles"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-grid-pattern.tsx",
+          "where": "AnimatedGridPattern demo",
+          "evidence": "Library source: numSquares = 50, maxOpacity = 0.5, duration = 4, repeatDelay = 0.5; opacity 0 → maxOpacity, square repositioned on animation complete."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-grid-pattern.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Eldora UI",
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/animated-grid-pattern.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative; reduced motion shows a static grid.",
+      "confidence": "high"
+    },
+    {
+      "name": "cursor-lit-grid",
+      "label": "Cursor-Lit Grid",
+      "category": "background",
+      "description": "Grid cells light up instantly under the cursor and fade out slowly behind it, leaving a short glowing trail.",
+      "novelty": "spotlight-card is a smooth radial light; this snaps to discrete grid cells with asymmetric in/out timing.",
+      "trigger": "pointer-move",
+      "appliesTo": "section",
+      "motion": "Cell fill/stroke: transparent → highlight on hover (100ms), back to transparent (1000ms).",
+      "timing": {
+        "duration": "100ms in / 1000ms out",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-in-out",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Pure CSS with a real grid of cells: transition-duration: 1s by default and 0.1s on :hover. For Lively (no new content), render cells inside an aria-hidden SVG or canvas overlay and compute the hovered cell from pointer coordinates, fading previous cells with timestamps. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "cellSize",
+        "color",
+        "fadeOut"
+      ],
+      "vibe": [
+        "techy",
+        "playful"
+      ],
+      "phrases": [
+        "grid lights up where my mouse goes",
+        "interactive grid background",
+        "cells glow under the cursor",
+        "hover trail on a grid"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/interactive-grid-pattern.tsx",
+          "where": "InteractiveGridPattern demo",
+          "evidence": "Library source: 'transition-all duration-100 ease-in-out not-[&:hover]:duration-1000' on each SVG rect."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/interactive-grid-pattern.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/interactive-grid-pattern",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/background/interactive-grid.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Pointer-only enhancement; nothing for touch. Reduced motion: keep instant highlight, skip trail.",
+      "confidence": "high"
+    },
+    {
+      "name": "film-grain",
+      "label": "Film Grain",
+      "category": "background",
+      "description": "A fine noise texture shimmers over a section like analog film grain, adding warmth and texture.",
+      "novelty": "Nothing excluded adds noise; animated gradient backgrounds are smooth colour, this is a stepped, jittering grain overlay.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "Oversized (300%) noise layer: translate jumps between ~10 small offsets (e.g. −5%,−10% → 15%,5%…).",
+      "timing": {
+        "duration": "8000ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "steps(10)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Generate noise with an inline SVG feTurbulence (fractalNoise, baseFrequency ~0.6–0.9) as a data-URI background on a ::before/::after layer that is 300% of the host and positioned at −100%; animate transform with steps() so it jitters instead of sliding. Use mix-blend-mode overlay or soft-light at low opacity. Clip with the host's overflow or clip-path.",
+      "settings": [
+        "opacity",
+        "grainSize",
+        "speed",
+        "blend"
+      ],
+      "vibe": [
+        "retro",
+        "premium",
+        "calm"
+      ],
+      "phrases": [
+        "add film grain to the hero",
+        "noise texture overlay",
+        "grainy background effect",
+        "make it look like film",
+        "subtle animated noise"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/noise-texture.tsx",
+          "where": "NoiseTexture demo",
+          "evidence": "Library source: SVG <feTurbulence baseFrequency={frequency} numOctaves> layer, opacity-50 (dark 0.75), pointer-events-none absolute inset-0 (static)."
+        },
+        {
+          "url": "https://css-tricks.com/?p=252806",
+          "where": "CSS-Tricks grain article",
+          "evidence": "Writeup (via search summary): 300% oversized layer, animation 8s steps(10) infinite with translate keyframes; not opened directly."
+        },
+        {
+          "url": "https://www.viget.com/articles/film-grain-effect/",
+          "where": "Viget 'Creating a Film Grain Effect with CSS3'",
+          "evidence": "Writeup: oversized noise pseudo-element animated with translate keyframes (via search)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/noise-texture.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Stepped motion can read as flicker; keep opacity low and stop animation under reduced motion (static grain is fine).",
+      "confidence": "high"
+    },
+    {
+      "name": "aurora-ribbons",
+      "label": "Aurora Ribbons",
+      "category": "background",
+      "description": "Soft, blurred bands of colour drift slowly across the section like the northern lights.",
+      "novelty": "Differs from 'animated gradient background' by layering repeating stripe gradients with blur and mix-blend-difference to get banded, ribbon-like light.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "Two layered repeating-linear-gradients (100deg) at bg-size 300%/200%: background-position 50% 50% → 350% 50%; blur 10px; after-layer mix-blend-difference.",
+      "timing": {
+        "duration": "60000ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Pseudo-element with stacked repeating-linear-gradient stripes (white/black mask + colour bands), filter: blur(10px) and invert in light mode, a second ::after with background-attachment fixed and mix-blend-mode difference, and a slow background-position keyframe. Mask with a radial gradient to fade edges. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "colors",
+        "speed",
+        "blur",
+        "intensity"
+      ],
+      "vibe": [
+        "calm",
+        "premium"
+      ],
+      "phrases": [
+        "northern lights background",
+        "aurora effect behind the hero",
+        "soft glowing colour ribbons",
+        "dreamy moving light bands"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/aurora-background/AuroraBackground.vue",
+          "where": "AuroraBackground",
+          "evidence": "Library source: --aurora repeating-linear-gradient(100deg,…), bg-size 300%/200%, blur-[10px], after:mix-blend-difference; assets CSS --animate-aurora: aurora 60s linear infinite, background-position 50% 50% → 350% 50%."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/aurora-background/AuroraBackground.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Check text contrast over the brightest bands. Reduced motion: static frame.",
+      "confidence": "high"
+    },
+    {
+      "name": "ripple-rings",
+      "label": "Ripple Rings",
+      "category": "background",
+      "description": "Concentric rings radiate around a focal point (logo, avatar, CTA) and gently breathe, like sonar or a drop in water.",
+      "novelty": "ripple-press is a one-off click ripple; this is an ambient, continuous set of concentric rings behind an element.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "8 rings: size 210px + i×70px, opacity 0.24 − i×0.03; transform scale 1 → 0.9 → 1.",
+      "timing": {
+        "duration": "2000ms",
+        "delay": "i × 60ms (CSS var: i × 0.2s)",
+        "stagger": "0ms",
+        "easing": "ease",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Absolutely positioned bordered circles centred on the target, each with a CSS custom property --i controlling size, opacity and animation-delay; one shared @keyframes scales them. Fade with a mask-image radial gradient. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "rings",
+        "spacing",
+        "speed",
+        "color"
+      ],
+      "vibe": [
+        "calm",
+        "techy"
+      ],
+      "phrases": [
+        "rings radiating behind the logo",
+        "sonar pulse background",
+        "concentric circles around the button",
+        "ripple rings in the hero"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/ripple.tsx",
+          "where": "Ripple demo",
+          "evidence": "Library source: mainCircleSize 210, numCircles 8, size + i×70, opacity − i×0.03, delay i×0.06s; globals.css --animate-ripple: ripple var(--duration,2s) ease calc(var(--i,0)×0.2s), scale 1 → 0.9 → 1."
+        },
+        {
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/svg-ripple-effect.tsx",
+          "where": "Eldora SVGRippleEffect",
+          "evidence": "Library source: duration 0.75, repeat Infinity, repeatDelay 1.25, delay n × 0.05."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/ripple.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Eldora UI",
+          "url": "https://github.com/karthikmudunuri/eldoraui/blob/main/apps/www/registry/eldoraui/svg-ripple-effect.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative; reduced motion: static rings.",
+      "confidence": "high"
+    },
+    {
+      "name": "retro-perspective-grid",
+      "label": "Retro Grid Floor",
+      "category": "background",
+      "description": "A neon grid floor recedes toward a horizon in perspective and scrolls endlessly toward the viewer, synthwave-style.",
+      "novelty": "Nothing excluded uses a 3D perspective plane; hatch-drift is flat stripes.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "Grid plane: rotateX(65deg) in perspective(200px); inner grid translateY(−50%) → 0.",
+      "timing": {
+        "duration": "15000ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Pseudo-element with perspective; inner layer is a 2× tall background of two linear-gradients (grid lines), rotated on X and animated translateY in a loop; a top-to-transparent gradient fakes the horizon fade. Pure CSS. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "angle",
+        "cellSize",
+        "lineColor",
+        "speed"
+      ],
+      "vibe": [
+        "retro",
+        "bold"
+      ],
+      "phrases": [
+        "synthwave grid background",
+        "80s neon floor grid",
+        "retro perspective grid in the hero",
+        "Tron style grid"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/retro-grid.tsx",
+          "where": "RetroGrid demo",
+          "evidence": "Library source: ANIMATION_DURATION_SECONDS = 15, PERSPECTIVE_PX = 200; the default renders via WebGL, but it ships a CSS fallback @keyframes retro-grid-fallback-scroll from translateY(−50%) — port only the CSS path."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/retro-grid.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/infinite-grid",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative; freeze under reduced motion. Do not port the WebGL branch.",
+      "confidence": "high"
+    },
+    {
+      "name": "light-rays",
+      "label": "Light Rays",
+      "category": "background",
+      "description": "Soft god-rays fan down from the top of a section, each beam slowly swaying and fading in and out at its own pace.",
+      "novelty": "Not glow or aurora; individual angled light shafts with randomised sway cycles.",
+      "trigger": "loop",
+      "appliesTo": "section",
+      "motion": "7 rays: rotate −28 → 28deg (random per ray), opacity pulse 0 → ~0.6 → 0, slight sway; blur 36px.",
+      "timing": {
+        "duration": "14s cycle × (0.75–1.25) per ray",
+        "delay": "random 0–cycle",
+        "stagger": "0ms",
+        "easing": "easeInOut",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Several tall, narrow gradient elements (linear-gradient from colour to transparent) anchored at the top, each rotated and blurred with filter: blur(), animating opacity and a small rotate with independent durations and delays. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "count",
+        "color",
+        "blur",
+        "speed",
+        "length"
+      ],
+      "vibe": [
+        "calm",
+        "premium"
+      ],
+      "phrases": [
+        "god rays from the top of the section",
+        "light beams shining down",
+        "soft spotlight rays background",
+        "sunbeams in the hero"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/light-rays.tsx",
+          "where": "LightRays demo",
+          "evidence": "Library source: count = 7, blur = 36, speed = 14; rotate = −28 + random×56; delay = random × cycle; duration = cycle × (0.75 + random×0.5)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/light-rays.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Large blurred layers are GPU-heavy; keep counts low. Reduced motion: static.",
+      "confidence": "high"
+    },
+    {
+      "name": "warp-beams",
+      "label": "Warp Beams",
+      "category": "background",
+      "description": "Coloured beams of light race along the walls of a 3D tunnel surrounding a card, as if it's travelling at warp speed.",
+      "novelty": "orbit-border runs one arc around the border; this builds four perspective walls with grid lines and many beams flowing toward the viewer.",
+      "trigger": "loop",
+      "appliesTo": "card",
+      "motion": "Beam: translateY 100cqmax → −100% along each wall, wall rotated via rotateX/rotateY in perspective(100px).",
+      "timing": {
+        "duration": "3000ms",
+        "delay": "random 0–3s",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Four absolutely positioned planes around the card (top/bottom/left/right) with transform-style preserve-3d and a grid background; each holds 3 thin gradient beams at random columns animated with translateY. Container queries size the beams. Applied as a decorative layer behind the section's content (::before or an aria-hidden overlay with pointer-events:none, z-index below content); the host's layout is untouched.",
+      "settings": [
+        "beamsPerSide",
+        "beamSize",
+        "speed",
+        "perspective",
+        "colors"
+      ],
+      "vibe": [
+        "techy",
+        "bold"
+      ],
+      "phrases": [
+        "warp speed tunnel around the card",
+        "light beams flying past the box",
+        "3D tunnel background",
+        "hyperspace effect behind the card"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/warp-background.tsx",
+          "where": "WarpBackground demo",
+          "evidence": "Library source: perspective = 100, beamsPerSide = 3, beamSize = 5, beamDelayMax = 3, beamDelayMin = 0, beamDuration = 3; repeat Infinity, ease 'linear'."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/warp-background.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Fast motion in peripheral vision can trigger vestibular issues; reduced motion must disable it.",
+      "confidence": "high"
+    },
+    {
+      "name": "steering-cursor",
+      "label": "Steering Cursor",
+      "category": "cursor",
+      "description": "The system cursor is replaced by a smooth arrow that glides after the pointer on a spring and rotates to face its direction of travel, squishing slightly while moving.",
+      "novelty": "blend-cursor is a difference-blend ring/disc; this is a spring-smoothed pointer that rotates with velocity.",
+      "trigger": "pointer-move",
+      "appliesTo": "any",
+      "motion": "Cursor element: x/y spring toward pointer; rotate → atan2(vy, vx); scale 1 → 0.95 while moving, back to 1 at rest.",
+      "timing": {
+        "duration": "spring",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring (damping 45, stiffness 400, mass 1)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Hide the native cursor inside the scoped region (cursor: none), add one fixed aria-hidden element, and in a requestAnimationFrame loop integrate a spring toward the pointer, compute velocity and set transform: translate() rotate() scale(). Only on (pointer: fine).",
+      "settings": [
+        "stiffness",
+        "damping",
+        "rotate",
+        "icon"
+      ],
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "phrases": [
+        "smooth custom cursor that turns as I move",
+        "arrow cursor that follows with a spring",
+        "rotating mouse pointer",
+        "make the cursor glide"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/smooth-cursor.tsx",
+          "where": "SmoothCursor demo",
+          "evidence": "Library source: springConfig {damping: 45, stiffness: 400, mass: 1}; velocity ref used to compute rotation; scale 0.95 while moving."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/smooth-cursor.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Never hide the native cursor globally; scope it to a region and restore on leave. Disable on touch and under reduced motion (fall back to the native cursor).",
+      "confidence": "high"
+    },
+    {
+      "name": "label-follower-cursor",
+      "label": "Label Cursor",
+      "category": "cursor",
+      "description": "Over a card, image or carousel, the cursor becomes a small pill with a word like 'View' or 'Drag' that pops in and follows the pointer.",
+      "novelty": "blend-cursor is a plain ring/disc for the whole page; this is a contextual text-label follower scoped to one element.",
+      "trigger": "pointer-move",
+      "appliesTo": "card",
+      "motion": "Label: scale 0 → 1, opacity 0 → 1 on enter (reverse on leave); position follows pointer (instant or springy).",
+      "timing": {
+        "duration": "200ms pop; follow instant or spring",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring / easeOut",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "On pointerenter of the target, show one fixed aria-hidden pill; on pointermove set its transform to the pointer position with rAF (optionally lerp). Text comes from a Lively setting (e.g. 'View'). cursor: none within the target only.",
+      "settings": [
+        "label",
+        "color",
+        "lag",
+        "size"
+      ],
+      "vibe": [
+        "premium",
+        "minimal"
+      ],
+      "phrases": [
+        "show 'View' next to the cursor on project cards",
+        "cursor turns into a drag label on the slider",
+        "custom cursor with text",
+        "follow the mouse with a little label"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pointer.tsx",
+          "where": "Pointer demo",
+          "evidence": "Library source: custom pointer shown inside the parent, animate scale 0 → 1, opacity 0 → 1 (exit back to 0); timing defaults to Motion's; estimated."
+        },
+        {
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/cursor.tsx",
+          "where": "Motion-Primitives Cursor (attachToParent)",
+          "evidence": "Library source: useSpring(cursorX, springConfig || {duration: 0}) — instant follow unless a spring is passed."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pointer.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/cursor.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "The label is decorative; the target still needs an accessible name. Scope to (pointer: fine). Reduced motion: no lag.",
+      "confidence": "medium"
+    },
+    {
+      "name": "hover-lens",
+      "label": "Magnifier Lens",
+      "category": "cursor",
+      "description": "Hovering an image shows a circular lens under the cursor that magnifies the picture inside it.",
+      "novelty": "Nothing excluded zooms content locally; spotlight-card only lights the surface.",
+      "trigger": "pointer-move",
+      "appliesTo": "image",
+      "motion": "Zoomed copy: scale 1.3 with transform-origin at the pointer, masked by radial-gradient(circle r at x y); lens opacity 0 → 1, scale 0.58 → 1 on enter.",
+      "timing": {
+        "duration": "100ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "easeOut",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Overlay a clone of the image (or use the same image as a background) scaled by the zoom factor, with mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 100%, transparent 100%). Pointer position goes into custom properties.",
+      "settings": [
+        "zoom",
+        "lensSize",
+        "speed"
+      ],
+      "vibe": [
+        "premium",
+        "techy"
+      ],
+      "phrases": [
+        "magnifying glass over the product image",
+        "zoom lens on hover",
+        "let me inspect the photo with a loupe",
+        "circle zoom where my mouse is"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/lens.tsx",
+          "where": "Lens demo",
+          "evidence": "Library source: zoomFactor = 1.3, lensSize default, duration = 0.1; maskImage = radial-gradient(circle …); lens initial {opacity:0, scale:0.58} → {opacity:1, scale:1}, exit scale 0.8."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/lens.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Clone must be aria-hidden with empty alt. Touch: press-and-hold or disabled. Reduced motion: no pop-in scale.",
+      "confidence": "high"
+    },
+    {
+      "name": "elastic-line-trail",
+      "label": "Elastic Line Trail",
+      "category": "cursor",
+      "description": "A bundle of smooth glowing lines trails behind the cursor like springy strands, whipping and settling as you move.",
+      "novelty": "blend-cursor is a single ring; this draws spring-simulated curves on canvas 2D following the pointer.",
+      "trigger": "pointer-move",
+      "appliesTo": "section",
+      "motion": "20 trail lines of ~50 nodes each; node velocity += (target − pos) × spring; velocity × friction (0.5 ± jitter); stroked as quadratic curves.",
+      "timing": {
+        "duration": "continuous (rAF)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring physics (friction 0.5, per-line spring jitter)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Canvas 2D overlay with pointer-events none. Each line is an array of nodes; the head chases the pointer and each node chases the previous one with spring/friction. Draw quadraticCurveTo through midpoints with globalCompositeOperation 'lighter' and a hue that cycles.",
+      "settings": [
+        "trails",
+        "friction",
+        "color",
+        "lineWidth"
+      ],
+      "vibe": [
+        "techy",
+        "playful"
+      ],
+      "phrases": [
+        "glowing lines follow my cursor",
+        "neon trail behind the mouse",
+        "stringy cursor trail",
+        "elastic ribbon follows the pointer"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/sleek-line-cursor/SleekLineCursor.vue",
+          "where": "SleekLineCursor",
+          "evidence": "Library source: friction 0.5, trails 20; spring = options.spring + 0.1×random − 0.02; t.vx *= friction; canvas getContext('2d')."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/sleek-line-cursor/SleekLineCursor.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Purely decorative, pointer-only. Stop the loop when idle and under reduced motion.",
+      "confidence": "high"
+    },
+    {
+      "name": "image-trail-cursor",
+      "label": "Image Trail",
+      "category": "cursor",
+      "description": "Moving the mouse across a section leaves a trail of images that pop in at the cursor and shrink away behind it.",
+      "novelty": "list-image-follow shows one row image; this stamps a sequence of images along the pointer path.",
+      "trigger": "pointer-move",
+      "appliesTo": "section",
+      "motion": "Each stamped image: opacity 0 → 1, scale 1 at spawn; then scale → 0.1 and opacity → 0.",
+      "timing": {
+        "duration": "900–1100ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "circOut (in), easeInOut / easeOut (out)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Pool a handful of absolutely positioned decorative images taken from the section's own <img> elements. When the pointer has moved more than a threshold distance, place the next pooled image at the pointer and play the Web Animations API keyframes. Codrops' demos add rotate/blur variants.",
+      "settings": [
+        "threshold",
+        "images",
+        "size",
+        "decay"
+      ],
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "phrases": [
+        "leave a trail of photos behind my cursor",
+        "image trail effect on the hero",
+        "pictures pop up as I move the mouse",
+        "cursor stamps images"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/image/trailing-image.tsx",
+          "where": "Animata TrailingImage",
+          "evidence": "Library source: appear {scale:1, transition {duration:0.9, ease:'circOut'}}, exit {scale:0.1, transition {duration:1, ease:'easeInOut'}} and opacity {duration:1.1, ease:'easeOut'}; tracks pointer on window."
+        },
+        {
+          "url": "https://github.com/codrops/ImageTrailEffects",
+          "where": "Codrops 'Image Trail Effects' demos (6 variants)",
+          "evidence": "Repo: mouse-following random image trails, GSAP-based; license forbids as-is redistribution."
+        },
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/image-trail-cursor/trail-variants.ts",
+          "where": "Inspira ImageTrailCursor variants",
+          "evidence": "Library source: duration 0.4 ease 'power1' in, 0.4 'power3' out to scale 0.2 (GSAP)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/image/trailing-image.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "Codrops ImageTrailEffects",
+          "url": "https://github.com/codrops/ImageTrailEffects",
+          "license": "Codrops license",
+          "use": "reference-only"
+        },
+        {
+          "name": "Inspira ImageTrailCursor (GSAP)",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/image-trail-cursor/ImageTrailCursor.vue",
+          "license": "MIT but GSAP-dependent",
+          "use": "reference-only"
+        }
+      ],
+      "accessibility": "Needs images already on the page (no new content). Decorative: aria-hidden. Disable on touch and reduced motion.",
+      "confidence": "high"
+    },
+    {
+      "name": "halo-pulse",
+      "label": "Halo Pulse",
+      "category": "border",
+      "description": "A soft ring of the element's own colour repeatedly expands out from its edge and fades, drawing attention to a CTA.",
+      "novelty": "pulse (built-in) scales the element; this animates an outward box-shadow ring without moving the element.",
+      "trigger": "loop",
+      "appliesTo": "button",
+      "motion": "box-shadow 0 0 0 0 color/0.5 → 0 0 0 var(--distance) color/0 (ripple variant) or out-and-back (pulse variant).",
+      "timing": {
+        "duration": "1500ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-out (pulse) / cubic-bezier(0.16, 1, 0.3, 1) (pulse-ripple)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "A single @keyframes on box-shadow (or on an ::after scaled ring for cheaper compositing: transform scale 1 → 1.4, opacity .5 → 0). Colour derived from the element's background via relative colour syntax oklch(from var(--bg) l c h / .5).",
+      "settings": [
+        "color",
+        "distance",
+        "speed"
+      ],
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "phrases": [
+        "make the button pulse with a ring",
+        "attention halo around the CTA",
+        "glowing ring that expands from the button",
+        "sonar pulse on the sign-up button"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pulsating-button.tsx",
+          "where": "PulsatingButton demo",
+          "evidence": "Library source: duration = '1.5s'; globals.css --animate-pulse: pulse var(--duration) ease-out infinite (box-shadow 0 → var(--distance)) and --animate-pulse-ripple … cubic-bezier(0.16, 1, 0.3, 1)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pulsating-button.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Endless motion: stop after a few iterations or on reduced motion. box-shadow repaints; prefer the transform-based ::after for many elements.",
+      "confidence": "high"
+    },
+    {
+      "name": "marching-ants",
+      "label": "Marching Ants",
+      "category": "border",
+      "description": "A dashed outline whose dashes crawl steadily around the element, like a selection marquee in an image editor.",
+      "novelty": "gradient-rim/orbit-border are glowing gradients; this is a crisp dashed outline moving in steps.",
+      "trigger": "loop",
+      "appliesTo": "any",
+      "motion": "Dash pattern background-position 0 0 → 100% 100% (CSS gradients) or stroke-dashoffset 0 → −dash period (SVG).",
+      "timing": {
+        "duration": "12000ms (CSS Secrets) / ~1s per period for a snappier crawl",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "CSS: two backgrounds — a solid one clipped to padding-box and a repeating-linear-gradient(45deg, …) clipped to border-box — over a transparent border, animating background-position. Rounded corners: an aria-hidden SVG <rect rx> overlay with stroke-dasharray and animated stroke-dashoffset (pathLength normalises).",
+      "settings": [
+        "color",
+        "dashSize",
+        "speed",
+        "width"
+      ],
+      "vibe": [
+        "retro",
+        "techy"
+      ],
+      "phrases": [
+        "marching ants border",
+        "animated dashed outline",
+        "selection-style border around the box",
+        "dashes moving around the card"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://gist.github.com/csssecrets/f26dddc71730c3847153",
+          "where": "CSS Secrets 'marching ants' gist (Lea Verou)",
+          "evidence": "Gist (via search summary): padding-box white gradient + repeating-linear-gradient border, animation to background-position 100% 100% over 12s linear infinite."
+        },
+        {
+          "url": "https://learnhowto.vercel.app/blog/css/the-ultimate-guide-to-creating-dashed-line-animations-with-css-and-svg",
+          "where": "Dashed-line animation guide",
+          "evidence": "Writeup (via search): four-strip gradient approach with 15px offsets; SVG stroke-dashoffset alternative for rounded corners."
+        }
+      ],
+      "references": [
+        {
+          "name": "CSS Secrets gist",
+          "url": "https://gist.github.com/csssecrets/f26dddc71730c3847153",
+          "license": "none stated",
+          "use": "reference-only"
+        }
+      ],
+      "accessibility": "Reduced motion: static dashed border. Don't use on focus rings only (motion can distract); keep a solid focus indicator too.",
+      "confidence": "medium"
+    },
+    {
+      "name": "border-trace-draw",
+      "label": "Border Trace Draw",
+      "category": "border",
+      "description": "On hover a thin line draws itself around the button's outline, starting from one corner and closing the loop.",
+      "novelty": "underline-draw only draws a bottom line and orbit-border is a looping arc; this draws the full perimeter once, then holds.",
+      "trigger": "hover",
+      "appliesTo": "button",
+      "motion": "SVG rect stroke-dashoffset 100 → 0 (pathLength='100'); unhover reverses.",
+      "timing": {
+        "duration": "~600ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-in-out",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Add an aria-hidden SVG overlay sized to the element (ResizeObserver), with a <rect> matching the border-radius (rx), pathLength='100', stroke-dasharray 100 and stroke-dashoffset 100; transition dashoffset to 0 on hover and :focus-visible. CSS-only alternative: four pseudo-element edges scaling in sequence with staggered delays.",
+      "settings": [
+        "color",
+        "width",
+        "speed",
+        "startCorner"
+      ],
+      "vibe": [
+        "minimal",
+        "premium",
+        "techy"
+      ],
+      "phrases": [
+        "draw a line around the button on hover",
+        "outline traces itself",
+        "animated border drawing",
+        "stroke draws around the card"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://tympanus.net/codrops/2014/02/26/creating-a-border-animation-effect-with-svg-and-css/",
+          "where": "Codrops 'Creating a Border Animation Effect with SVG and CSS'",
+          "evidence": "Writeup (via search summary): animates stroke-dasharray/dashoffset on hover; notes transitioning both can be buggy. Timing not captured — estimated."
+        },
+        {
+          "url": "https://gist.github.com/CodeMyUI/0960a21e26f47559dc7d",
+          "where": "CodeMyUI SVG border button gist",
+          "evidence": "Gist (via search): rect with pathLength='100' avoids measuring the perimeter."
+        }
+      ],
+      "references": [],
+      "accessibility": "Mirror on :focus-visible. Reduced motion: show the full outline instantly.",
+      "confidence": "medium"
+    },
+    {
+      "name": "corner-brackets",
+      "label": "Corner Brackets",
+      "category": "border",
+      "description": "Only the four corners of an element carry short L-shaped brackets, and on hover they slide inward or grow until they meet into a full frame.",
+      "novelty": "Not underline-draw or gradient-rim; corners-only borders that expand along both edges.",
+      "trigger": "hover",
+      "appliesTo": "card",
+      "motion": "Corner length var(--s) → 100% (or brackets translate inward), via background-size/background-position of conic-gradient corner layers.",
+      "timing": {
+        "duration": "~300ms with staggered delays",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Use one background with four conic-gradient (or linear) corner pieces, sized with background-size and positioned at each corner; transition background-size so each L grows toward the next corner. No extra elements; the border-box doesn't change.",
+      "settings": [
+        "color",
+        "thickness",
+        "cornerSize",
+        "speed"
+      ],
+      "vibe": [
+        "techy",
+        "minimal",
+        "bold"
+      ],
+      "phrases": [
+        "corner brackets around the image",
+        "frame corners that grow on hover",
+        "viewfinder corners on the card",
+        "only show border corners"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://www.codehim.com/?p=7299",
+          "where": "CodeHim 'CSS Border Corners only Hover' (Temani Afif snippet)",
+          "evidence": "Writeup (via search summary): two conic-gradient backgrounds draw the corners; hover grows background-size calc(100% − var(--g)) with staggered transition delays. Exact durations not captured — estimated."
+        },
+        {
+          "url": "https://dev.to/chokcoco/fantastic-css-border-animation-5166",
+          "where": "chokcoco 'Fantastic CSS border animation'",
+          "evidence": "Writeup (via search): gradient-based borders are animatable where border-style dashed isn't."
+        }
+      ],
+      "references": [],
+      "accessibility": "Decorative. Reduced motion: instant change. Works with :focus-visible.",
+      "confidence": "medium"
+    },
+    {
+      "name": "confetti-burst",
+      "label": "Confetti Burst",
+      "category": "feedback",
+      "description": "Clicking a button fires a burst of colourful paper confetti from it that arcs up, tumbles and falls with gravity.",
+      "novelty": "ripple-press is a contained ripple; this is a physics particle burst outside the element on canvas 2D.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "~50 particles: launched at startVelocity 45 within a 45deg spread from the element's centre; velocity × decay 0.9 per tick, gravity 1, fade over 200 ticks; wobble/tilt rotation.",
+      "timing": {
+        "duration": "~200 frames (≈3s)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "physics (decay 0.9, gravity 1)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "A fixed full-viewport canvas (pointer-events none) created on demand. On press, compute the button centre as an origin in viewport fractions and fire canvas-confetti (ISC) or a small custom particle system: each particle has position, velocity, angle, tilt and colour, updated per rAF and drawn as rotated rectangles/circles.",
+      "settings": [
+        "particleCount",
+        "spread",
+        "colors",
+        "shapes",
+        "origin"
+      ],
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "phrases": [
+        "confetti when I click the button",
+        "celebrate on submit",
+        "burst of confetti from the CTA",
+        "party popper effect"
+      ],
+      "difficulty": "hard (canvas/SVG math)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/confetti.tsx",
+          "where": "Confetti / ConfettiButton demo",
+          "evidence": "Library source: wraps canvas-confetti (import confetti from 'canvas-confetti'), firing from the button's bounding rect; physics defaults are canvas-confetti's (particleCount 50, spread 45, startVelocity 45, decay 0.9, gravity 1, ticks 200)."
+        },
+        {
+          "url": "https://github.com/catdad/canvas-confetti",
+          "where": "canvas-confetti README",
+          "evidence": "Library docs: default option values as listed; respects disableForReducedMotion option."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/confetti.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        },
+        {
+          "name": "canvas-confetti",
+          "url": "https://github.com/catdad/canvas-confetti/blob/master/src/confetti.js",
+          "license": "ISC",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Use disableForReducedMotion (or skip). Never block interaction; the canvas must be pointer-events none and removed after the burst.",
+      "confidence": "high"
+    },
+    {
+      "name": "press-particle-spray",
+      "label": "Particle Spray",
+      "category": "feedback",
+      "description": "While you press and hold a button, a fountain of little bubbles (or emojis/images) sprays out of the cursor and falls away.",
+      "novelty": "confetti-burst fires once from the element; this streams particles continuously from the pointer while held.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "Each particle: size 15–45px, horizontal speed 0–10, upward speed 0–25, then gravity pulls down while opacity drops; spawned every frame while held.",
+      "timing": {
+        "duration": "continuous while held; ~1–2s particle life",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "physics",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Absolutely positioned DOM particles (SVG circles with random hsl colour, or an emoji/image) appended to a fixed aria-hidden layer; a rAF loop updates left/top via transform and removes particles off-screen. Start on pointerdown, stop on pointerup/leave.",
+      "settings": [
+        "particle (circle|emoji|image)",
+        "count",
+        "speed",
+        "size"
+      ],
+      "vibe": [
+        "playful"
+      ],
+      "phrases": [
+        "bubbles shoot out when I hold the button",
+        "emoji fountain on click",
+        "cool mode particles",
+        "spray particles from the cursor"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/cool-mode.tsx",
+          "where": "CoolMode demo",
+          "evidence": "Library source: sizes [15, 20, 25, 35, 45]; speedHorz = random×10; speedUp = random×25; circle particles fill hsl(random×360, 70%, 50%); spawns while mouse is held. Life estimated."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/cool-mode.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Cap particle count; aria-hidden layer; disable under reduced motion.",
+      "confidence": "high"
+    },
+    {
+      "name": "copy-tick-morph",
+      "label": "Copy Tick Morph",
+      "category": "feedback",
+      "description": "After clicking copy, the clipboard icon blurs and shrinks away while a checkmark springs in from blurry and tiny, then it swaps back after a moment.",
+      "novelty": "Not a generic fade; a blur + scale crossfade between two icons with a spring, tied to a success state.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "Outgoing icon: opacity 1 → 0, scale 1 → 0.25, blur 0 → 4px. Incoming check: opacity 0 → 1, scale 0.25 → 1, blur 4px → 0.",
+      "timing": {
+        "duration": "300ms",
+        "delay": "~2s hold before reverting",
+        "stagger": "0ms",
+        "easing": "spring (duration 0.3)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Two icon layers stacked in the same box (one can be a CSS mask pseudo-element). On click toggle a state class; transition opacity, transform and filter. Use linear() easing to approximate the spring. Revert with a timer.",
+      "settings": [
+        "successIcon",
+        "holdTime",
+        "speed"
+      ],
+      "vibe": [
+        "minimal",
+        "premium"
+      ],
+      "phrases": [
+        "show a checkmark after copying",
+        "copy button turns into a tick",
+        "success icon morph on click",
+        "animate the copied state"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/copy-button.tsx",
+          "where": "Cult UI CopyButton",
+          "evidence": "Library source: ICON_SPRING {type:'spring', duration:0.3}; initial {opacity:0, scale:0.25, filter:'blur(4px)'} → {opacity:1, scale:1, filter:'blur(0px)'}; aria-label switches to 'Copied to clipboard'."
+        }
+      ],
+      "references": [
+        {
+          "name": "Cult UI",
+          "url": "https://github.com/nolly-studio/cult-ui/blob/main/apps/www/registry/default/ui/copy-button.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Announce the state change (aria-live polite or swap aria-label). Reduced motion: instant swap. Lively should not add the copy behaviour itself, only animate an existing state class.",
+      "confidence": "high"
+    },
+    {
+      "name": "status-label-swap",
+      "label": "Status Label Swap",
+      "category": "feedback",
+      "description": "On click, a button's label drops out and a new status ('Sent!', 'Saved') slides in from above with a little check icon springing up.",
+      "novelty": "label-roll is a hover duplicate roll; this is a press-triggered state swap with a spring icon pop.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "Old label y 0 → 15px, opacity → 0; new label y −15px → 0, opacity 0 → 1; icon scale 0 → 1.",
+      "timing": {
+        "duration": "75ms label, spring icon",
+        "delay": "icon 75ms",
+        "stagger": "0ms",
+        "easing": "linear/spring",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Two label spans stacked; on state change cross-animate translateY+opacity with the Web Animations API; the icon pops with a spring-like linear() easing after a short delay. Driven by an existing state attribute (aria-pressed, data-state).",
+      "settings": [
+        "successText",
+        "icon",
+        "speed"
+      ],
+      "vibe": [
+        "playful",
+        "minimal"
+      ],
+      "phrases": [
+        "button text changes to 'Done' with a check",
+        "animate the submit button into a success state",
+        "label swaps when clicked",
+        "sent confirmation animation on the button"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/button/status-button.tsx",
+          "where": "Animata StatusButton",
+          "evidence": "Library source: initial {opacity:0, y:-15} → {opacity:1, y:0}, exit {opacity:0, y:15}, transition {duration:0.075}; check icon {scale:0} → {scale:1}, transition {delay:0.075, type:'spring'}."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/button/status-button.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Requires existing status text (no new content) or a user-supplied label. Use aria-live to announce. Reduced motion: no slide.",
+      "confidence": "medium"
+    },
+    {
+      "name": "check-draw",
+      "label": "Checkmark Draw",
+      "category": "feedback",
+      "description": "A checkmark (and optionally its circle) draws itself stroke by stroke when an action succeeds or a checkbox is ticked.",
+      "novelty": "power-on-reveal is a clip wipe; this animates an SVG path's stroke-dashoffset to draw a tick.",
+      "trigger": "press",
+      "appliesTo": "any",
+      "motion": "Circle stroke-dashoffset length → 0, then check path length → 0; optional scale 1 → 1.1 → 1 pop at the end.",
+      "timing": {
+        "duration": "~300–600ms",
+        "delay": "check starts after circle",
+        "stagger": "0ms",
+        "easing": "ease / ease-out, fill forwards",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Works on an existing SVG check icon: set stroke-dasharray and stroke-dashoffset to the path length (getTotalLength(), or pathLength='1'), then animate the offset to 0 when the checkbox becomes :checked or a success class appears.",
+      "settings": [
+        "color",
+        "speed",
+        "withCircle"
+      ],
+      "vibe": [
+        "minimal",
+        "playful"
+      ],
+      "phrases": [
+        "draw the checkmark when ticked",
+        "animated success tick",
+        "check icon draws itself",
+        "checkbox tick animation"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://labex.io/tutorials/css-animated-checkbox-styling-with-css-35185",
+          "where": "LabEx 'Animated Checkbox Styling with CSS'",
+          "evidence": "Writeup (via search summary): check dashoffset set to its full length and a 0.3s ease transition on :checked."
+        },
+        {
+          "url": "https://visionary.com/blog/making-an-animated-svg-checkbox/",
+          "where": "Visionary 'Making an animated SVG checkbox'",
+          "evidence": "Writeup (via search): draws the box, then erases it while drawing the check, using two keyframe animations."
+        }
+      ],
+      "references": [],
+      "accessibility": "The checked state must not depend on the animation; reduced motion shows the final tick instantly.",
+      "confidence": "medium"
+    },
+    {
+      "name": "heart-burst",
+      "label": "Heart Burst",
+      "category": "feedback",
+      "description": "Clicking a like button makes the heart shrink, then pop larger in colour while a ring and a handful of dots burst outward around it.",
+      "novelty": "ripple-press is a single ripple; this combines icon squash-pop, an expanding ring and radial dot particles.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "Icon scale 1 → 0.8 → 1.2 → 1 and colour → red; ring scale 0 → 1.3 with border-width → 0; 6–8 dots translate outward along radial vectors and fade.",
+      "timing": {
+        "duration": "~600–800ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "cubic-bezier pop / ease-out",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Pseudo-elements for the ring and a radial-gradient or box-shadow cluster for the dots (one element with many shadows, scaled out), triggered by a toggled class or aria-pressed='true'. CSS custom properties hold each dot's direction.",
+      "settings": [
+        "color",
+        "dotCount",
+        "size"
+      ],
+      "vibe": [
+        "playful"
+      ],
+      "phrases": [
+        "burst animation on the like button",
+        "heart pops when clicked",
+        "Twitter-style like effect",
+        "make favourite animate with particles"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://medium.com/@chrismabry/how-did-they-do-that-the-twitter-like-animation-2a473b658e43",
+          "where": "Chris Mabry 'How did they do that? The Twitter like animation' (2015)",
+          "evidence": "Writeup (via search summary): Twitter's like used a sprite sheet stepped with steps() keyframes; timing not captured — estimated."
+        },
+        {
+          "url": "https://animation-gallery.pages.dev/animations/click-replay-heart-burst/",
+          "where": "Animation gallery 'click replay heart burst'",
+          "evidence": "Demo (via search summary): transform pop plus six particles flying outward via CSS custom properties; respects prefers-reduced-motion."
+        }
+      ],
+      "references": [],
+      "accessibility": "Use aria-pressed for state. Reduced motion: colour change only.",
+      "confidence": "medium"
+    },
+    {
+      "name": "theme-circle-reveal",
+      "label": "Circular Theme Reveal",
+      "category": "feedback",
+      "description": "Toggling dark mode floods the page with the new theme as a circle expanding out from the toggle button.",
+      "novelty": "Nothing excluded animates a page state change; uses the View Transitions API with a clip-path circle.",
+      "trigger": "press",
+      "appliesTo": "button",
+      "motion": "::view-transition-new(root) clip-path circle(0% at x y) → circle(maxRadius at x y).",
+      "timing": {
+        "duration": "400–500ms (component prop)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "ease-in-out",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Wrap the existing theme switch in document.startViewTransition(); once ready, animate document.documentElement with clip-path from circle(0 at toggle centre) to circle(hypot(w,h)) on pseudoElement '::view-transition-new(root)'. Feature-detect and fall back to an instant switch.",
+      "settings": [
+        "shape (circle|diamond|…)",
+        "speed",
+        "origin"
+      ],
+      "vibe": [
+        "premium",
+        "playful"
+      ],
+      "phrases": [
+        "dark mode toggle that spreads in a circle",
+        "theme switch ripple across the page",
+        "circle reveal when switching themes",
+        "animated light/dark transition"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-theme-toggler.tsx",
+          "where": "AnimatedThemeToggler demo",
+          "evidence": "Library source: clip-path circle(0% at cx cy) → circle(maxRadius) on ::view-transition-new(root); duration prop (default not captured exactly), shape variants incl. polygon."
+        },
+        {
+          "url": "https://akashhamirwasia.pages.dev/blog/full-page-theme-toggle-animation-with-view-transitions-api",
+          "where": "Akash Hamirwasia writeup",
+          "evidence": "Writeup (via search): circle starts at radius 0 centred on the toggle and grows to cover the screen."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-theme-toggler.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Only animates an existing toggle; Lively must not invent theme logic. Reduced motion: skip the transition. Browsers without View Transitions switch instantly.",
+      "confidence": "medium"
+    },
+    {
+      "name": "scroll-velocity-drift",
+      "label": "Scroll Velocity Drift",
+      "category": "scroll",
+      "description": "Rows of large text drift sideways on their own, and speed up (or reverse) the faster you scroll.",
+      "novelty": "edge-marquee loops at a fixed speed; this couples the loop's speed and direction to scroll velocity.",
+      "trigger": "scroll-position",
+      "appliesTo": "text",
+      "motion": "Row translateX advances by baseVelocity (5% of width/s) × (1 + factor); factor = sign(v) × min(5, |v|/1000 × 5), smoothed with a spring.",
+      "timing": {
+        "duration": "continuous (rAF)",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring (damping 50, stiffness 400)",
+        "loop": true,
+        "estimated": false
+      },
+      "technique": "Measure scroll velocity (delta scrollY / delta time) in a rAF loop, smooth it with a simple spring/lerp, and add it to the translateX of the row; wrap the offset so the text repeats seamlessly. Lively can only duplicate text visually via aria-hidden clones if allowed; otherwise drift a single long line within its own overflow.",
+      "settings": [
+        "baseVelocity",
+        "sensitivity",
+        "direction"
+      ],
+      "vibe": [
+        "bold",
+        "techy"
+      ],
+      "phrases": [
+        "text speeds up when I scroll",
+        "scroll-driven moving headline",
+        "big text drifts sideways with scroll",
+        "velocity marquee"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-based-velocity.tsx",
+          "where": "ScrollVelocity demo",
+          "evidence": "Library source: useSpring(useVelocity(scrollY), {damping:50, stiffness:400}); factor = sign × min(5, |v|/1000 × 5); baseVelocity = 5; pixelsPerSecond = width × baseVelocity / 100."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/scroll-based-velocity.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Continuous motion: provide pause and stop under reduced motion. Clones aria-hidden.",
+      "confidence": "high"
+    },
+    {
+      "name": "velocity-skew",
+      "label": "Velocity Skew",
+      "category": "scroll",
+      "description": "Elements lean in the direction of travel when you scroll fast, then spring upright when you stop.",
+      "novelty": "Nothing excluded reacts to scroll speed with skew; depth-edges is position-based blur.",
+      "trigger": "scroll-position",
+      "appliesTo": "section",
+      "motion": "skewY 0 → ±clamp(velocity/300, ±20deg) → eased back to 0.",
+      "timing": {
+        "duration": "~800ms settle",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "power3 ease-out back to 0",
+        "loop": false,
+        "estimated": true
+      },
+      "technique": "Compute scroll velocity per frame, map it to an angle with a clamp (e.g. ±20deg), and set transform: skewY() on the targets; decay toward 0 with lerp each frame so it springs back. Transform only, so no layout change.",
+      "settings": [
+        "maxSkew",
+        "sensitivity",
+        "axis"
+      ],
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "phrases": [
+        "skew the images when I scroll fast",
+        "content leans while scrolling",
+        "scroll speed distortion",
+        "elastic skew on scroll"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://www.elegantthemes.com/blog/divi-resources/how-to-transform-your-design-with-scroll-velocity-using-divi-gsap",
+          "where": "Elegant Themes 'scroll velocity with GSAP' tutorial",
+          "evidence": "Writeup (via search summary): ScrollTrigger velocity → quickSetter skewY with a clamp, easing back to 0. Exact numbers not captured — estimated."
+        },
+        {
+          "url": "https://dev.to/leduc1901/create-velocity-scroll-animation-in-react-with-framer-motion-ko7",
+          "where": "DEV 'velocity scroll animation with Framer Motion'",
+          "evidence": "Writeup (via search): passes a velocity factor to skew."
+        }
+      ],
+      "references": [],
+      "accessibility": "Can cause motion sickness; disable under reduced motion and cap the angle low.",
+      "confidence": "medium"
+    },
+    {
+      "name": "aperture-reveal",
+      "label": "Aperture Reveal",
+      "category": "scroll",
+      "description": "An image starts as a small rounded window in the middle of the section and opens up to full size as you scroll, while the picture inside settles from zoomed-in to normal.",
+      "novelty": "Not power-on-reveal (one-time load wipe); the clip-path inset opening is scrubbed by scroll progress with a counter-zoom.",
+      "trigger": "scroll-position",
+      "appliesTo": "image",
+      "motion": "clip-path inset(50% × (1−e) … round r × (1−e)) → inset(0); inner scale 1.32 → 1; e = 0 → 1 with scroll.",
+      "timing": {
+        "duration": "scroll-linked",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear (scrubbed)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Map the section's scroll progress to a custom property --e (CSS scroll-driven animation with view() timeline, or JS fallback) and use it in clip-path: inset(calc(var(--top) * (1 - var(--e))) … round …) on the image and transform: scale(calc(1.32 - .32 * var(--e))) on its content.",
+      "settings": [
+        "startInset",
+        "radius",
+        "zoom",
+        "range"
+      ],
+      "vibe": [
+        "premium",
+        "bold"
+      ],
+      "phrases": [
+        "image opens up as I scroll",
+        "clip-path expand on scroll",
+        "reveal the photo from a small window",
+        "scroll to unmask the image"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/scroll/aperture-reveal.css",
+          "where": "Animata ApertureReveal",
+          "evidence": "Library source: clip-path inset(calc(var(--aperture-top) × (1 − var(--e))) … round calc(var(--aperture-radius) × (1 − var(--e)))); transform scale(calc(1.32 − 0.32 × var(--e))); --e 0 → 1 from scroll."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/scroll/aperture-reveal.css",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Reduced motion: show the image fully opened. Image must keep its alt text.",
+      "confidence": "high"
+    },
+    {
+      "name": "scroll-trace-line",
+      "label": "Scroll Trace Line",
+      "category": "scroll",
+      "description": "A thin vertical line beside an article fills with a glowing gradient that travels down as you read, with the bright tip lagging smoothly behind.",
+      "novelty": "scroll-progress is a top bar; this is an SVG path beside content with a gradient segment sprung to scroll position.",
+      "trigger": "scroll-position",
+      "appliesTo": "section",
+      "motion": "SVG linearGradient y1/y2 mapped from scroll progress to path height, springed (tension 80, friction 26).",
+      "timing": {
+        "duration": "scroll-linked with spring",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "spring (tension 80, friction 26)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Overlay an aria-hidden SVG along the left edge of the section (absolutely positioned, no layout change) with a path drawn in a muted colour and a second stroke using a gradient whose y1/y2 follow the section's scroll progress through a spring.",
+      "settings": [
+        "color",
+        "side",
+        "width",
+        "lag"
+      ],
+      "vibe": [
+        "techy",
+        "premium",
+        "calm"
+      ],
+      "phrases": [
+        "line that fills as I read",
+        "glowing beam down the side while scrolling",
+        "tracing beam on the article",
+        "progress line next to the timeline"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/tracing-beam/TracingBeam.vue",
+          "where": "Inspira TracingBeam",
+          "evidence": "Library source: y1/y2 = mapRange(scrollYProgress, 0, 1, …, svgHeight − 500); useSpring({y1,y2}, {tension:80, friction:26, precision:0.01}); gradient stops at offsets 0.325 and 1."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/tracing-beam/TracingBeam.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Decorative; reduced motion can still show progress without the spring. Hidden from assistive tech.",
+      "confidence": "high"
+    },
+    {
+      "name": "stack-scale-down",
+      "label": "Stacking Cards Scale-Down",
+      "category": "scroll",
+      "description": "As each new card scrolls up over the previous one, the cards underneath shrink slightly, forming a neat receding stack.",
+      "novelty": "deck-swap shuffles on hover; this is scroll-scrubbed scaling of already-sticky cards.",
+      "trigger": "scroll-position",
+      "appliesTo": "card-grid",
+      "motion": "Covered card content scale 1 → 1.1 − 0.1 × depth (e.g. 0.9, 0.8 …) as the next card's progress goes 0 → 1.",
+      "timing": {
+        "duration": "scroll-linked",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "linear (scrubbed)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Only valid when the cards are already position: sticky (Lively can't change position). For each card, compute the next card's pin progress from getBoundingClientRect and scale the covered card's content via transform toward its depth scale; freeze once pinned.",
+      "settings": [
+        "scaleStep",
+        "range"
+      ],
+      "vibe": [
+        "premium",
+        "bold"
+      ],
+      "phrases": [
+        "cards stack and shrink as I scroll",
+        "stacking cards effect",
+        "previous card gets smaller under the next one",
+        "scroll card stack"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/codse/animata/blob/main/animata/scroll/stacked-sections.tsx",
+          "where": "Animata StackedSections",
+          "evidence": "Library source: scaleAtDepth = 1.1 − 0.1 × reverseIndex; content.style.transform = scale(1 + (endScale − 1) × progress); cards are sticky top-0 (layout supplied by the component)."
+        }
+      ],
+      "references": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata/blob/main/animata/scroll/stacked-sections.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Requires existing sticky layout — otherwise reject at apply time. Reduced motion: no scaling.",
+      "confidence": "medium"
+    },
+    {
+      "name": "box-wipe-reveal",
+      "label": "Box Wipe Reveal",
+      "category": "load-in",
+      "description": "A solid colour block covers the text, then slides off to the right, uncovering the content as it rises into place.",
+      "novelty": "power-on-reveal is a clip wipe + flicker; this uses an opaque colour bar that travels across and off, with the content rising underneath.",
+      "trigger": "enter-view",
+      "appliesTo": "heading",
+      "motion": "Cover block left 0% → 100% (as transform translateX 0 → 101%); content opacity 0 → 1, y 25px → 0 after 0.25s.",
+      "timing": {
+        "duration": "500ms",
+        "delay": "250ms (content)",
+        "stagger": "0ms",
+        "easing": "easeIn (cover)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "A decorative ::after on the host (absolutely positioned, inset 0, background = accent colour) animates transform translateX/scaleX with transform-origin right to slide away; the host's content animates in with transform and opacity. Use transform rather than 'left' so layout is untouched.",
+      "settings": [
+        "coverColor",
+        "direction",
+        "speed",
+        "delay"
+      ],
+      "vibe": [
+        "bold",
+        "premium"
+      ],
+      "phrases": [
+        "colour block slides off to reveal the title",
+        "box reveal on the heading",
+        "text revealed by a sliding bar",
+        "wipe in the headline with a coloured box"
+      ],
+      "difficulty": "easy (CSS only)",
+      "seenOn": [
+        {
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/box-reveal/BoxReveal.vue",
+          "where": "Inspira BoxReveal",
+          "evidence": "Library source: duration 0.5, delay 0.25; main {opacity:0, y:25} → {opacity:1, y:0}; slide {left:'0%'} → {left:'100%'}, ease 'easeIn'."
+        }
+      ],
+      "references": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui/blob/main/app/components/inspira/ui/box-reveal/BoxReveal.vue",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Reduced motion: show content with no cover. Ensure content is not hidden if JS/IntersectionObserver fails.",
+      "confidence": "high"
+    },
+    {
+      "name": "pixel-tile-reveal",
+      "label": "Pixel Tile Reveal",
+      "category": "load-in",
+      "description": "An image assembles itself from a grid of tiles that fade in at random, starting in greyscale and then washing into full colour.",
+      "novelty": "No excluded effect breaks an image into tiles; power-on-reveal is a single wipe.",
+      "trigger": "enter-view",
+      "appliesTo": "image",
+      "motion": "6×4 tiles (clip-path polygons over clones): opacity 0 → 1 with random delays 0–1200ms; whole image grayscale(1) → 0 after 1300ms.",
+      "timing": {
+        "duration": "1000ms per tile",
+        "delay": "random 0–1200ms; colour at 1300ms",
+        "stagger": "0ms",
+        "easing": "ease-out",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Hide the original image and overlay N aria-hidden clones each clipped to one cell with clip-path: polygon(); give each a random transition-delay and fade opacity; then transition filter: grayscale on all. Restore the original afterwards and remove clones.",
+      "settings": [
+        "grid",
+        "maxDelay",
+        "grayscale",
+        "speed"
+      ],
+      "vibe": [
+        "techy",
+        "premium"
+      ],
+      "phrases": [
+        "image builds up from pixels",
+        "tiles fade in to reveal the picture",
+        "pixelated reveal on scroll",
+        "grayscale to colour tile reveal"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pixel-image.tsx",
+          "where": "PixelImage demo",
+          "evidence": "Library source: grid '6x4', pixelFadeInDuration = 1000, maxAnimationDelay = 1200, colorRevealDelay = 1300, grayscaleAnimation = true; each piece clipPath polygon with random transitionDelay, ease-out."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/pixel-image.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Keep alt on the original; clones alt=''. Reduced motion: plain fade.",
+      "confidence": "high"
+    },
+    {
+      "name": "color-sweep-reveal",
+      "label": "Colour Sweep Reveal",
+      "category": "load-in",
+      "description": "Text appears as a band of vivid gradient colours sweeps across it from left to right, leaving the final text colour behind.",
+      "novelty": "shimmer-text loops a highlight over visible text; this is a one-time reveal where text is invisible ahead of a multi-colour band and settled behind it.",
+      "trigger": "enter-view",
+      "appliesTo": "heading",
+      "motion": "background-clip:text gradient: [revealed colour | colour band | transparent] with band position 0 → 100% across the text.",
+      "timing": {
+        "duration": "1500ms",
+        "delay": "0ms",
+        "stagger": "0ms",
+        "easing": "easeInOutCubic (4t³ / 1 − (−2t+2)³/2)",
+        "loop": false,
+        "estimated": false
+      },
+      "technique": "Set the text to color transparent with background-clip: text, and in a rAF loop (or @property-registered custom property in CSS) move a linear-gradient's stops: solid final colour before the band, sampled palette colours in the band, transparent after. Trigger on enter-view.",
+      "settings": [
+        "colors",
+        "speed",
+        "delay",
+        "textColor"
+      ],
+      "vibe": [
+        "premium",
+        "playful"
+      ],
+      "phrases": [
+        "rainbow sweep reveals the heading",
+        "text appears with a colourful wipe",
+        "Dia browser style text reveal",
+        "gradient sweep in on load"
+      ],
+      "difficulty": "medium (small JS)",
+      "seenOn": [
+        {
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/dia-text-reveal.tsx",
+          "where": "DiaTextReveal demo",
+          "evidence": "Library source: duration = 1.5, delay = 0; sweepEase t<0.5 ? 4t³ : 1 − (−2t+2)³/2; buildGradient(pos, colors, textColor) linear-gradient(90deg,…); optional in-view start and repeat."
+        }
+      ],
+      "references": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/dia-text-reveal.tsx",
+          "license": "MIT",
+          "use": "port-ok"
+        }
+      ],
+      "accessibility": "Text is transparent until revealed: ensure it is readable if the script fails (start from a class added by JS). Reduced motion: show final colour.",
+      "confidence": "high"
+    }
+  ],
+  "sitesWorthCapturing": [
+    {
+      "url": "https://magicui.design/docs/components",
+      "effects": [
+        "marker-highlight",
+        "gooey-text-morph",
+        "cube-letter-flip",
+        "line-shadow-text",
+        "sparkle-text",
+        "scroll-word-fill",
+        "meteor-shower",
+        "flicker-grid",
+        "grid-cell-sparks",
+        "cursor-lit-grid",
+        "ripple-rings",
+        "light-rays",
+        "warp-beams",
+        "steering-cursor",
+        "hover-lens",
+        "halo-pulse",
+        "confetti-burst",
+        "press-particle-spray",
+        "theme-circle-reveal",
+        "scroll-velocity-drift",
+        "pixel-tile-reveal",
+        "color-sweep-reveal"
+      ],
+      "why": "Live demos for 22 of the effects; a capture would confirm perceived speed and feel (sources give numbers but not how it reads) and the theme-toggler default duration, which I couldn't pin down."
+    },
+    {
+      "url": "https://tympanus.net/Development/RapidImageHoverMenu/",
+      "effects": [
+        "list-image-follow"
+      ],
+      "why": "Shows the lerp lag, speed-based rotation and reveal sequence together; GSAP timings are known from the repo, but the combined feel is best seen live."
+    },
+    {
+      "url": "https://inspira-ui.com/docs/components",
+      "effects": [
+        "proximity-font-weight",
+        "slice-glitch",
+        "outline-trace-text",
+        "direction-aware-overlay",
+        "aurora-ribbons",
+        "elastic-line-trail",
+        "scroll-trace-line",
+        "box-wipe-reveal"
+      ],
+      "why": "Vue demos; confirm that the variable-font falloff looks smooth and how heavy the outline-trace text is in practice."
+    },
+    {
+      "url": "https://animata.design",
+      "effects": [
+        "aperture-reveal",
+        "stack-scale-down",
+        "clip-skew-frame",
+        "slide-cover-arrow",
+        "arrow-nudge",
+        "icon-pop-spin",
+        "status-label-swap",
+        "image-trail-cursor"
+      ],
+      "why": "Confirms the scroll ranges for aperture-reveal and stack-scale-down, which depend on the page and not only on the source numbers."
+    },
+    {
+      "url": "https://motion-primitives.com/docs/animated-background",
+      "effects": [
+        "sliding-highlight-pill",
+        "letter-wave",
+        "word-slot-rotator"
+      ],
+      "why": "Shows the spring feel (bounce 0.2) of the shared highlight pill, which is the top build priority."
+    }
+  ],
+  "rejected": [
+    {
+      "what": "Split-line mask reveal (Animata mask-reveal-up)",
+      "why": "duplicate of blur-rise: its source animates y 30px + blur 6px with 90ms stagger and has no overflow mask; I found no licensed source for a true under-mask line reveal."
+    },
+    {
+      "what": "Magic UI interactive-hover-button (dot expands + label swaps sideways)",
+      "why": "near-duplicate of fill-pill + label-roll"
+    },
+    {
+      "what": "Animata swipe-button; Inspira letter-swap; Motion-Primitives text-roll",
+      "why": "duplicate of label-roll"
+    },
+    {
+      "what": "Inspira neon-border / glow-border; Magic UI border-beam / shine-border; Cult border-beam-*; Motion-Primitives border-trail / glow-effect",
+      "why": "duplicate of gradient-rim / orbit-border"
+    },
+    {
+      "what": "Magic UI aurora-text / animated-gradient-text / animated-shiny-text; Motion-Primitives text-shimmer",
+      "why": "duplicate of shimmer-text / animated gradient background"
+    },
+    {
+      "what": "Magic UI hyper-text; Inspira encrypted-text; Animata gibberish-text",
+      "why": "duplicate of scramble-text"
+    },
+    {
+      "what": "Typing / typewriter components (Magic UI, Cult, Inspira)",
+      "why": "duplicate of typewriter-text"
+    },
+    {
+      "what": "Number ticker / sliding-number / rolling-number",
+      "why": "duplicate of rolling-number"
+    },
+    {
+      "what": "Progressive blur / edge-blur",
+      "why": "duplicate of depth-edges"
+    },
+    {
+      "what": "Striped pattern / diagonal lines",
+      "why": "duplicate of hatch-drift"
+    },
+    {
+      "what": "Magic card / card-spotlight / glowing-effect / spotlight",
+      "why": "duplicate of spotlight-card"
+    },
+    {
+      "what": "Tilt / card-3d / glare-card / glare-hover",
+      "why": "duplicate of tilt-3d / glow-sheen"
+    },
+    {
+      "what": "Ripple-button (Magic UI, Animata, Inspira)",
+      "why": "duplicate of ripple-press"
+    },
+    {
+      "what": "Letter-pullup, word-pull-up, gradual-spacing, blur-in, text-generate-effect, blur-reveal, comic-text pop",
+      "why": "built-in staggered entrance / blur in / pop in"
+    },
+    {
+      "what": "Animata text-explode-imessage (letters scatter)",
+      "why": "not verified in enough depth this run; worth a follow-up as a 'scatter-reassemble' candidate"
+    },
+    {
+      "what": "Magic UI retro-grid WebGL renderer; Inspira tailed-cursor, fluid-cursor, html-chromatic, html-liquid, liquid-glass, shader-toy, bg-silk etc.",
+      "why": "WebGL (retro-grid's CSS fallback is kept as retro-perspective-grid)"
+    },
+    {
+      "what": "Magic UI spinning-text (circular text)",
+      "why": "layout change: re-positions characters around a circle"
+    },
+    {
+      "what": "Magic UI kinetic-text (neighbour weight on hover)",
+      "why": "animates padding-inline (layout change); the weight part is covered by proximity-font-weight"
+    },
+    {
+      "what": "Magic UI animated-beam / Eldora photon-beam / Cult grid-beam (beams travelling between elements or grid lines)",
+      "why": "needs two chosen elements or canvas grid content; deferred: multi-element targeting is outside a single-element effect"
+    },
+    {
+      "what": "Error shake with colour flash",
+      "why": "built-in shake plus colour change; not novel"
+    },
+    {
+      "what": "Image pixel-dissolve on hover, elastic velocity-stretch cursor, chromatic-aberration hover in CSS, outline-to-solid text, SVG scroll path drawing, colour/theme shift by section, horizontal scroll-drifting text with letter spreading",
+      "why": "leads not verified this run: no licensed source or writeup with numbers found within budget"
+    },
+    {
+      "what": "Animate.css / Hover.css based variants",
+      "why": "license: avoid"
+    },
+    {
+      "what": "Aceternity UI / React Bits / Animate UI variants of the above",
+      "why": "license: reference-only; MIT equivalents used instead"
+    }
+  ]
+}

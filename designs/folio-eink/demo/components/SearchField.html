@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchField — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:28px;max-width:520px">
+  <label class="fo-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="q" value="margin" placeholder="Search your notebooks" aria-label="Search your notebooks">
+  </label>
+  <ul class="fo-search__results" id="res"></ul>
+</div>
+<script>
+  var data = [
+    ["Ch. III · P. 044", "The margin is where you answer back."],
+    ["Seminar · Week nine", "What does the margin know that the text doesn't?"],
+    ["Ch. IV · P. 067", "Marginalia: a short history of readers who wrote back."],
+    ["Reading list", "Jackson, Marginalia: Readers Writing in Books."]
+  ];
+  var q = document.getElementById("q"), res = document.getElementById("res");
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function run() {
+    var v = q.value.trim().toLowerCase();
+    var hits = v ? data.filter(function (d) { return d[1].toLowerCase().indexOf(v) > -1; }) : [];
+    res.innerHTML = hits.map(function (d, i) {
+      var t = esc(d[1]), k = t.toLowerCase().indexOf(esc(v)), m = k > -1 ? t.slice(0, k) + '<span class="fo-mark">' + t.slice(k, k + v.length) + '</span>' + t.slice(k + v.length) : t;
+      return '<li class="fo-search__result fo-reveal" style="animation-delay:' + i * 60 + 'ms"><span class="fo-search__where">' + d[0] + '</span>' + m + '</li>';
+    }).join("") || (v ? '<li class="fo-search__result fo-reveal" style="color:var(--ink-500);font-style:italic">Nothing on these pages yet.</li>' : "");
+  }
+  q.addEventListener("input", run); run();
+</script>
+
+</body>
+</html>

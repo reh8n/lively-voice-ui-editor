@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="position:relative;height:320px;display:grid;place-items:center;overflow:hidden">
+  <button class="fo-btn" id="open" style="position:absolute;left:24px;top:24px">Open dialog</button>
+  <div id="host" style="position:absolute;inset:0;display:grid;place-items:center;padding:24px">
+    <div class="fo-dialog-scrim"></div>
+    <div class="fo-dialog" role="dialog" aria-modal="true" aria-labelledby="dt">
+      <h3 class="fo-dialog__title" id="dt">Tear out this page?</h3>
+      <p class="fo-dialog__body">“Seminar, week nine” and its two margin notes will be removed from the notebook. This can't be undone.</p>
+      <div class="fo-dialog__actions"><button class="fo-btn fo-btn--quiet" data-close>Keep page</button><button class="fo-btn fo-btn--danger" data-close>Tear out page</button></div>
+    </div>
+  </div>
+</div>
+<script>
+  var host = document.getElementById("host"), tpl = host.innerHTML;
+  function wire() {
+    host.querySelectorAll("[data-close]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = host.querySelector(".fo-dialog"); d.classList.add("is-closing");
+        setTimeout(function () { host.style.display = "none"; }, 200);
+      });
+    });
+  }
+  document.getElementById("open").addEventListener("click", function () { host.innerHTML = tpl; host.style.display = "grid"; wire(); });
+  wire();
+</script>
+
+</body>
+</html>

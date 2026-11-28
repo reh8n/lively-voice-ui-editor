@@ -1,0 +1,1454 @@
+{
+  "generatedBy": "tools/build-registry.mjs",
+  "components": [
+    {
+      "name": "aperture-reveal",
+      "file": "aperture-reveal.js",
+      "label": "Aperture reveal",
+      "category": "scroll",
+      "vibe": [
+        "premium",
+        "bold"
+      ],
+      "example": "add an aperture reveal to this image",
+      "phrases": "\\b(aperture(?: reveal)?|(?:image|photo|picture)s? (?:open|expand|unmask)s?(?: up)? (?:as|when|on|while|with) (?:i )?scroll\\w*|reveal (?:the |this )?(?:image|photo|picture) from a (?:small )?window|scroll to unmask|iris (?:reveal|open))\\b",
+      "settings": {
+        "--lv-aperture-start": "0.55",
+        "--lv-aperture-radius": "32px",
+        "--lv-aperture-zoom": "1.32"
+      },
+      "source": "github.com/codse/animata — animata/scroll/aperture-reveal.css",
+      "credits": [
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata",
+          "license": "MIT",
+          "use": "aperture-reveal technique (scroll progress to clip-path inset and counter-zoom)"
+        }
+      ]
+    },
+    {
+      "name": "arrow-nudge",
+      "file": "arrow-nudge.js",
+      "label": "Arrow nudge",
+      "category": "hover",
+      "vibe": [
+        "minimal",
+        "premium"
+      ],
+      "example": "nudge the arrow on hover",
+      "phrases": "\\b(nudge (?:the |its |their )?(?:arrow|icon|link)s?|arrows? (?:nudges?|hops?|jumps?|moves?|slides?) (?:forward |right |over )?(?:when|on)\\b|(?:make )?the (?:external[- ]link |link )?(?:arrow|icon) (?:jump|hop|nudge)s?|arrow nudge)\\b",
+      "settings": {
+        "--lv-nudge-distance": "4px",
+        "--lv-nudge-scale": "1.1"
+      },
+      "source": "library/scout/effects-scout-v2-2026-11-03.json (arrow-nudge)",
+      "credits": [
+        {
+          "name": "Animata (external-link-button)",
+          "url": "https://github.com/codse/animata",
+          "license": "MIT",
+          "use": "adapted technique (icon translate+scale on parent hover)"
+        }
+      ]
+    },
+    {
+      "name": "aurora-ribbons",
+      "file": "aurora-ribbons.js",
+      "label": "Aurora ribbons",
+      "category": "background",
+      "vibe": [
+        "calm",
+        "premium"
+      ],
+      "example": "add northern lights behind the hero",
+      "phrases": "\\b(auroras?(?: (?:ribbons?|effect|background|lights?))?|northern lights|(?:soft |glowing )?colou?r(?:ed)? ribbons|dreamy (?:moving )?light bands)\\b",
+      "settings": {
+        "--lv-aurora-blur": "10px",
+        "--lv-aurora-opacity": "0.6"
+      },
+      "source": "Inspira UI AuroraBackground — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "timing and gradient-geometry reference (AuroraBackground.vue)"
+        }
+      ]
+    },
+    {
+      "name": "blend-cursor",
+      "file": "blend-cursor.js",
+      "label": "Blend cursor",
+      "category": "cursor",
+      "vibe": [
+        "minimal",
+        "premium",
+        "techy"
+      ],
+      "example": "add a custom cursor",
+      "phrases": "\\b(custom cursor|blend cursor|cursor that inverts|fancy cursor|inverting cursor)\\b",
+      "settings": {
+        "--lv-bcursor-size": "40px",
+        "--lv-bcursor-lerp": "0.2"
+      },
+      "source": "cuberto.com — library/specs/cuberto.md#1",
+      "credits": []
+    },
+    {
+      "name": "blur-rise",
+      "file": "blur-rise.js",
+      "label": "Blur rise",
+      "category": "scroll",
+      "vibe": [
+        "premium",
+        "calm",
+        "minimal"
+      ],
+      "example": "reveal these on scroll",
+      "phrases": "\\b(scroll[- ]?(?:reveal\\w*|rise\\w*|in\\b)|reveal\\w*(?: \\w+){0,3} (?:on|as \\w+) scroll\\w*|blur(?:s|red)? (?:it |them )?in (?:on|as \\w+) scroll\\w*|rise[- ]in|rises? in|animate\\w* (?:it |them |these |this )?in (?:on|as \\w+) scroll\\w*)\\b",
+      "settings": {
+        "--lv-blurrise-distance": "50px",
+        "--lv-blurrise-blur": "10px",
+        "--lv-blurrise-stagger": "80ms"
+      },
+      "source": "linear.app — library/specs/linear.md#3; raycast.com — library/specs/raycast.md#3",
+      "credits": [
+        {
+          "name": "Magic UI blur-fade",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference"
+        }
+      ]
+    },
+    {
+      "name": "border-trace-draw",
+      "file": "border-trace-draw.js",
+      "label": "Border trace draw",
+      "category": "border",
+      "vibe": [
+        "minimal",
+        "premium",
+        "techy"
+      ],
+      "example": "draw a line around the button on hover",
+      "phrases": "\\b(border[- ]trace|trace the (?:border|outline|edge)|(?:draw|draws|drawing) (?:a |the )?(?:thin )?(?:line|outline|border|stroke) around|outline traces? itself|border (?:that )?draws? itself|stroke draws? around)\\b",
+      "settings": {
+        "--lv-trace-width": "2px",
+        "--lv-trace-duration": "0.6"
+      },
+      "source": "Codrops SVG border animation (idea only) — library/scout/effects-scout-v2-2026-11-03.json#border-trace-draw",
+      "credits": []
+    },
+    {
+      "name": "box-wipe-reveal",
+      "file": "box-wipe-reveal.js",
+      "label": "Box wipe reveal",
+      "category": "load-in",
+      "vibe": [
+        "bold",
+        "premium"
+      ],
+      "example": "reveal the title with a sliding colour box",
+      "phrases": "\\b(box[- ](?:wipe|reveal)|(?:sliding|slide[sd]?|wipe[sd]?) (?:off )?(?:colou?red? )?(?:box|bar|block)|(?:colou?r(?:ed)?|solid) (?:box|block|bar)\\b[^.]{0,40}\\b(?:reveal|wipe|slide|uncover)\\w*|reveal\\w*[^.]{0,30}\\b(?:with|by|using) (?:a |an )?(?:sliding |coloured |colored |colour |color )*(?:box|bar|block))\\b",
+      "settings": {
+        "--lv-boxwipe-delay": "250ms"
+      },
+      "source": "github.com/unovue/inspira-ui BoxReveal (technique only)",
+      "credits": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "technique reference (box-reveal)"
+        }
+      ]
+    },
+    {
+      "name": "clip-skew-frame",
+      "file": "clip-skew-frame.js",
+      "label": "Clip-skew frame",
+      "category": "hover",
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "example": "skew the image frame on hover",
+      "phrases": "\\b(skew (?:the |these |this )?(?:image|photo|picture)s?(?: frames?)?|(?:image|photo|picture) (?:frames?|corners) (?:skew|slant|tilt)s?|(?:image )?corners? slant|zoom inside a (?:tilted|skewed) frame|clip[- ]skew(?: frame)?|clip[- ]path hover on (?:the )?(?:gallery )?images?)\\b",
+      "settings": {
+        "--lv-csf-skew": "5%",
+        "--lv-csf-zoom": "1.25"
+      },
+      "source": "library/scout/effects-scout-v2-2026-11-03.json (clip-skew-frame)",
+      "credits": [
+        {
+          "name": "Animata (skew-image)",
+          "url": "https://github.com/codse/animata",
+          "license": "MIT",
+          "use": "adapted technique (clip-path polygon + scale + inner zoom)"
+        }
+      ]
+    },
+    {
+      "name": "color-sweep-reveal",
+      "file": "color-sweep-reveal.js",
+      "label": "Colour sweep reveal",
+      "category": "load-in",
+      "vibe": [
+        "premium",
+        "playful"
+      ],
+      "example": "reveal the heading with a colour sweep",
+      "phrases": "\\b((?:rainbow|colou?rful|gradient|colou?r) (?:sweep|wipe)\\w*|sweeps? (?:in|across|over) (?:the |this |that )?(?:text|heading|title|headline)|dia (?:browser )?(?:style )?(?:text )?reveal)\\b",
+      "settings": {
+        "--lv-sweep-a": "#4cc9f0",
+        "--lv-sweep-b": "#ff6ec7",
+        "--lv-sweep-delay": "0ms"
+      },
+      "source": "github.com/magicuidesign/magicui dia-text-reveal (technique only)",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (dia-text-reveal)"
+        }
+      ]
+    },
+    {
+      "name": "confetti-burst",
+      "file": "confetti-burst.js",
+      "label": "Confetti burst",
+      "category": "hover",
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "example": "confetti when I click the button",
+      "phrases": "\\b(confetti|party popper|celebrat\\w+(?: (?:on|when|with))?|burst of (?:colou?red )?(?:paper|particles))\\b",
+      "settings": {
+        "--lv-confetti-count": "50",
+        "--lv-confetti-spread": "55",
+        "--lv-confetti-velocity": "45"
+      },
+      "source": "github.com/catdad/canvas-confetti; magicui confetti button",
+      "credits": [
+        {
+          "name": "canvas-confetti",
+          "url": "https://github.com/catdad/canvas-confetti",
+          "license": "ISC",
+          "use": "particle physics reference (decay, gravity, wobble, tilt)"
+        }
+      ]
+    },
+    {
+      "name": "corner-brackets",
+      "file": "corner-brackets.js",
+      "label": "Corner brackets",
+      "category": "border",
+      "vibe": [
+        "techy",
+        "minimal",
+        "bold"
+      ],
+      "example": "add corner brackets to the card",
+      "phrases": "\\b(corner brackets?|bracket(?:ed)? corners?|viewfinder(?: corners?| frame)?|frame corners?|(?:only )?show (?:the )?border corners?)\\b",
+      "settings": {
+        "--lv-cb-size": "18px",
+        "--lv-cb-thick": "2px",
+        "--lv-cb-inset": "6px"
+      },
+      "source": "CodeHim / Temani Afif corner-border pattern (idea only) — library/scout/effects-scout-v2-2026-11-03.json#corner-brackets",
+      "credits": []
+    },
+    {
+      "name": "cube-letter-flip",
+      "file": "cube-letter-flip.js",
+      "label": "Cube letter flip",
+      "category": "text",
+      "vibe": [
+        "playful",
+        "techy"
+      ],
+      "example": "flip each letter like a 3d cube",
+      "phrases": "\\b(letters? (?:flip|rotate|tumble|roll)\\w* (?:like|as) (?:a |tiny )?(?:3[- ]?d )?cubes?|(?:3[- ]?d|cube) letter[- ]?flip\\w*|flip (?:each |every |the )?letters? (?:in )?(?:3[- ]?d|one by one)|flip (?:each |every )?letter like a (?:3[- ]?d )?cube|rolling 3[- ]?d (?:text|letters)|letter by letter flip)\\b",
+      "settings": {
+        "--lv-cube-stagger": "40ms",
+        "--lv-cube-dir": "1"
+      },
+      "source": "github.com/magicuidesign/magicui text-3d-flip; github.com/unovue/inspira-ui screw-text",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (text-3d-flip)"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "technique reference (screw-text)"
+        }
+      ]
+    },
+    {
+      "name": "cursor-lit-grid",
+      "file": "cursor-lit-grid.js",
+      "label": "Cursor-lit grid",
+      "category": "background",
+      "vibe": [
+        "techy",
+        "playful"
+      ],
+      "example": "make the grid light up where my mouse goes",
+      "phrases": "\\b(cursor[- ]lit grid|(?:interactive|hover) grid(?: background| pattern)?|grid (?:that )?(?:lights?|glows?)(?: up)? (?:under|where|around|beneath|at|as)\\b[^.]{0,20}?(?:cursor|mouse|pointer|goes)|cells? (?:light|glow)\\w*(?: up)? (?:under|beneath|where|at) (?:the |my )?(?:cursor|mouse|pointer)|hover trail on (?:a |the )?grid)",
+      "settings": {
+        "--lv-litgrid-cell": "36px",
+        "--lv-litgrid-fade": "1"
+      },
+      "source": "github.com/magicuidesign/magicui — interactive-grid-pattern",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (InteractiveGridPattern timing); original code"
+        }
+      ]
+    },
+    {
+      "name": "deck-swap",
+      "file": "deck-swap.js",
+      "label": "Deck swap",
+      "category": "hover",
+      "vibe": [
+        "playful",
+        "techy",
+        "minimal"
+      ],
+      "example": "swap the cards on hover",
+      "phrases": "\\b(deck swap|shuffle (?:the )?cards?|card stack|card deck|swap (?:the )?cards?(?: on hover)?)\\b",
+      "settings": {
+        "--lv-deck-peek": "80px",
+        "--lv-deck-tilt": "6deg"
+      },
+      "source": "vercel.com — library/specs/vercel.md#2",
+      "credits": []
+    },
+    {
+      "name": "depth-edges",
+      "file": "depth-edges.js",
+      "label": "Depth edges",
+      "category": "scroll",
+      "vibe": [
+        "premium",
+        "calm",
+        "minimal"
+      ],
+      "example": "blur the edges as I scroll",
+      "phrases": "\\b(depth of field|depth[- ]blur|blur(?:s)? (?:out )?(?:the )?edges?|fade (?:out )?(?:at|on|towards?) the (?:top and bottom )?edges?|fade at (?:the )?edges)\\b",
+      "settings": {
+        "--lv-depth-blur": "6px",
+        "--lv-depth-min": "0.3"
+      },
+      "source": "supabase.com — library/specs/supabase.md#1",
+      "credits": []
+    },
+    {
+      "name": "direction-aware-overlay",
+      "file": "direction-aware-overlay.js",
+      "label": "Direction-aware overlay",
+      "category": "hover",
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "example": "make a colour wash slide in from the side my mouse entered",
+      "phrases": "\\b(direction[- ]aware(?: \\w+)?|(?:wash|overlay|colou?r)(?: that)? slides? in from (?:the |whichever )?(?:side|edge)\\w*(?: \\w+){0,4}|(?:overlay|wash) slides in from where (?:my )?(?:mouse|cursor|pointer) (?:came|entered)(?: from)?|(?:card|hover) (?:that )?knows? which (?:side|edge) i (?:entered|came from))\\b",
+      "settings": {
+        "--lv-dao-alpha": "0.55"
+      },
+      "source": "library/scout/effects-scout-v2-2026-11-03.json (direction-aware-overlay)",
+      "credits": [
+        {
+          "name": "Inspira UI (DirectionAwareHover)",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "adapted technique (entry/exit edge from pointer position)"
+        }
+      ]
+    },
+    {
+      "name": "dot-wave",
+      "file": "dot-wave.js",
+      "label": "Dot wave",
+      "category": "background",
+      "vibe": [
+        "techy",
+        "minimal",
+        "retro"
+      ],
+      "example": "add a dot grid background",
+      "phrases": "\\b(dot(?:ted)? grid|dot pattern(?: background)?|dot wave|dotted (?:background|pattern)|dots? (?:in|as) the background)\\b",
+      "settings": {
+        "--lv-dotwave-size": "2px",
+        "--lv-dotwave-gap": "14px"
+      },
+      "source": "linear.app — library/specs/linear.md#1",
+      "credits": []
+    },
+    {
+      "name": "edge-marquee",
+      "file": "edge-marquee.js",
+      "label": "Marquee",
+      "category": "background",
+      "vibe": [
+        "minimal",
+        "calm",
+        "premium"
+      ],
+      "example": "make the logos scroll",
+      "phrases": "\\b(marquee|scroll(?:ing)? (?:sideways|horizontally)|infinite scroll(?:ing)? (?:row|logos)|ticker|carousel that loops|make (?:it|them|the logos) scroll)\\b",
+      "settings": {
+        "--lv-marquee-speed": "35",
+        "--lv-marquee-gap": "48px",
+        "--lv-marquee-fade": "96px"
+      },
+      "source": "stripe.com — library/specs/stripe.md#3",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "marquee technique (duplicated track, translate keyframe, pause on hover)"
+        }
+      ]
+    },
+    {
+      "name": "fill-pill",
+      "file": "fill-pill.js",
+      "label": "Fill on hover",
+      "category": "hover",
+      "vibe": [
+        "premium",
+        "bold",
+        "playful"
+      ],
+      "example": "fill the button",
+      "phrases": "\\b(fill(?:s|ing)? (?:the |this |that )?(?:button|pill|link)s?|fill on hover|liquid fill|hover fill|pill fill)\\b",
+      "settings": {
+        "--lv-fill-ink": "#0b0b10",
+        "--lv-fill-scale": "0.02"
+      },
+      "source": "cuberto.com — library/specs/cuberto.md#2",
+      "credits": []
+    },
+    {
+      "name": "film-grain",
+      "file": "film-grain.js",
+      "label": "Film grain",
+      "category": "background",
+      "vibe": [
+        "retro",
+        "premium",
+        "calm"
+      ],
+      "example": "add film grain to the hero",
+      "phrases": "\\b(film grain|grain(?:y|s)?(?: (?:texture|overlay|background|effect))?|noise (?:texture|overlay|effect)|animated noise|(?:look|looks|looking) like (?:old )?film|analog film)\\b",
+      "settings": {
+        "--lv-grain-opacity": "0.14",
+        "--lv-grain-size": "200px"
+      },
+      "source": "Magic UI NoiseTexture, CSS-Tricks grain — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (noise-texture.tsx)"
+        }
+      ]
+    },
+    {
+      "name": "flicker-grid",
+      "file": "flicker-grid.js",
+      "label": "Flicker grid",
+      "category": "background",
+      "vibe": [
+        "techy",
+        "minimal"
+      ],
+      "example": "add a flickering pixel grid behind this",
+      "phrases": "\\b(flicker(?:ing)? (?:pixel |led |square )?grid|led grid(?: background)?|(?:random(?:ly)? )?twinkl\\w* (?:squares|pixels)|flicker(?:ing)? (?:squares|pixels))\\b",
+      "settings": {
+        "--lv-flicker-size": "4px",
+        "--lv-flicker-gap": "3px",
+        "--lv-flicker-chance": "0.3",
+        "--lv-flicker-max": "0.3"
+      },
+      "source": "github.com/magicuidesign/magicui — flickering-grid",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (FlickeringGrid); original code"
+        }
+      ]
+    },
+    {
+      "name": "focus-spy",
+      "file": "focus-spy.js",
+      "label": "Focus on scroll",
+      "category": "scroll",
+      "vibe": [
+        "calm",
+        "minimal",
+        "premium"
+      ],
+      "example": "highlight as I scroll",
+      "phrases": "\\b(focus on scroll|(?:spotlight|highlight|focus)(?: on)? the (?:active|current) (?:item|one|section|row)|dim the others?|scroll[- ]?spy|highlight (?:\\w+ )?as i scroll|dim (?:everything|the rest) (?:except|but))\\b",
+      "settings": {
+        "--lv-spy-shift": "8px",
+        "--lv-spy-rule": "2px"
+      },
+      "source": "arc.net — library/specs/arc.md#1",
+      "credits": []
+    },
+    {
+      "name": "glow-sheen",
+      "file": "glow-sheen.js",
+      "label": "Glow and sheen",
+      "category": "hover",
+      "vibe": [
+        "bold",
+        "playful",
+        "techy",
+        "premium"
+      ],
+      "example": "make the button shine on hover",
+      "phrases": "\\b(?:glow(?:ing)? and sheen|glow(?:ing)? (?:and|with) (?:a )?shine|shiny (?:button|cta)|sheen (?:on|when)\\w* hover\\w*|sheen that \\w+(?: \\w+){0,3}|make (?:the |this |that )?(?:button|cta) (?:shine|glisten|gleam))(?: (?:on |when (?:i |you |it(?:'s| is) )?|while )hover(?:ed|ing|s)?)?\\b",
+      "settings": {
+        "--lv-sheen-angle": "105deg",
+        "--lv-sheen-alpha": "0.5"
+      },
+      "source": "railway.app — library/specs/railway.md#2",
+      "credits": []
+    },
+    {
+      "name": "gradient-rim",
+      "file": "gradient-rim.js",
+      "label": "Gradient rim",
+      "category": "border",
+      "vibe": [
+        "techy",
+        "bold"
+      ],
+      "example": "add a rainbow border",
+      "phrases": "\\b((?:(?:spinning|rotating|animated|moving) )?(?:rainbow|gradient|colou?rful|multi-?colou?r(?:ed)?) borders?|borders? (?:with|in) (?:a )?(?:rainbow|gradient))\\b",
+      "settings": {
+        "--lv-rim-width": "2px"
+      },
+      "source": "web research — library/scout/effects-scout-2026-11-03.json",
+      "credits": []
+    },
+    {
+      "name": "halo-pulse",
+      "file": "halo-pulse.js",
+      "label": "Halo pulse",
+      "category": "background",
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "example": "make the button pulse with a halo ring",
+      "phrases": "\\b(halo(?: pulse| ring)?|pulsing (?:ring|halo)|(?:glowing |attention )?ring (?:that )?(?:pulses|expands|radiates)|(?:glowing )?ring that expands|pulse with a (?:halo|ring)|attention (?:halo|ring)|sonar pulse|pulse ring)\\b",
+      "settings": {
+        "--lv-halo-distance": "14px"
+      },
+      "source": "github.com/magicuidesign/magicui — pulsating-button",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (PulsatingButton); original code"
+        }
+      ]
+    },
+    {
+      "name": "hatch-drift",
+      "file": "hatch-drift.js",
+      "label": "Hatch drift",
+      "category": "background",
+      "vibe": [
+        "retro",
+        "techy",
+        "minimal"
+      ],
+      "example": "add a hatch pattern background",
+      "phrases": "\\b(hatch(?:ed|ing)? (?:pattern|lines|texture|background)|hatch pattern|diagonal (?:stripes|lines|hatch\\w*)|striped background|(?:moving|drifting|animated) stripes)\\b",
+      "settings": {
+        "--lv-hatch-gap": "5.657px",
+        "--lv-hatch-thickness": "1px"
+      },
+      "source": "basement.studio — library/specs/basement.md#1",
+      "credits": []
+    },
+    {
+      "name": "hover-lens",
+      "file": "hover-lens.js",
+      "label": "Magnifier lens",
+      "category": "cursor",
+      "vibe": [
+        "premium",
+        "techy"
+      ],
+      "example": "add a magnifying glass to the image",
+      "phrases": "\\b(magnif(?:y|ying|ier|ication)(?: (?:glass|lens))?|hover lens|zoom lens|loupe|(?:circle|round) zoom|lens (?:on|over) the (?:image|photo|picture))\\b",
+      "settings": {
+        "--lv-lens-zoom": "2",
+        "--lv-lens-size": "160px"
+      },
+      "source": "Magic UI lens (behaviour) — library/scout/effects-scout-v2-2026-11-03.json#hover-lens",
+      "credits": [
+        {
+          "name": "Magic UI lens",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "behaviour reference (zoom, pop-in values); no code copied"
+        }
+      ]
+    },
+    {
+      "name": "label-follower-cursor",
+      "file": "label-follower-cursor.js",
+      "label": "Label cursor",
+      "category": "cursor",
+      "vibe": [
+        "premium",
+        "minimal"
+      ],
+      "example": "show a cursor label that follows the mouse",
+      "phrases": "\\b(cursor labels?(?: (?:that |which )?follows? (?:the |my )?(?:cursor|mouse|pointer))?|labels? (?:next to|beside|on) (?:the |my )?(?:cursor|mouse|pointer)|(?:custom )?cursor with (?:a )?(?:text|label|word)|follow the mouse with (?:a )?(?:little )?label|labels? that follows? (?:the |my )?(?:cursor|mouse|pointer)|drag label|cursor pill)\\b",
+      "settings": {
+        "--lv-cursor-label": "\"View\"",
+        "--lv-lcursor-lag": "0.3",
+        "--lv-lcursor-size": "13px"
+      },
+      "source": "Magic UI pointer / Motion-Primitives cursor (behaviour) — library/scout/effects-scout-v2-2026-11-03.json#label-follower-cursor",
+      "credits": [
+        {
+          "name": "Magic UI pointer, Motion-Primitives cursor",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "behaviour reference; no code copied"
+        }
+      ]
+    },
+    {
+      "name": "label-roll",
+      "file": "label-roll.js",
+      "label": "Label roll",
+      "category": "hover",
+      "vibe": [
+        "premium",
+        "minimal",
+        "bold"
+      ],
+      "example": "roll the label",
+      "phrases": "\\b(roll(?:ing)? (?:the |its |their )?(?:label|button text)s?|text roll(?:s|ing)? on hover|rolling (?:button )?text|label flip|flip(?:ping)? (?:the )?label)\\b",
+      "settings": {
+        "--lv-roll-duration": "0.3s",
+        "--lv-roll-arrow": "0"
+      },
+      "source": "lusion.co — library/specs/lusion.md#effect-1",
+      "credits": []
+    },
+    {
+      "name": "letter-wave",
+      "file": "letter-wave.js",
+      "label": "Letter wave",
+      "category": "text",
+      "vibe": [
+        "playful",
+        "calm"
+      ],
+      "example": "make each letter bob in a wave",
+      "phrases": "\\b(wave (?:the |these |this )?(?:letters|text|word)s?|letters? (?:bob|wave|ripple)\\w*|(?:make )?(?:the )?(?:text|word|letters) ripple letter by letter|ripple letter by letter|(?:each|every) letter (?:bobs?|waves?)|bobbing letters|wavy (?:letters|text))\\b",
+      "settings": {
+        "--lv-wave-height": "0.18em",
+        "--lv-wave-scale": "1.12",
+        "--lv-wave-spread": "1"
+      },
+      "source": "github.com/ibelick/motion-primitives text-shimmer-wave; github.com/karthikmudunuri/eldoraui wavy-text",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (text-shimmer-wave)"
+        },
+        {
+          "name": "Eldora UI",
+          "url": "https://github.com/karthikmudunuri/eldoraui",
+          "license": "MIT",
+          "use": "technique reference (wavy-text)"
+        }
+      ]
+    },
+    {
+      "name": "light-rays",
+      "file": "light-rays.js",
+      "label": "Light rays",
+      "category": "background",
+      "vibe": [
+        "calm",
+        "premium"
+      ],
+      "example": "add god rays from the top of the section",
+      "phrases": "\\b(god[- ]?rays?|light (?:rays|beams|shafts)|sun ?beams?|rays of light|beams? (?:of light )?shining down|soft spotlight rays)\\b",
+      "settings": {
+        "--lv-rays-count": "7",
+        "--lv-rays-blur": "36px",
+        "--lv-rays-length": "110%"
+      },
+      "source": "Magic UI LightRays — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "count, blur and timing reference (light-rays.tsx)"
+        }
+      ]
+    },
+    {
+      "name": "line-shadow-text",
+      "file": "line-shadow-text.js",
+      "label": "Line shadow text",
+      "category": "text",
+      "vibe": [
+        "retro",
+        "bold"
+      ],
+      "example": "give the heading a moving stripe shadow",
+      "phrases": "\\b(line[- ]shadow|(?:striped|hatched|hatching|lined) (?:text )?shadow|(?:moving|animated|retro|drifting) (?:stripe|stripes|line|lines|hatch\\w*) (?:text )?shadow|stripe[sd]? shadow|shadow (?:made )?(?:of|from|with) (?:stripes|lines))\\b",
+      "settings": {
+        "--lv-lineshadow-offset": "0.05",
+        "--lv-lineshadow-size": "0.07",
+        "--lv-lineshadow-thickness": "16%"
+      },
+      "source": "github.com/magicuidesign/magicui line-shadow-text (technique only)",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (line-shadow-text)"
+        }
+      ]
+    },
+    {
+      "name": "magnetic",
+      "file": "magnetic.js",
+      "label": "Magnetic",
+      "category": "hover",
+      "vibe": [
+        "playful",
+        "premium",
+        "bold"
+      ],
+      "example": "make it magnetic",
+      "phrases": "\\b(magnetic|magnet(?:ic)? (?:button|effect|pull)|pull(?:s|ed)? (?:it |them |this )?(?:toward|towards|to) (?:the |my )?(?:cursor|mouse|pointer)|(?:follow|chase)s? the (?:mouse|cursor|pointer))\\b",
+      "settings": {
+        "--lv-magnetic-radius": "80px",
+        "--lv-magnetic-pull": "0.35"
+      },
+      "source": "no captured spec (cuberto.md: not evidenced); Motion-Primitives magnetic",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (magnetic)"
+        }
+      ]
+    },
+    {
+      "name": "marching-ants",
+      "file": "marching-ants.js",
+      "label": "Marching ants",
+      "category": "background",
+      "vibe": [
+        "retro",
+        "techy"
+      ],
+      "example": "add a marching ants border",
+      "phrases": "\\b(marching ants|(?:animated|moving|crawling) dash\\w*(?: (?:outline|border))?|dashed (?:outline|border) (?:that )?(?:moves|crawls|animates)|selection[- ]style (?:border|outline)|dashes (?:moving|crawling|running) around)\\b",
+      "settings": {
+        "--lv-ants-dash": "8px",
+        "--lv-ants-width": "2px"
+      },
+      "source": "CSS Secrets marching ants (idea only)",
+      "credits": []
+    },
+    {
+      "name": "marker-highlight",
+      "file": "marker-highlight.js",
+      "label": "Marker highlight",
+      "category": "text",
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "example": "highlight this phrase like a marker",
+      "phrases": "\\b(highlight(?:s|ed)? (?:this |that |the )?(?:phrase|words?|text|price|part)?\\s?(?:like|with|using) (?:a )?(?:highlighter|marker|felt[- ]?tip)|(?:marker|highlighter|felt[- ]?tip) (?:pen )?(?:highlight|stroke|effect)\\w*|hand[- ]?drawn (?:underline|circle|box|highlight|scribble)\\w*|(?:scribble|sketch|draw) (?:a |an )?(?:circle|box|ring|scribble) (?:around|under|through)|(?:scribble|sketch|draw) (?:a |an )?(?:underline|line) (?:under|through)|look like someone (?:highlighted|circled|underlined) it|(?:circle|ring) (?:around )?(?:this |the |that )?(?:word|price|phrase))\\b",
+      "settings": {
+        "--lv-marker-style": "highlight",
+        "--lv-marker-passes": "2",
+        "--lv-marker-width": "3px"
+      },
+      "source": "github.com/magicuidesign/magicui highlighter; github.com/rough-stuff/rough-notation (technique only)",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (highlighter)"
+        },
+        {
+          "name": "rough-notation",
+          "url": "https://github.com/rough-stuff/rough-notation",
+          "license": "MIT",
+          "use": "technique reference (hand-drawn annotation)"
+        }
+      ]
+    },
+    {
+      "name": "meteor-shower",
+      "file": "meteor-shower.js",
+      "label": "Meteor shower",
+      "category": "background",
+      "vibe": [
+        "techy",
+        "calm"
+      ],
+      "example": "add a meteor shower background",
+      "phrases": "\\b(meteors?(?: shower)?|shooting stars?|falling stars?|streaks? (?:flying|shooting|flies|shoots) across)\\b",
+      "settings": {
+        "--lv-meteor-count": "18",
+        "--lv-meteor-angle": "215deg",
+        "--lv-meteor-travel": "500px"
+      },
+      "source": "Magic UI Meteors — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "timing and keyframe reference (meteors.tsx)"
+        }
+      ]
+    },
+    {
+      "name": "orbit-border",
+      "file": "orbit-border.js",
+      "label": "Orbit border",
+      "category": "background",
+      "vibe": [
+        "premium",
+        "techy"
+      ],
+      "example": "add a glowing border",
+      "phrases": "\\b(glowing border|animated border|border glow|light (?:running |travel(?:l?ing)? )?around (?:the|its) border|orbit(?:ing)? border|border beam)\\b",
+      "settings": {
+        "--lv-orbit-width": "2px",
+        "--lv-orbit-arc": "90deg"
+      },
+      "source": "raycast.com — library/specs/raycast.md#1",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (border-beam, shine-border); no code copied"
+        }
+      ]
+    },
+    {
+      "name": "pixel-tile-reveal",
+      "file": "pixel-tile-reveal.js",
+      "label": "Pixel tile reveal",
+      "category": "load-in",
+      "vibe": [
+        "techy",
+        "premium"
+      ],
+      "example": "reveal the image with pixel tiles",
+      "phrases": "\\b(pixel(?:ated|ate|ize[sd]?)? (?:reveal|tiles?|in|image|build\\w*)|(?:tile|tiles|mosaic|pixels?) (?:reveal|fade|in\\b)|(?:builds?|assembles?) (?:itself |up )?(?:from|out of|of) (?:pixels|tiles)|tiles? fade in|mosaic reveal|tile reveal)\\b",
+      "settings": {},
+      "source": "github.com/magicuidesign/magicui pixel-image (technique only)",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (pixel-image)"
+        }
+      ]
+    },
+    {
+      "name": "power-on-reveal",
+      "file": "power-on-reveal.js",
+      "label": "Power-on reveal",
+      "category": "load-in",
+      "vibe": [
+        "techy",
+        "bold",
+        "retro"
+      ],
+      "example": "power on when it scrolls in",
+      "phrases": "\\b(power(?:s|ed)?[- ]on|flicker(?:s|ing)?[- ]in|boot(?:s|ing)?[- ]up|wipe[- ]in|glitch(?:es)?[- ]in(?!\\s+text))\\b",
+      "settings": {
+        "--lv-pwr-duration": "600ms",
+        "--lv-pwr-stagger": "90ms"
+      },
+      "source": "rive.com — library/specs/rive.md#1, #2; resend.com — library/specs/resend.md#2",
+      "credits": []
+    },
+    {
+      "name": "retro-perspective-grid",
+      "file": "retro-perspective-grid.js",
+      "label": "Retro grid floor",
+      "category": "background",
+      "vibe": [
+        "retro",
+        "bold"
+      ],
+      "example": "add a synthwave grid floor to the hero",
+      "phrases": "\\b(retro (?:perspective )?grid|synth ?wave|vapor ?wave|outrun|80s (?:neon )?(?:floor )?grid|neon (?:floor )?grid|tron[- ]style grid|perspective grid|grid floor)\\b",
+      "settings": {
+        "--lv-rgrid-angle": "65deg",
+        "--lv-rgrid-cell": "48px"
+      },
+      "source": "Magic UI RetroGrid (CSS path) — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "perspective and timing reference (retro-grid.tsx)"
+        }
+      ]
+    },
+    {
+      "name": "ripple-press",
+      "file": "ripple-press.js",
+      "label": "Ripple",
+      "category": "feedback",
+      "vibe": [
+        "playful",
+        "minimal"
+      ],
+      "example": "add a ripple on click",
+      "phrases": "\\b(ripples?(?: (?:on|when|effect)\\w*(?: (?:click|press|tap)\\w*)?)?|(?:material|click|tap) ripples?|material ripple|click splash|tap feedback)\\b",
+      "settings": {
+        "--lv-ripple-alpha": "0.35"
+      },
+      "source": "web research — library/scout/effects-scout-2026-11-03.json",
+      "credits": []
+    },
+    {
+      "name": "ripple-rings",
+      "file": "ripple-rings.js",
+      "label": "Ripple rings",
+      "category": "background",
+      "vibe": [
+        "calm",
+        "techy"
+      ],
+      "example": "put ripple rings behind the logo",
+      "phrases": "\\b(ripple rings?|concentric (?:rings|circles)|sonar rings?|expanding rings?|rings? (?:radiat\\w*|rippl\\w*|pulsing)(?: out)?(?: from| around| behind)?)\\b",
+      "settings": {
+        "--lv-ripple-rings": "6",
+        "--lv-ripple-gap": "24px",
+        "--lv-ripple-spacing": "28px"
+      },
+      "source": "github.com/magicuidesign/magicui — ripple",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (Ripple ring sizing and delay); original code"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "file": "rolling-number.js",
+      "label": "Rolling number",
+      "category": "text",
+      "vibe": [
+        "premium",
+        "techy",
+        "bold"
+      ],
+      "example": "roll the numbers up",
+      "phrases": "\\b(?:roll(?:ing)? (?:the |these |those )?numbers?|count(?:ing)? up|counter animation|animate the numbers?|odometer)\\b",
+      "settings": {
+        "--lv-rollnum-stagger": "70ms"
+      },
+      "source": "stripe.com — library/specs/stripe.md#2",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (sliding-number)"
+        },
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (number-ticker)"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "file": "scramble-text.js",
+      "label": "Scramble text",
+      "category": "text",
+      "vibe": [
+        "techy",
+        "retro",
+        "bold"
+      ],
+      "example": "scramble the text",
+      "phrases": "\\b(scramble\\w*|decode (?:the |this |that )?text|hacker text|glitch text in|matrix text)\\b",
+      "settings": {
+        "--lv-scramble-stagger": "55"
+      },
+      "source": "locomotive.ca — library/specs/locomotive.md#component-1-glyph-scramble-text-decode",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (text-scramble)"
+        },
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (hyper-text)"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "file": "scroll-progress.js",
+      "label": "Scroll progress",
+      "category": "scroll",
+      "vibe": [
+        "minimal",
+        "calm"
+      ],
+      "example": "add a reading progress bar",
+      "phrases": "\\b(progress bars?(?: at the top)?|reading progress|scroll progress|scroll indicator|show (?:me )?how far (?:down|along) (?:i am|i'm|the page)(?: i am)?)\\b",
+      "settings": {
+        "--lv-progress-height": "3px"
+      },
+      "source": "web research — library/scout/effects-scout-2026-11-03.json",
+      "credits": []
+    },
+    {
+      "name": "scroll-trace-line",
+      "file": "scroll-trace-line.js",
+      "label": "Scroll trace line",
+      "category": "scroll",
+      "vibe": [
+        "techy",
+        "premium",
+        "calm"
+      ],
+      "example": "add a tracing beam down the side",
+      "phrases": "\\b(tracing beam|trace line|scroll[- ]trace|(?:glowing )?(?:line|beam)s? that (?:fills?|travels?|follows?|glows?)(?: [\\w']+){0,4}|glowing beam down the side|progress line (?:next to|beside|down|along))\\b",
+      "settings": {
+        "--lv-trace-offset": "24px",
+        "--lv-trace-width": "2px",
+        "--lv-trace-lag": "0.7"
+      },
+      "source": "github.com/unovue/inspira-ui — TracingBeam",
+      "credits": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "tracing beam technique (rail, gradient tip following scroll with a spring lag)"
+        }
+      ]
+    },
+    {
+      "name": "scroll-velocity-drift",
+      "file": "scroll-velocity-drift.js",
+      "label": "Scroll velocity drift",
+      "category": "scroll",
+      "vibe": [
+        "bold",
+        "techy"
+      ],
+      "example": "make the headline drift sideways as I scroll",
+      "phrases": "\\b(velocity (?:marquee|drift)|scroll[- ]velocity (?:drift|text|marquee)|(?:text|headline|words?|title)s? (?:drifts?|speeds? up|moves? sideways|slides? sideways) (?:sideways )?(?:when|as|while|with) (?:i |you )?scroll\\w*|drift(?:s|ing)? sideways(?: (?:when|as|while|with) (?:i |you )?scroll\\w*)?|scroll[- ]driven (?:moving|drifting) (?:headline|text))\\b",
+      "settings": {
+        "--lv-drift-speed": "5",
+        "--lv-drift-gap": "64px",
+        "--lv-drift-sens": "1"
+      },
+      "source": "github.com/magicuidesign/magicui — scroll-based-velocity (ScrollVelocity)",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "scroll-velocity marquee technique (velocity factor capped at 5x, direction flip)"
+        }
+      ]
+    },
+    {
+      "name": "scroll-word-fill",
+      "file": "scroll-word-fill.js",
+      "label": "Scroll word fill",
+      "category": "scroll",
+      "vibe": [
+        "premium",
+        "calm",
+        "minimal"
+      ],
+      "example": "make the words light up as I scroll",
+      "phrases": "\\b(words? (?:light|lights|lit|fill|fills)(?: up)? (?:one by one |in order )?(?:as|while|when) (?:i|you|we) scroll\\w*|(?:fill|light up) (?:the |this |that )?(?:paragraph|text|words)\\b[^.]*\\bscroll\\w*|scroll[- ]?(?:highlighted|filled|lit) text|text reveals? word by word (?:on|as|while) \\w*\\s?scroll\\w*|reveal(?:s)? (?:the )?(?:text|words|paragraph) word by word)\\b",
+      "settings": {
+        "--lv-swf-dim": "0.28"
+      },
+      "source": "github.com/magicuidesign/magicui text-reveal; github.com/unovue/inspira-ui text-scroll-reveal",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (text-reveal)"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "technique reference (text-scroll-reveal)"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "file": "shimmer-text.js",
+      "label": "Shimmer text",
+      "category": "text",
+      "vibe": [
+        "premium",
+        "minimal",
+        "techy"
+      ],
+      "example": "make the text shimmer",
+      "phrases": "\\b(shimmer(?:ing|y)?|shine (?:across|over|along) (?:the |this |that )?(?:text|words|headline|title|label)|(?:make|let) (?:the |this |that )?(?:text|words|headline|title|label) (?:shine|glint|gleam|sparkle)|moving (?:highlight|glint) (?:on|across|over) (?:the |this |that )?(?:text|words|label))\\b",
+      "settings": {
+        "--lv-shimmer-width": "22%",
+        "--lv-shimmer-pause": "35%"
+      },
+      "source": "linear.app — library/specs/linear.md#component-2-shimmer-sweep-text",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (text-shimmer)"
+        }
+      ]
+    },
+    {
+      "name": "slice-glitch",
+      "file": "slice-glitch.js",
+      "label": "Slice glitch",
+      "category": "text",
+      "vibe": [
+        "techy",
+        "retro",
+        "bold"
+      ],
+      "example": "make it glitch like a corrupted video",
+      "phrases": "\\b(glitch(?:y|ing|es)?(?! in\\b)(?: (?:effect|text|heading|title|headline))?|rgb[- ]split|broken[- ]screen|corrupted[- ](?:video|text)|cyberpunk (?:glitch\\w*|heading|title|text))\\b",
+      "settings": {
+        "--lv-glitch-shift": "0.06",
+        "--lv-glitch-a": "#ff2d6f",
+        "--lv-glitch-b": "#27e0ff"
+      },
+      "source": "github.com/unovue/inspira-ui TextGlitch; github.com/codse/animata glitch-text (technique only)",
+      "credits": [
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "technique reference (text-glitch)"
+        },
+        {
+          "name": "Animata",
+          "url": "https://github.com/codse/animata",
+          "license": "MIT",
+          "use": "technique reference (glitch-text)"
+        }
+      ]
+    },
+    {
+      "name": "slide-cover-arrow",
+      "file": "slide-cover-arrow.js",
+      "label": "Slide-cover arrow",
+      "category": "hover",
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "example": "swipe in an arrow on hover",
+      "phrases": "\\b(swipe in an? arrow|(?:swipe|slide|sweep)s? (?:in )?(?:an? )?arrow(?: (?:over|across|in))?|(?:button|cta) fills? from the left with an? arrow|text slides? away and an? arrow appears?|sweep cover(?: hover)?|slide[- ]cover arrow)\\b",
+      "settings": {
+        "--lv-sca-dir": "-1",
+        "--lv-sca-ink": "#ffffff"
+      },
+      "source": "library/scout/effects-scout-v2-2026-11-03.json (slide-cover-arrow)",
+      "credits": [
+        {
+          "name": "Animata (arrow-button)",
+          "url": "https://github.com/codse/animata",
+          "license": "MIT",
+          "use": "adapted technique (cover sweep + label slide)"
+        }
+      ]
+    },
+    {
+      "name": "sliding-highlight-pill",
+      "file": "sliding-highlight-pill.js",
+      "label": "Sliding highlight pill",
+      "category": "hover",
+      "vibe": [
+        "premium",
+        "minimal"
+      ],
+      "example": "add a sliding pill behind the hovered item",
+      "phrases": "\\b(sliding (?:highlight |hover )?(?:pill|background|highlight)|(?:pill|highlight|background) (?:that )?(?:slides?|glides?|follows?) (?:between|behind|across)(?: the)? (?:\\w+ )?(?:tabs|items|links|cards|menu items|buttons)|(?:highlight|pill) (?:that )?follows? (?:my |the )?(?:mouse|cursor|pointer) between)\\b",
+      "settings": {
+        "--lv-pill-radius": "10px",
+        "--lv-pill-alpha": "0.16"
+      },
+      "source": "library/scout/effects-scout-v2-2026-11-03.json (sliding-highlight-pill)",
+      "credits": [
+        {
+          "name": "Motion-Primitives (animated-background)",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "adapted technique (shared indicator travelling between siblings)"
+        }
+      ]
+    },
+    {
+      "name": "sparkle-text",
+      "file": "sparkle-text.js",
+      "label": "Sparkle text",
+      "category": "text",
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "example": "add twinkling stars to this word",
+      "phrases": "\\b(sparkl(?:e|es|ing|y)\\b(?: (?:stars?|effect|text|on|to|around|over))?|twinkl(?:e|es|ing)(?: stars?)?|twinkling stars?|(?:little |tiny )?stars? (?:around|over|on) (?:the |this |that )?(?:text|word|badge|title))\\b",
+      "settings": {
+        "--lv-sparkle-size": "20px",
+        "--lv-sparkle-density": "1"
+      },
+      "source": "github.com/magicuidesign/magicui sparkles-text; joshwcomeau.com/react/animated-sparkles-in-react",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "technique reference (sparkles-text)"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "file": "spotlight-card.js",
+      "label": "Spotlight",
+      "category": "hover",
+      "vibe": [
+        "premium",
+        "techy",
+        "minimal"
+      ],
+      "example": "add a spotlight to these cards",
+      "phrases": "\\b(spotlight(?:s|ed)?|(?:the )?light follows? (?:the |my )?(?:cursor|mouse|pointer)|(?:cursor|mouse|pointer) (?:glow|light)|glow(?:s|ing)? (?:that )?follows? (?:the |my )?(?:cursor|mouse|pointer))\\b",
+      "settings": {
+        "--lv-spotlight-size": "320px",
+        "--lv-spotlight-ring": "1px"
+      },
+      "source": "library/sources.md — Spotlight / glow-follow card",
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "adapted from magic-card (pointer-tracked radial gradient + masked border)"
+        },
+        {
+          "name": "Inspira UI",
+          "url": "https://github.com/unovue/inspira-ui",
+          "license": "MIT",
+          "use": "adapted from card-spotlight"
+        }
+      ]
+    },
+    {
+      "name": "spring-press",
+      "file": "spring-press.js",
+      "label": "Spring press",
+      "category": "hover",
+      "vibe": [
+        "playful",
+        "premium",
+        "minimal"
+      ],
+      "example": "make the button springy",
+      "phrases": "\\b(springy|spring(?:-| )?(?:press|click|button|effect|physics|easing)|spring(?:-| )?loaded|(?:make|give) (?:it|this|that|them|the \\w+) (?:a )?spring)\\b",
+      "settings": {
+        "--lv-springpress-squish": "0.94",
+        "--lv-springpress-hover": "1.02",
+        "--lv-springpress-duration": "0.5s"
+      },
+      "source": "clerk.com — library/specs/clerk.md#component-1-spring-easing-baked-into-css-linear",
+      "credits": []
+    },
+    {
+      "name": "steering-cursor",
+      "file": "steering-cursor.js",
+      "label": "Steering cursor",
+      "category": "cursor",
+      "vibe": [
+        "playful",
+        "premium"
+      ],
+      "example": "add an arrow cursor that follows with a spring",
+      "phrases": "\\b(steering cursor|smooth cursor|spring cursor|arrow cursor|(?:rotating|turning|steering) (?:mouse )?(?:cursor|pointer)|cursor (?:that )?(?:turns|rotates|steers)(?: as i move)?|make the cursor glide|cursor glides?)\\b",
+      "settings": {
+        "--lv-steer-stiffness": "400",
+        "--lv-steer-damping": "45",
+        "--lv-steer-size": "26px"
+      },
+      "source": "Magic UI smooth-cursor (behaviour) — library/scout/effects-scout-v2-2026-11-03.json#steering-cursor",
+      "credits": [
+        {
+          "name": "Magic UI smooth-cursor",
+          "url": "https://github.com/magicuidesign/magicui",
+          "license": "MIT",
+          "use": "behaviour reference (spring values); no code copied"
+        }
+      ]
+    },
+    {
+      "name": "tilt-3d",
+      "file": "tilt-3d.js",
+      "label": "3D tilt",
+      "category": "hover",
+      "vibe": [
+        "premium",
+        "playful",
+        "techy"
+      ],
+      "example": "add a 3d tilt to these cards",
+      "phrases": "\\b(3[- ]?d tilt\\w*|tilt\\w* (?:it |them |these |the \\w+ )?in 3[- ]?d|three[- ]?d tilt\\w*|parallax tilt\\w*|tilt\\w* (?:it |them |these )?(?:toward|towards|to) (?:the |my )?(?:mouse|cursor|pointer))\\b",
+      "settings": {
+        "--lv-tilt-max": "10deg",
+        "--lv-tilt-perspective": "900px"
+      },
+      "source": "library/sources.md — Spotlight / glow-follow card (glare/tilt)",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "adapted from tilt (pointer -> rotateX/rotateY with perspective)"
+        }
+      ]
+    },
+    {
+      "name": "typewriter-text",
+      "file": "typewriter-text.js",
+      "label": "Typewriter",
+      "category": "text",
+      "vibe": [
+        "techy",
+        "retro",
+        "playful"
+      ],
+      "example": "type it out",
+      "phrases": "\\b(typewriter|type (?:it|this|that|them) out|typing effect|type (?:the )?text in)\\b",
+      "settings": {
+        "--lv-typewriter-cps": "18"
+      },
+      "source": "framer.com — library/specs/framer.md#1",
+      "credits": [
+        {
+          "name": "Motion-Primitives",
+          "url": "https://github.com/ibelick/motion-primitives",
+          "license": "MIT",
+          "use": "technique reference (text-effect / typing)"
+        }
+      ]
+    },
+    {
+      "name": "underline-draw",
+      "file": "underline-draw.js",
+      "label": "Underline draw",
+      "category": "hover",
+      "vibe": [
+        "minimal",
+        "premium"
+      ],
+      "example": "add an animated underline",
+      "phrases": "\\b(animated underlines?|underlines? on hover|underlines? that draws? in|fancy (?:link|nav|menu) hover|fancy link)\\b",
+      "settings": {
+        "--lv-underline-thickness": "2px",
+        "--lv-underline-offset": "1px"
+      },
+      "source": "web research — library/scout/effects-scout-2026-11-03.json",
+      "credits": []
+    },
+    {
+      "name": "velocity-skew",
+      "file": "velocity-skew.js",
+      "label": "Velocity skew",
+      "category": "scroll",
+      "vibe": [
+        "bold",
+        "playful"
+      ],
+      "example": "skew the images when I scroll fast",
+      "phrases": "\\b(velocity[- ]skew|skew\\w*(?: \\w+){0,3} (?:when|as|while|with)(?: \\w+){0,2} scroll\\w*|(?:content |it |they |things )?lean\\w* (?:when|while|as) (?:i |you )?scroll\\w*|elastic skew|scroll[- ]speed (?:distortion|skew))\\b",
+      "settings": {
+        "--lv-vskew-max": "10",
+        "--lv-vskew-sens": "1"
+      },
+      "source": "web research — library/scout/effects-scout-v2-2026-11-03.json",
+      "credits": []
+    }
+  ]
+}

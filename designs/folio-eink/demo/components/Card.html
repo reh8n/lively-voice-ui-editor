@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px">
+  <article class="fo-card" id="sheet">
+    <div class="fo-card__folio" id="folio">P. 042 — Ch. III</div>
+    <h3 class="fo-card__title" id="title">On deep reading</h3>
+    <p class="fo-card__body" id="body">Twelve highlights and two margin notes. Last opened in the evening, by lamplight.</p>
+    <div class="fo-card__foot"><span>Edited Tuesday</span><button class="fo-btn fo-btn--quiet" id="turn">Turn page →</button></div>
+  </article>
+  <article class="fo-card">
+    <div class="fo-card__folio">Notebook · 18 pages</div>
+    <h3 class="fo-card__title">Seminar, week nine</h3>
+    <p class="fo-card__body">Questions for Thursday, a reading list, and one diagram worth redrawing.</p>
+    <div class="fo-card__foot"><span>Synced</span><span class="fo-tag">Philosophy</span></div>
+  </article>
+</div>
+<script>
+  var pages = [
+    ["P. 042 — Ch. III", "On deep reading", "Twelve highlights and two margin notes. Last opened in the evening, by lamplight."],
+    ["P. 043 — Ch. III", "The slow page", "A page that waits for you. Nothing blinks, nothing scrolls on its own."]
+  ];
+  var i = 0, sheet = document.getElementById("sheet");
+  document.getElementById("turn").addEventListener("click", function () {
+    i = (i + 1) % pages.length;
+    sheet.classList.remove("fo-refresh"); void sheet.offsetWidth; sheet.classList.add("fo-refresh");
+    setTimeout(function () {
+      document.getElementById("folio").textContent = pages[i][0];
+      document.getElementById("title").textContent = pages[i][1];
+      document.getElementById("body").textContent = pages[i][2];
+    }, 90);
+  });
+</script>
+
+</body>
+</html>

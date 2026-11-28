@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadingProgress — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:28px">
+  <div class="fo-progress">
+    <div class="fo-progress__meta"><span id="pg">P. 042 / 310</span><span id="left">Ch. III · 38 min left</span></div>
+    <div class="fo-progress__track"><div class="fo-progress__ticks"></div><div class="fo-progress__fill" id="fill" style="width:13.5%"></div></div>
+  </div>
+  <input type="range" min="1" max="310" value="42" id="r" aria-label="Page" style="width:100%;margin-top:18px;accent-color:var(--ink-900)">
+</div>
+<script>
+  var r = document.getElementById("r");
+  r.addEventListener("input", function () {
+    var v = +r.value; document.getElementById("fill").style.width = (v / 310 * 100) + "%";
+    document.getElementById("pg").textContent = "P. " + String(v).padStart(3, "0") + " / 310";
+    document.getElementById("left").textContent = "Ch. " + ["I","II","III","IV","V","VI","VII","VIII","IX","X"][Math.min(9, Math.floor(v / 31))] + " · " + Math.max(1, Math.round((310 - v) * 0.9)) + " min left";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+{
+  "url": "https://locomotive.ca/en",
+  "capturedAt": "2026-11-03T05:43:40.931Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png"
+  ],
+  "hovers": [],
+  "title": "Locomotive | Montreal web agency",
+  "height": 6598,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "featuredProjectsAllFlash",
+      "target": "div.c-featured-links_title",
+      "duration": 2000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.25,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.25
+        },
+        {
+          "offset": 0.26,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🔺\"",
+          "computedOffset": 0.26
+        },
+        {
+          "offset": 0.5,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🔺\"",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 0.51,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.51
+        },
+        {
+          "offset": 0.75,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.75
+        },
+        {
+          "offset": 0.76,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🕳\"",
+          "computedOffset": 0.76
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🕳\"",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "featuredProjectsAllFlash",
+      "target": "div.c-featured-links_title",
+      "duration": 2000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.25,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.25
+        },
+        {
+          "offset": 0.26,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🔺\"",
+          "computedOffset": 0.26
+        },
+        {
+          "offset": 0.5,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🔺\"",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 0.51,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.51
+        },
+        {
+          "offset": 0.75,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"\"",
+          "computedOffset": 0.75
+        },
+        {
+          "offset": 0.76,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🕳\"",
+          "computedOffset": 0.76
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "content": "\"🕳\"",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes preloaderAppear { \n  0% { opacity: 0; transform: scale(0.9) translate3d(0px, 0px, 0px); }\n  100% { opacity: 1; transform: scale(1) translate3d(0px, 0px, 0px); }\n}",
+    "@keyframes swiper-preloader-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(1turn); }\n}",
+    "@keyframes shake { \n  10%, 90% { transform: translateX(-0.0625em); }\n  20%, 80% { transform: translateX(0.125em); }\n  30%, 50%, 70% { transform: translateX(-0.25em); }\n  40%, 60% { transform: translateX(0.25em); }\n}",
+    "@keyframes fall { \n  0% { opacity: 0; transform: scale(0.5); animation-timing-function: ease-out; }\n  70% { opacity: 1; transform: scale(1.1); animation-timing-function: ease-in-out; }\n  100% { transform: scale(1); animation-timing-function: ease-out; }\n}",
+    "@keyframes featuredProjectsAllFlash { \n  0%, 25% { content: \"\"; }\n  26%, 50% { content: \"🔺\"; }\n  51%, 75% { content: \"\"; }\n  76%, 100% { content: \"🕳\"; }\n}",
+    "@keyframes lisaDisclaimerFlash { \n  0%, 50% { opacity: 1; }\n  51%, 100% { opacity: 0; }\n}",
+    "@keyframes lisaDisclaimerProcedure { \n  0%, 50% { text-decoration: underline; }\n  51%, 100% { text-decoration: none; }\n}",
+    "@keyframes lisaLoader { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes lisaCursor { \n  0% { opacity: 1; }\n  49% { opacity: 1; }\n  50% { opacity: 0; }\n  100% { opacity: 0; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "#preloader",
+      "property": "opacity",
+      "duration": "0.9s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "div.c-header_bg",
+      "property": "background-color",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "div.c-header",
+      "property": "transform",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "div.c-image.c-featured-links_visual.-cover",
+      "property": "width",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "div.c-image.c-featured-links_visual.-cover",
+      "property": "width",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "div.c-image.c-featured-links_visual.-cover",
+      "property": "width",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "div.c-image.c-featured-links_visual.-cover",
+      "property": "width",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "div.c-image.c-featured-links_visual.-cover",
+      "property": "width",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "form.c-newsletter-modal_form",
+      "property": "opacity, transform",
+      "duration": "0.15s, 0s",
+      "easing": "cubic-bezier(0.23, 1, 0.32, 1), cubic-bezier(0.23, 1, 0.32, 1)"
+    },
+    {
+      "target": "div.c-video-modal_inner",
+      "property": "opacity",
+      "duration": "0.25s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": true,
+    "three": true,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 2,
+    "video": 1
+  },
+  "scripts": [
+    "https://www.gstatic.com/recaptcha/releases/bSuJ2xBC8cHT21-c68JXN31m/recaptcha__en.js",
+    "https://matomo.locomotive.ca/matomo.js",
+    "https://www.google.com/recaptcha/api.js?render=explicit",
+    "https://www.googletagmanager.com/gtag/js?id=G-WYYJ9ZP43V",
+    "https://locomotive.ca/assets/scripts/vendors.js?v=1792099941132",
+    "https://locomotive.ca/assets/scripts/app.js?v=1792099941132",
+    "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+  ]
+}

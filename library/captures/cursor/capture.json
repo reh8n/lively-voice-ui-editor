@@ -1,0 +1,3014 @@
+{
+  "url": "https://cursor.com",
+  "capturedAt": "2026-11-03T05:42:41.776Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png",
+    "scroll-10.png",
+    "scroll-11.png"
+  ],
+  "hovers": [
+    {
+      "x": 1150.453125,
+      "y": 402.15625,
+      "w": 77.546875,
+      "h": 23.984375,
+      "moving": true,
+      "text": "Get Cursor",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklab(0.263084 -0.00230259 0.0124794 / 0.6)",
+        "transition": "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 180,
+      "y": 455.65625,
+      "w": 219,
+      "h": 50.984375,
+      "moving": true,
+      "text": "Build Landing Page\nnow\nDone. Fonts preload in the head, crit",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(235, 234, 229)",
+        "color": "rgb(38, 37, 30)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 180,
+      "y": 506.640625,
+      "w": 219,
+      "h": 50.984375,
+      "moving": true,
+      "text": "Plan Mission Control\nnow\n+20\n-3\n·\nDrafted implementation ste",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(235, 234, 229)",
+        "color": "rgb(38, 37, 30)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 180,
+      "y": 557.625,
+      "w": 219,
+      "h": 50.984375,
+      "moving": true,
+      "text": "PyTorch MNIST Experiments\n10m\nPyTorch MNIST Experiments",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(235, 234, 229)",
+        "color": "rgb(38, 37, 30)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 180,
+      "y": 608.609375,
+      "w": 219,
+      "h": 50.984375,
+      "moving": true,
+      "text": "Set up Cursor Rules for Dashboard\n30m\nSet up Cursor Rules fo",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(235, 234, 229)",
+        "color": "rgb(38, 37, 30)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 180,
+      "y": 659.59375,
+      "w": 219,
+      "h": 50.984375,
+      "moving": true,
+      "text": "Bioinformatics Tools\n45m\n+135\n-21\n·\nBioinformatics Tools",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(235, 234, 229)",
+        "color": "rgb(38, 37, 30)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 764,
+      "y": 682.765625,
+      "w": 100.609375,
+      "h": 35.328125,
+      "moving": true,
+      "text": "See projects",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(38, 37, 30, 0.06)",
+        "color": "rgba(38, 37, 30, 0.55)",
+        "transition": "opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 880.609375,
+      "y": 688.765625,
+      "w": 111.375,
+      "h": 23.328125,
+      "moving": true,
+      "text": "Join our team →",
+      "shots": [
+        "hover-07-before.png",
+        "hover-07-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgba(38, 37, 30, 0.55)",
+        "transition": "color 0.15s ease"
+      }
+    },
+    {
+      "x": 1275.828125,
+      "y": 680.15625,
+      "w": 58.171875,
+      "h": 23.984375,
+      "moving": true,
+      "text": "Get CLI",
+      "shots": [
+        "hover-08-before.png",
+        "hover-08-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklab(0.263084 -0.00230259 0.0124794 / 0.6)",
+        "transition": "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 1382.953125,
+      "y": 1441.015625,
+      "w": 77.546875,
+      "h": 23.984375,
+      "moving": true,
+      "text": "Get Cursor",
+      "shots": [
+        "hover-09-before.png",
+        "hover-09-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "oklab(0.263084 -0.00230259 0.0124794 / 0.6)",
+        "transition": "opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    }
+  ],
+  "title": "AI Coding Agent for Building Ambitious Software | Cursor",
+  "height": 8199,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "baby-grok-bot-mount-fade",
+      "target": "div.baby-grok-bot-mount-fade.relative.w-full",
+      "duration": 1000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "composite": "auto",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "composite": "replace",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--top.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--right.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingVerticalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--bottom.mobile-working-icon__dot--vertical",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingHorizontalOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--left.mobile-working-icon__dot--horizontal",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.28",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.72",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "mobileWorkingCenterOpacity",
+      "target": "span.mobile-working-icon__dot.mobile-working-icon__dot--center",
+      "duration": 3100,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.2,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.2
+        },
+        {
+          "offset": 0.4,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.4
+        },
+        {
+          "offset": 0.6,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 0.6
+        },
+        {
+          "offset": 0.8,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.64",
+          "computedOffset": 0.8
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "0.18",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "shimmer",
+      "target": "span.shimmer.shimmer-synced",
+      "duration": 1600,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "backgroundPositionX": "-200%",
+          "backgroundPositionY": "0px",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "sheet-slide-up",
+      "target": "div.bg-theme-card-hex.text-theme-text.border-theme-border-02",
+      "duration": 250,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 1, 0.5, 1)",
+          "composite": "auto",
+          "transform": "translate3d(0px, calc(100% + 20px), 0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 1, 0.5, 1)",
+          "composite": "replace",
+          "transform": "none",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes newsletter-submit-pulse { \n  0%, 100% { opacity: 1; }\n  50% { opacity: 0.3; }\n}",
+    "@keyframes gallery-marquee-item-slide-up { \n  0% { opacity: 0; transform: translateY(25%); }\n  100% { opacity: 1; transform: translate(0px); }\n}",
+    "@keyframes sheet-slide-up { \n  0% { transform: translate3d(0, var(--sheet-slide-from,100%), 0); }\n}",
+    "@keyframes backdrop-fade-in { \n  0% { opacity: 0; }\n}",
+    "@keyframes spin { \n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes pulse-emit { \n  0%, 100% { transform: scale(1); }\n  50% { transform: scale(1.1); }\n}",
+    "@keyframes pulse-bit { \n  0% { transform: scale(1); }\n  100% { transform: scale(1.1); }\n}",
+    "@keyframes fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes fadeSlideUp { \n  0% { opacity: 0; transform: translateY(2px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes fadeSlideRight { \n  0% { opacity: 0; transform: translateX(-2px); }\n  100% { opacity: 1; transform: translateX(0px); }\n}",
+    "@keyframes barGrow { \n  0% { transform: scaleY(0); }\n  100% { transform: scaleY(1); }\n}",
+    "@keyframes tilePopIn { \n  0% { opacity: 0; transform: scale(0.7) translateY(3px); }\n  100% { opacity: 1; transform: scale(1) translateY(0px); }\n}",
+    "@keyframes swipe-out-left { \n  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }\n  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) - 100%)); opacity: 0; }\n}",
+    "@keyframes swipe-out-right { \n  0% { transform: var(--y) translateX(var(--swipe-amount-x)); opacity: 1; }\n  100% { transform: var(--y) translateX(calc(var(--swipe-amount-x) + 100%)); opacity: 0; }\n}",
+    "@keyframes swipe-out-up { \n  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }\n  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) - 100%)); opacity: 0; }\n}",
+    "@keyframes swipe-out-down { \n  0% { transform: var(--y) translateY(var(--swipe-amount-y)); opacity: 1; }\n  100% { transform: var(--y) translateY(calc(var(--swipe-amount-y) + 100%)); opacity: 0; }\n}",
+    "@keyframes sonner-fade-in { \n  0% { opacity: 0; transform: scale(0.8); }\n  100% { opacity: 1; transform: scale(1); }\n}",
+    "@keyframes sonner-fade-out { \n  0% { opacity: 1; transform: scale(1); }\n  100% { opacity: 0; transform: scale(0.8); }\n}",
+    "@keyframes sonner-spin { \n  0% { opacity: 1; }\n  100% { opacity: 0.15; }\n}",
+    "@keyframes baby-grok-bot-typing-dot { \n  0%, 55%, 100% { opacity: 0.25; }\n  25% { opacity: 0.7; }\n}",
+    "@keyframes baby-grok-bot-pending-in { \n  0% { opacity: 0; transform: translateY(8px) scale(0.97); }\n  100% { opacity: 1; transform: translateY(0px) scale(1); }\n}",
+    "@keyframes baby-grok-bot-pending-label-in { \n  0% { opacity: 0; transform: translateY(5px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes baby-grok-bot-entry-enter { \n  0% { opacity: 0; transform: translateY(8px) scale(0.97); }\n  100% { opacity: 1; transform: translateY(0px) scale(1); }\n}",
+    "@keyframes baby-grok-bot-receipt-check { \n  0% { opacity: 0; transform: scale(0.4); }\n  100% { opacity: 1; transform: scale(1); }\n}",
+    "@keyframes baby-grok-bot-portal-agent-cursor { \n  0% { opacity: 0; top: 12%; left: 34%; }\n  8% { opacity: 1; }\n  20% { top: 24%; left: 52%; }\n  36% { top: 36%; left: 38%; }\n  52% { top: 48%; left: 58%; }\n  68% { top: 60%; left: 42%; }\n  84% { top: 72%; left: 54%; }\n  100% { opacity: 1; top: 78%; left: 38%; }\n}",
+    "@keyframes baby-grok-bot-row-enter { \n  0% { opacity: 0; transform: translate(-10px); }\n  100% { opacity: 1; transform: translate(0px); }\n}",
+    "@keyframes baby-grok-bot-spin { \n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes baby-grok-bot-mount-fade { \n  0% { opacity: 0; }\n}",
+    "@keyframes onetrust-fade-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes ot-go-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes ot-go-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes fadeSlideUp { \n  0% { opacity: 0; transform: translateY(2px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes fadeSlideRight { \n  0% { opacity: 0; transform: translateX(-2px); }\n  100% { opacity: 1; transform: translateX(0px); }\n}",
+    "@keyframes barGrow { \n  0% { transform: scaleY(0); }\n  100% { transform: scaleY(1); }\n}",
+    "@keyframes tilePopIn { \n  0% { opacity: 0; transform: scale(0.7) translateY(3px); }\n  100% { opacity: 1; transform: scale(1) translateY(0px); }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "video.video-smooth.h-full.w-auto",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.nav__btn-caret.nav__btn-caret--sm.icon-glyph-09",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "span.nav__btn-caret__icon",
+      "property": "transform",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.nav__sub-nav.pt-v3/12.absolute",
+      "property": "opacity, transform, visibility",
+      "duration": "0.14s, 0.14s, 0s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1), linear"
+    },
+    {
+      "target": "button.nav__btn-caret.nav__btn-caret--sm.icon-glyph-09",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "span.nav__btn-caret__icon",
+      "property": "transform",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.nav__sub-nav.pt-v3/12.absolute",
+      "property": "opacity, transform, visibility",
+      "duration": "0.14s, 0.14s, 0s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1), linear"
+    },
+    {
+      "target": "span.nav__sub-nav__link__icon",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "span.nav__sub-nav__link__icon",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "button.nav__btn-caret.nav__btn-caret--sm.icon-glyph-09",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "span.nav__btn-caret__icon",
+      "property": "transform",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.nav__sub-nav.pt-v3/12.absolute",
+      "property": "opacity, transform, visibility",
+      "duration": "0.14s, 0.14s, 0s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1), linear"
+    },
+    {
+      "target": "span.nav__sub-nav__link__icon",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "span.nav__sub-nav__link__icon",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "nav.bg-theme-bg.px-g2.fixed",
+      "property": "opacity",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.text-theme-text-sec.hover:bg-theme-bg-hover.inline-flex",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.agent-sidebar__row.type-product-base.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.agent-sidebar__row.type-product-base.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.agent-sidebar__row.type-product-base.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.agent-sidebar__row.type-product-base.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.agent-sidebar__row.type-product-base.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.cursor-preview-cta.pointer-events-auto.px-3",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.cursor-preview-link.pointer-events-auto.inline-block",
+      "property": "color",
+      "duration": "0.15s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.selection-box.absolute",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.selection-tooltip.absolute.px-1.5",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.h-5.w-5",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.bg-theme-product-editor.relative.z-10",
+      "property": "border-color",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.w-full.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.w-full.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.w-full.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.h-5.w-5",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[6px].w-[6px].rounded-full",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.shrink-0.text-theme-text-ter.opacity-20",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.shrink-0.text-theme-text-ter.opacity-20",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[6px].w-[6px].rounded-full",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/agent.mx-1.5.mb-0.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.shrink-0.text-theme-text-ter.opacity-20",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.type-product-base.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group/rec.relative.min-w-0",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.inset-0.bg-theme-card-02-hex",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.items-center.gap-[3px]",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[5px].w-[5px].shrink-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[2px].w-[65%].rounded-sm",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.items-center.gap-[3px]",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[5px].w-[5px].shrink-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[2px].w-[65%].rounded-sm",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.items-center.gap-[3px]",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[5px].w-[5px].shrink-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[2px].w-[65%].rounded-sm",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.items-center.gap-[3px]",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[5px].w-[5px].shrink-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[2px].w-[65%].rounded-sm",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.items-center.gap-[3px]",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[5px].w-[5px].shrink-0",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.h-[2px].w-[65%].rounded-sm",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.bg-theme-bg.px-[7px].pt-[6px]",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.flex.h-11.w-11",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.type-product-sm.flex.cursor-pointer",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.text-theme-text-sec.type-product-sm.flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.inline-grid.cursor-pointer.grid-cols-[minmax(0,1fr)_auto]",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.btn.btn--sm.pointer-events-none",
+      "property": "all",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.flex.min-w-0.flex-1",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group.type-slack-base.hover:bg-theme-bg-hover",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group.type-slack-base.hover:bg-theme-bg-hover",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group.type-slack-base.hover:bg-theme-bg-hover",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.group.type-slack-base.hover:bg-theme-bg-hover",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.type-slack-sm-semibold.rounded.px-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.type-slack-sm-semibold.rounded.px-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.type-slack-sm-semibold.rounded.px-2.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.border.px-3.py-2",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.transition-opacity.duration-200.type-product-base",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.baby-grok-bot-sidebar-header__action",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.baby-grok-bot-agent-row.cursor-pointer.hover:bg-[var(--grok-bot-sidebar-hover)]",
+      "property": "background-color",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.flex.min-w-0.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "path.grok-bot-mark__head",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "path.grok-bot-mark__eye",
+      "property": "fill",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.flex.size-6.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "svg.-scale-x-100.drop-shadow-[0_0.5px_1px_rgba(0,0,0,0.3)].shrink-0",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.left-0.top-[calc(100%+8px)]",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-block.opacity-0.transition-opacity",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.rounded-full.transition-all",
+      "property": "all",
+      "duration": "0.14s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "#language-dropdown",
+      "property": "opacity, transform, visibility",
+      "duration": "0.14s, 0.14s, 0s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.25, 1, 0.5, 1), linear"
+    },
+    {
+      "target": "div.ot-acc-grpcntr.ot-acc-txt",
+      "property": "all",
+      "duration": "0.25s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "span.ot-switch-nob",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "ease-in"
+    },
+    {
+      "target": "div.ot-acc-grpcntr.ot-acc-txt",
+      "property": "all",
+      "duration": "0.25s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "span.ot-switch-nob",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "ease-in"
+    },
+    {
+      "target": "div.ot-acc-grpcntr.ot-acc-txt",
+      "property": "all",
+      "duration": "0.25s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "span.ot-switch-nob",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "ease-in"
+    },
+    {
+      "target": "div.ot-acc-grpcntr.ot-acc-txt",
+      "property": "all",
+      "duration": "0.25s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "#filter-btn-handler",
+      "property": "all",
+      "duration": "0.1s",
+      "easing": "ease"
+    },
+    {
+      "target": "#ot-fltr-modal",
+      "property": "all",
+      "duration": "0.2s",
+      "easing": "ease"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 0,
+    "video": 1
+  },
+  "scripts": [
+    "https://cursor.com/an/UfoPFiz3bKlZcL0x/5Bwao5xD2tUnJnW8GT9VMSWOgPaMcYwSSlx4t2TdG3-8My0e",
+    "https://www.googletagmanager.com/gtag/js?id=G5H6JBHFD7Z&gtg_health=1",
+    "https://cursor.com/an/5NFOPZQoiC99Q/?id=GTM-M2R7938W",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0n5m2vlh-dwfo.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/17ddbg53mtfdd.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0z5hp443bbfoa.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/turbopack-44f2pawupxu4m.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0l5zl0fqjhni2.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1xpdp_mxw9cel.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/355q--baginig.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1m45f2gqyfcqv.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/13ts55w_blxoi.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/16edrfo_d-9r9.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1qrkwdggew2em.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/2_uf3hrg7haew.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/32-zzwxhe4diz.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1yx6q_tg_trkh.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1pfpl3vpez16z.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/03jc9q0szh153.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1korljyxzgy9k.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0uo7e54ozp0yc.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/3x2t1w-u97eeg.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1-xn1o4tansip.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/3m2zb1seklkg3.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1zb_qagu5sc-f.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/3tdvkmh2k3v7h.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1xgogpqi5ifyk.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/3yu0ck3nx0bmt.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/2--5bzmnn2yq9.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/24nmzypbjznkw.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0r1v2gemgkch5.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/29gzp7b_oq8-y.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/286nabbhrwlju.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/17cjwocgczhxl.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1n7hyafp7qnud.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/1qmvigfk6e9k0.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/2qkctrvm_zdc0.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0xuncnnvyvfrf.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/14bcyu8j-84-m.js",
+    "https://cursor.com/marketing-static/_next/static/immutable/chunks/0c0hxoamwjsbw.js"
+  ]
+}

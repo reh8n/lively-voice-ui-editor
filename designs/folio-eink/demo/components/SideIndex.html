@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SideIndex — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:24px;max-width:340px">
+  <div class="fo-card__folio" style="padding:0 12px 8px">Contents</div>
+  <ol class="fo-index" id="idx">
+    <li><a class="fo-index__item"><span class="fo-index__num">I</span><span>The patient page</span><span class="fo-index__page">001</span></a></li>
+    <li><a class="fo-index__item"><span class="fo-index__num">II</span><span>Light and its absence</span><span class="fo-index__page">019</span></a></li>
+    <li><a class="fo-index__item" aria-current="true"><span class="fo-index__num">III</span><span>On attention</span><span class="fo-index__page">041</span></a></li>
+    <li><a class="fo-index__item"><span class="fo-index__num">IV</span><span>Marginalia</span><span class="fo-index__page">067</span></a></li>
+    <li><a class="fo-index__item"><span class="fo-index__num">V</span><span>Notes and sources</span><span class="fo-index__page">102</span></a></li>
+  </ol>
+</div>
+<script>
+  var items = document.querySelectorAll(".fo-index__item");
+  items.forEach(function (a) { a.setAttribute("tabindex", "0"); a.addEventListener("click", function () { items.forEach(function (o) { o.removeAttribute("aria-current"); }); a.setAttribute("aria-current", "true"); }); });
+</script>
+
+</body>
+</html>

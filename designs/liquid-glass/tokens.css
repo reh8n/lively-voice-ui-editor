@@ -1,0 +1,75 @@
+/* Liquid Glass — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --space-ground: #03060d;
+  --space-haze: #0c1a33;
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --glass-tint: rgba(6, 12, 26, 0.76);
+  --glass-rim: rgba(255, 255, 255, 0.62);
+  --glass-rim-soft: rgba(255, 255, 255, 0.14);
+  --glass-specular: rgba(255, 255, 255, 0.08);
+  --glass-caustic: rgba(130, 205, 255, 0.16);
+  --glass-accent: rgba(111, 208, 255, 0.86);
+  --glass-shadow-color: rgba(0, 0, 0, 0.55);
+  --glass-track: rgba(0, 0, 0, 0.38);
+  --ink: #f4f8ff;
+  --ink-muted: #c3d0e4;
+  --ocean: #6fd0ff;
+  --on-ocean: #03121f;
+  --land: #9bd67b;
+  --sand: #e8bf82;
+  --focus-ring: #ffffff;
+  --glass-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.55), 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  --glass-shadow-lifted: 0 44px 80px -16px rgba(0, 0, 0, 0.6), 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+}
+[data-theme="light"] {
+  --space-ground: #e6edf5;
+  --space-haze: #c9d8ea;
+  --glass-fill: rgba(255, 255, 255, 0.28);
+  --glass-tint: rgba(255, 255, 255, 0.78);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-soft: rgba(255, 255, 255, 0.5);
+  --glass-specular: rgba(255, 255, 255, 0.4);
+  --glass-caustic: rgba(120, 190, 240, 0.22);
+  --glass-accent: rgba(8, 82, 138, 0.9);
+  --glass-shadow-color: rgba(20, 40, 80, 0.26);
+  --glass-track: rgba(10, 20, 36, 0.14);
+  --ink: #0a1424;
+  --ink-muted: #2a3a52;
+  --ocean: #08528a;
+  --on-ocean: #ffffff;
+  --land: #2d5e17;
+  --sand: #7a4f12;
+  --focus-ring: #08528a;
+  --glass-shadow: 0 30px 60px -16px rgba(20, 40, 80, 0.28), 0 8px 20px -10px rgba(20, 40, 80, 0.22);
+  --glass-shadow-lifted: 0 44px 80px -18px rgba(20, 40, 80, 0.34), 0 12px 28px -12px rgba(20, 40, 80, 0.26);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+  --glass-blur-clear: 1px;
+  --glass-blur: 6px;
+  --glass-blur-frost: 18px;
+  --glass-bezel: 22px;
+  --glass-refraction: 70;
+  --glass-dispersion: 0.06;
+  --liquid-range: 60px;
+  --liquid-bond: 72px;
+  --liquid-break: 44px;
+  --liquid-stiffness: 520;
+  --liquid-damping: 15;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}
+.display { font-family: var(--font-sans); font-size: 56px; line-height: 58px; font-weight: 600; letter-spacing: -0.03em; }
+.title { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.heading { font-family: var(--font-sans); font-size: 19px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.01em; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; }

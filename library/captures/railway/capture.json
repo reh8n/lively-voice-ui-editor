@@ -1,0 +1,813 @@
+{
+  "url": "https://railway.com",
+  "capturedAt": "2026-11-03T05:44:23.158Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png",
+    "scroll-10.png",
+    "scroll-11.png",
+    "scroll-12.png",
+    "scroll-13.png",
+    "scroll-14.png",
+    "scroll-15.png",
+    "scroll-16.png",
+    "scroll-17.png"
+  ],
+  "hovers": [
+    {
+      "x": 943.671875,
+      "y": 811,
+      "w": 99.578125,
+      "h": 20,
+      "moving": true,
+      "text": "Privacy Policy",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(235, 235, 235)",
+        "transition": "color 0.2s ease-out"
+      }
+    },
+    {
+      "x": 1168,
+      "y": 754,
+      "w": 240,
+      "h": 34,
+      "moving": true,
+      "text": "Manage Preferences",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(109, 93, 142)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color 0.2s ease-out"
+      }
+    },
+    {
+      "x": 1168,
+      "y": 796,
+      "w": 240,
+      "h": 34,
+      "moving": true,
+      "text": "Accept All",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(109, 93, 142)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color 0.2s ease-out"
+      }
+    },
+    {
+      "x": 1168,
+      "y": 838,
+      "w": 240,
+      "h": 34,
+      "moving": true,
+      "text": "Reject Non-Essential",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(109, 93, 142)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color 0.2s ease-out"
+      }
+    },
+    {
+      "x": 693.8125,
+      "y": 286.46875,
+      "w": 91.484375,
+      "h": 24,
+      "moving": true,
+      "text": "intelligent",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, text-decoration-color, fill, stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 586.578125,
+      "y": 344.46875,
+      "w": 138.453125,
+      "h": 58,
+      "moving": true,
+      "text": "Deploy →",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(85, 63, 131)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "filter 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 737.03125,
+      "y": 344.46875,
+      "w": 116.390625,
+      "h": 58,
+      "moving": true,
+      "text": "Agents",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0.35)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, text-decoration-color, fill, stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 645.25,
+      "y": 10860.71875,
+      "w": 149.484375,
+      "h": 56,
+      "moving": true,
+      "text": "All Aboard",
+      "shots": [
+        "hover-07-before.png",
+        "hover-07-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(180, 40, 180, 0.5) 0px 0px 12px 0px, rgba(102, 43, 223, 0.5) 0px 0px 32px 0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-size, box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+      }
+    }
+  ],
+  "title": "Railway | The all-in-one intelligent cloud provider",
+  "height": 12212,
+  "animations": [
+    {
+      "type": "CSSTransition",
+      "name": "transform",
+      "target": "div.bg-pink-200.w-full.h-full",
+      "duration": 150,
+      "delay": 0,
+      "easing": "cubic-bezier(0, 0, 0.2, 1)",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateX(-14.7012%)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateX(-13.8513%)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "scrollable-train",
+      "target": "img.absolute.top-0.w-[12px]",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(100px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(320px)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "pulse-station",
+      "target": "circle.animate-pulse-station.origin-center",
+      "duration": 3000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(0)",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.45,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0.45
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "0.1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "scrollable-train",
+      "target": "img.absolute.top-0.w-[12px]",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(40px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(440px)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "pulse-station",
+      "target": "circle.animate-pulse-station.origin-center",
+      "duration": 3000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(0)",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.45,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0.45
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "0.1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "scrollable-train",
+      "target": "img.absolute.top-0.w-[12px]",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(130px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(540px)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "pulse-station",
+      "target": "circle.animate-pulse-station.origin-center",
+      "duration": 3000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(0)",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.45,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0.45
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "0.1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "scrollable-train",
+      "target": "img.absolute.top-0.w-[12px]",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(130px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(360px)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "pulse-station",
+      "target": "circle.animate-pulse-station.origin-center",
+      "duration": 3000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(0)",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.45,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0.45
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "0.1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "scrollable-train",
+      "target": "img.absolute.top-0.w-[12px]",
+      "duration": "auto",
+      "delay": 0,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(130px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translateY(300px)",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "pulse-station",
+      "target": "circle.animate-pulse-station.origin-center",
+      "duration": 3000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(0)",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.45,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 0.45
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.25, 0.1, 0.25, 0.8)",
+          "composite": "auto",
+          "transform": "scale(1)",
+          "opacity": "0.1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "tweets",
+      "target": "div.flex.gap-2.px-4",
+      "duration": 120000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "translate(calc(-50% - 8px))",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes delay-overflow { \n  0% { overflow: hidden auto; }\n}",
+    "@keyframes osano-load-scale { \n  0% { transform: translate(0px, -50%) scale(0); }\n  100% { transform: translate(0px, -50%) scale(1); opacity: 0; }\n}",
+    "@keyframes logos { \n  0% { transform: translate(0px); }\n  100% { transform: translate(calc(-50% - 8px)); }\n}",
+    "@keyframes tweets { \n  0% { transform: translate(0px); }\n  100% { transform: translate(calc(-50% - 8px)); }\n}",
+    "@keyframes bounce { \n  0%, 100% { animation-timing-function: cubic-bezier(0.8, 0, 1, 1); transform: translateY(-25%); }\n  50% { animation-timing-function: cubic-bezier(0, 0, 0.2, 1); transform: none; }\n}",
+    "@keyframes flash { \n  0% { background-color: var(--flash-bg-color-start,var(--blue-100)); opacity: 0.6; }\n  100% { background-color: var(--flash-bg-color-end,transparent); opacity: 1; }\n}",
+    "@keyframes ping { \n  75%, 100% { opacity: 0; transform: scale(2); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes pulse-station { \n  0% { opacity: 1; transform: scale(0); }\n  45% { opacity: 1; }\n  100% { opacity: 0.1; transform: scale(1); }\n}",
+    "@keyframes rise-in { \n  0% { opacity: 0; transform: translateY(4px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes rotate-blob { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes shimmer { \n  0% { background-position: 200% 0px; }\n  100% { background-position: -200% 0px; }\n}",
+    "@keyframes spin { \n  100% { transform: rotate(360deg); }\n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes train-scroll-backwards { \n  0% { transform: translate(0px); }\n  100% { transform: translate(-100%); }\n}",
+    "@keyframes train-scroll-forwards { \n  0% { transform: translate(-100%); }\n  100% { transform: translate(0%); }\n}",
+    "@keyframes trainOneAnimation { \n  0% { transform: translate(-247px); }\n  100% { transform: translate(240px); }\n}",
+    "@keyframes trainTwoAnimation { \n  0% { transform: translate(-640px); }\n  100% { transform: translate(-247px); }\n}",
+    "@keyframes wiggle { \n  0%, 100% { transform: rotate(-1deg); }\n  50% { transform: rotate(1deg); }\n}",
+    "@keyframes float { \n  0%, 100% { transform: translateY(0) translateX(var(--tw-translate-x)); }\n  50% { transform: translateY(-20px) translateX(var(--tw-translate-x)); }\n}",
+    "@keyframes float-delayed { \n  0%, 100% { transform: translateY(0) translateX(var(--tw-translate-x)); }\n  50% { transform: translateY(-15px) translateX(var(--tw-translate-x)); }\n}",
+    "@keyframes slide-in { \n  0% { opacity: 0; transform: translateY(-10px) translateX(var(--tw-translate-x)); }\n  100% { opacity: 1; transform: translateY(0) translateX(var(--tw-translate-x)); }\n}",
+    "@keyframes marquee-scroll { \n  0% { transform: translate(0px); }\n  100% { transform: translate(calc(-100% - 1rem)); }\n}",
+    "@keyframes shadowPulse { \n  0% { --shadow-opacity: .07; }\n  100% { --shadow-opacity: .14; }\n}",
+    "@keyframes palette-squish-push { \n  0% { transform: translate(16px); }\n  100% { transform: translate(0px); }\n}",
+    "@keyframes palette-squish-pop { \n  0% { transform: translate(-16px); }\n  100% { transform: translate(0px); }\n}",
+    "@keyframes balloon-float { \n  0% { transform: translate(0px) rotate(0deg); }\n  12% { transform: translate(6vw, -10vh) rotate(2deg); }\n  25% { transform: translate(-4vw, -20vh) rotate(-1deg); }\n  37% { transform: translate(8vw, -30vh) rotate(1deg); }\n  50% { transform: translate(-3vw, -40vh) rotate(-1deg); }\n  62% { transform: translate(5vw, -50vh) rotate(1deg); }\n  75% { transform: translate(-2vw, -58vh) rotate(0deg); }\n  87% { transform: translate(3vw, -65vh) rotate(0deg); }\n  100% { opacity: 0; transform: translateY(-70vh) rotate(0deg); }\n}",
+    "@keyframes balloon-morph { \n  0% { border-radius: 0.375rem; }\n  100% { border-radius: 50%; }\n}",
+    "@keyframes ai-border-spin { \n  0% { --ai-angle: 0deg; }\n  100% { --ai-angle: 360deg; }\n}",
+    "@keyframes ai-glow-rotate { \n  0% { transform: translate(-50%, -50%) rotate(0deg); }\n  100% { transform: translate(-50%, -50%) rotate(360deg); }\n}",
+    "@keyframes collapsible-slide-down { \n  0% { opacity: 0; height: 0px; }\n  100% { height: var(--radix-collapsible-content-height); opacity: 1; }\n}",
+    "@keyframes collapsible-slide-up { \n  0% { height: var(--radix-collapsible-content-height); opacity: 1; }\n  100% { opacity: 0; height: 0px; }\n}",
+    "@keyframes agent-rise { \n  0% { opacity: 0; transform: translateY(4px); }\n}",
+    "@keyframes agent-shimmer { \n  0% { background-position: 150% 0px; }\n  100% { background-position: -120% 0px; }\n}",
+    "@keyframes ship-fill { \n  0% { transform: scaleX(0); }\n}",
+    "@keyframes ship-arrive { \n  100% { background-color: var(--pink-100); border-color: var(--pink-500); color: var(--pink-500); }\n}",
+    "@keyframes ship-run { \n  0% { transform: translate(-100%); }\n  100% { transform: translate(200%); }\n}",
+    "@keyframes act-leave { \n  100% { opacity: 0; transform: translateY(4px); }\n}",
+    "@keyframes enterFromRight { \n  0% { opacity: 0; transform: translate(200px); }\n  100% { opacity: 1; transform: translate(0px); }\n}",
+    "@keyframes enterFromLeft { \n  0% { opacity: 0; transform: translate(-200px); }\n  100% { opacity: 1; transform: translate(0px); }\n}",
+    "@keyframes exitToRight { \n  0% { opacity: 1; transform: translate(0px); }\n  100% { opacity: 0; transform: translate(200px); }\n}",
+    "@keyframes exitToLeft { \n  0% { opacity: 1; transform: translate(0px); }\n  100% { opacity: 0; transform: translate(-200px); }\n}",
+    "@keyframes accordion-slide-up { \n  0% { height: var(--radix-accordion-content-height); opacity: 1; }\n  100% { opacity: 0; height: 0px; }\n}",
+    "@keyframes accordion-slide-down { \n  0% { opacity: 0; height: 0px; }\n  100% { height: var(--radix-accordion-content-height); opacity: 1; }\n}",
+    "@keyframes fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes modal-from-bottom-out { \n  0% { transform: translateY(0px); }\n  100% { transform: translateY(calc(100% + 54px)); }\n}",
+    "@keyframes modal-from-right-out { \n  0% { opacity: 1; transform: translate(0px); }\n  100% { opacity: 0; transform: translate(1.5rem); }\n}",
+    "@keyframes modal-overlay-out { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes modal-from-bottom-in { \n  0% { transform: translateY(calc(100% + 54px)); }\n  100% { transform: translateY(0px); }\n}",
+    "@keyframes modal-from-right-in { \n  0% { opacity: 0; transform: translate(1.5rem); }\n  100% { opacity: 1; transform: translate(0px); }\n}",
+    "@keyframes modal-overlay-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "#30994d03-efd9-4416-9288-971e298c199f",
+      "property": "opacity, visibility",
+      "duration": "0.7s, 0s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.osano-cm-dialog__close.osano-cm-close",
+      "property": "transform, color, background-color, stroke, stroke-width",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "a.osano-cm-storage-policy.osano-cm-content__link.osano-cm-link",
+      "property": "color",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "button.osano-cm-manage.osano-cm-buttons__button.osano-cm-button",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "button.osano-cm-accept-all.osano-cm-buttons__button.osano-cm-button",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "button.osano-cm-denyAll.osano-cm-buttons__button.osano-cm-button",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "#3da607d1-ad7b-4e68-83a6-1d692b9dcfa0",
+      "property": "transform, opacity, visibility",
+      "duration": "0.1s, 0.2s, 0s",
+      "easing": "linear, linear, linear"
+    },
+    {
+      "target": "#b0485079-6bd9-4388-b35b-770af2eb3110",
+      "property": "opacity, visibility",
+      "duration": "0.2s, 0s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.osano-cm-info-dialog__info.osano-cm-info.osano-cm-info--position_right",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.osano-cm-info-dialog-header__close.osano-cm-close",
+      "property": "transform, color, background-color, stroke, stroke-width",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "div.osano-cm-info__info-views.osano-cm-info-views.osano-cm-info-views--hidden",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.icon-container.icon-xs.text-lg",
+      "property": "transform",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    {
+      "target": "div.icon-container.icon-xs.text-lg",
+      "property": "transform",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    {
+      "target": "div.icon-container.icon-xs.text-lg",
+      "property": "transform",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    {
+      "target": "div.icon-container.icon-xs.text-lg",
+      "property": "transform",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+    },
+    {
+      "target": "button.group/button.flex.items-center",
+      "property": "transform",
+      "duration": "0.05s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.underline.hover:text-white.transition-colors",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.px-6.py-3.rounded-[8px]",
+      "property": "filter",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.px-6.py-3.rounded-[8px]",
+      "property": "color, background-color, border-color, text-decoration-color, fill, stroke",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "#ru",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.bg-pink-200.w-full.h-full",
+      "property": "transform",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "#rc",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "#rd",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "#re",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "#rf",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "#rg",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "svg.delay-[1.1s].duration-[1s].ease-[cubic-bezier(0.215,0.610,0.355,1.000)]",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "svg.delay-[1.1s].duration-[1s].ease-[cubic-bezier(0.215,0.610,0.355,1.000)]",
+      "property": "all",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "div.absolute.inset-x-0.z-10",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.relative.inline-flex.max-w-max",
+      "property": "background-size, box-shadow",
+      "duration": "0.25s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "#masked-train",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.19, 1, 0.22, 1)"
+    },
+    {
+      "target": "#door-right",
+      "property": "transform",
+      "duration": "0.25s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "#door-left",
+      "property": "transform",
+      "duration": "0.25s",
+      "easing": "cubic-bezier(0.215, 0.61, 0.355, 1)"
+    },
+    {
+      "target": "div.fixed.bottom-14.left-6",
+      "property": "right",
+      "duration": "0.2s",
+      "easing": "ease-out"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 0,
+    "video": 0
+  },
+  "scripts": [
+    "https://cdn.usefathom.com/script.js",
+    "https://www.googletagmanager.com/gtag/js?id=AW-17509959674",
+    "https://cmp.osano.com/qVHEV4lSSU/738deb1e-f024-459e-ae0a-2e6a0d461ea8/osano.js",
+    "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/17509959674/?random=1793684631883&cv=11&fst=1793684631883&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6au1v9228268922za208zd9228268922xecxf1&gcd=13t3t3t3t5l1&dma=0&tag_exp=115938466~115938469~118897920~118897930~119793974~120213116~120385423~120412527~120469145~120469153~121246026~121246034~123691370&u_w=1440&u_h=900&url=https%3A%2F%2Frailway.com%2F&rcb=0&frm=0&tiba=Railway%20%7C%20The%20all-in-one%20intelligent%20cloud%20provider&hn=www.googleadservices.com&npa=0&us_privacy=1---&pscdl=noapi&auid=1094794227.1793684632&uaa=arm&uab=64&uafvl=Not%253AA-Brand%3B8.0.0.0%7CChromium%3B156.0.8078.80%7CGoogle%2520Chrome%3B156.0.8078.80&uamb=0&uam=&uap=macOS&uapv=26.5.2&uaw=0&data=event%3Dgtag.config&ept=9&rfmt=3&fmt=4",
+    "https://luminaire.railway.com/array/phc_sEEYQU8xP6yQVBaujpZe7a99bw4JfRyLW6BxWkgq5A3F/config.js"
+  ]
+}

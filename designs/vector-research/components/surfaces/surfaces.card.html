@@ -1,0 +1,35 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Surfaces" subtitle="Sketched panels, tabs, annotations, dialog" -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>html,body{margin:0}body{background:var(--grid-bg);font-family:var(--font-mono);padding:20px}#root{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script></head>
+<body><div id="root"></div>
+<script type="text/babel">
+const { SketchPanel, PanelLabel, Annotation, Tabs, Button, IconButton } = window.VectorResearchDesignSystem_332178;
+function Card(){return (<>
+<SketchPanel overline="Dataset profile // Visual schematic" title="Active Profile: [Bar Distribution]" actions={<IconButton label="Options">⋯</IconButton>}>
+  <Tabs tabs={[{value:"raw",label:"Transcript"},{value:"json",label:"Extraction",count:3},{value:"src",label:"Sources"}]} />
+  <p style={{fontSize:"var(--size-small)",lineHeight:"var(--lh-body)",color:"var(--text-body)",margin:"14px 0 10px"}}>
+    Panels are the only container in the system: hairline border, uneven radius, sub-degree tilt.
+  </p>
+  <Annotation arrow="→">Analytical Summary Deck</Annotation>
+</SketchPanel>
+<div style={{display:"grid",gap:16}}>
+  <SketchPanel padding="16px" rail="accent" tilt={false}>
+    <PanelLabel>Rail: accent</PanelLabel>
+    <div style={{fontSize:"var(--size-small)",color:"var(--text-body)",marginTop:6}}>Assistant output block.</div>
+  </SketchPanel>
+  <SketchPanel padding="16px" rail="user" tilt={false}>
+    <PanelLabel tone="accent">Rail: user</PanelLabel>
+    <div style={{fontSize:"var(--size-small)",color:"var(--text-body)",marginTop:6}}>Operator input block.</div>
+  </SketchPanel>
+  <SketchPanel padding="16px" lifted overline="Pipeline // Confirm" title="Re-run extraction?" actions={<Button size="sm" variant="secondary">Cancel</Button>}>
+    <div style={{fontSize:"var(--size-small)",color:"var(--text-muted)"}}>Dialog uses this panel, lifted, over a blurred scrim.</div>
+  </SketchPanel>
+</div>
+</>);}
+ReactDOM.createRoot(document.getElementById("root")).render(<Card />);
+</script></body></html>

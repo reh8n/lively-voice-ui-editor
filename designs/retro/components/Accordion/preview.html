@@ -1,0 +1,20 @@
+<!-- @dsCard group="Website" height=380 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Accordion — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    return h('div', { style: { padding: 24, maxWidth: 640 } }, h(X.Accordion, { defaultOpen: 0, items: [
+      { title: 'Is there a free plan?', content: 'Yes. Starter is free forever with up to 3 projects.' },
+      { title: 'Can I use it with my framework?', content: 'The components are plain React 18, and the styles are one CSS file that reads CSS variables.' },
+      { title: 'Does it work in dark mode?', content: 'Every colour is a token with a light and a dark value, so switching themes needs no component changes.' },
+      { title: 'Can I turn the animations off?', content: 'They switch off automatically for visitors who ask for reduced motion.' } ] }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

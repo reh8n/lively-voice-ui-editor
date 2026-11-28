@@ -1,0 +1,19 @@
+<!-- @dsCard group="Website" height=480 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PricingCard — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    return h('div', { className: 'rt-grid', style: { padding: '40px 24px 24px', alignItems: 'stretch' } },
+      h(X.PricingCard, { name: 'Starter', price: '$0', period: '/ month', description: 'For trying things out.', features: ['3 projects', 'Community support', 'Light + dark themes'], cta: { label: 'Start free' } }),
+      h(X.PricingCard, { name: 'Pro', price: '$12', period: '/ month', featured: true, description: 'For people shipping sites.', features: ['Unlimited projects', 'All components', 'Priority support', 'Custom domains'], cta: { label: 'Go pro' } }),
+      h(X.PricingCard, { name: 'Team', price: '$39', period: '/ month', description: 'For studios and teams.', features: ['Everything in Pro', '10 seats', 'Shared libraries'], cta: { label: 'Contact us' } }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

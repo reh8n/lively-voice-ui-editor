@@ -1,0 +1,713 @@
+{
+  "url": "https://arc.net",
+  "capturedAt": "2026-11-03T05:42:54.161Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png"
+  ],
+  "hovers": [
+    {
+      "x": 655.984375,
+      "y": 648.21875,
+      "w": 128.03125,
+      "h": 50.46875,
+      "moving": true,
+      "text": "Read more",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(255, 255, 255, 0.2)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color 0.15s ease"
+      }
+    },
+    {
+      "x": 185.46875,
+      "y": 4597.453125,
+      "w": 193.25,
+      "h": 60,
+      "moving": true,
+      "text": "Download Dia",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgb(0, 0, 0) 0px 0px 0px 1px",
+        "background": "rgb(11, 11, 11)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color, color 0.2s, 0.2s ease, ease"
+      }
+    },
+    {
+      "x": 390.71875,
+      "y": 4597.453125,
+      "w": 228.625,
+      "h": 60,
+      "moving": true,
+      "text": "Learn more about Dia",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "background-color, color 0.2s, 0.2s ease, ease"
+      }
+    },
+    {
+      "x": 1214.75,
+      "y": 4991.5,
+      "w": 193.25,
+      "h": 60,
+      "moving": true,
+      "text": "Download Dia",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(11, 11, 11)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "background-color, color 0.2s, 0.2s ease, ease"
+      }
+    }
+  ],
+  "title": "A farewell to Arc",
+  "height": 6173,
+  "animations": [],
+  "keyframes": [
+    "@keyframes farewell-swap-next { \n  0% { opacity: 0; transform: translateX(10px); }\n}",
+    "@keyframes farewell-swap-prev { \n  0% { opacity: 0; transform: translateX(-10px); }\n}",
+    "@keyframes farewell-tag-swap { \n  0% { opacity: 0; transform: translateY(5px); }\n}",
+    "@keyframes farewell-fade-in { \n  0% { opacity: 0; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "a.hero-read",
+      "property": "background-color",
+      "duration": "0.15s",
+      "easing": "ease"
+    },
+    {
+      "target": "a",
+      "property": "text-decoration-color, -webkit-text-decoration-color",
+      "duration": "0.15s, 0.15s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "img.hero-signature",
+      "property": "opacity",
+      "duration": "0.7s",
+      "easing": "ease"
+    },
+    {
+      "target": "article.feature.is-active",
+      "property": "opacity, padding",
+      "duration": "0.3s, 0.45s",
+      "easing": "ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "h2.feature-title",
+      "property": "color",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "article.feature",
+      "property": "opacity, padding",
+      "duration": "0.3s, 0.45s",
+      "easing": "ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "h2.feature-title",
+      "property": "color",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "kbd.key",
+      "property": "translate, box-shadow",
+      "duration": "0.08s, 0.08s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "kbd.key",
+      "property": "translate, box-shadow",
+      "duration": "0.08s, 0.08s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "kbd.key",
+      "property": "translate, box-shadow",
+      "duration": "0.08s, 0.08s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "article.feature",
+      "property": "opacity, padding",
+      "duration": "0.3s, 0.45s",
+      "easing": "ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "h2.feature-title",
+      "property": "color",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "article.feature",
+      "property": "opacity, padding",
+      "duration": "0.3s, 0.45s",
+      "easing": "ease, cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "h2.feature-title",
+      "property": "color",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "button.feature-nav-button",
+      "property": "background-color, opacity",
+      "duration": "0.15s, 0.15s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "button.feature-nav-button",
+      "property": "background-color, opacity",
+      "duration": "0.15s, 0.15s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "a.cta-button.import-button",
+      "property": "background-color, color",
+      "duration": "0.2s, 0.2s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "filter",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "a.cta-button.learn-button",
+      "property": "background-color, color",
+      "duration": "0.2s, 0.2s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "div.window.window--arc",
+      "property": "opacity, translate, visibility",
+      "duration": "0.16s, 0.16s, 0s",
+      "easing": "ease, ease, ease"
+    },
+    {
+      "target": "span.is-current",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.window.window--dia.is-current",
+      "property": "opacity, translate, visibility",
+      "duration": "0.24s, 0.34s, 0s",
+      "easing": "ease, cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "svg.chev",
+      "property": "opacity",
+      "duration": "0.12s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.sidebar-content.profile-panel.is-current",
+      "property": "transform",
+      "duration": "0.36s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.sidebar-content.profile-panel",
+      "property": "transform",
+      "duration": "0.36s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.is-current",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "background-color",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.lens.is-visible",
+      "property": "transform, width, height, border-radius, scale, opacity",
+      "duration": "0.22s, 0.22s, 0.22s, 0.22s, 0.18s, 0.12s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "div.lens-tag.is-beside.is-visible",
+      "property": "transform, width, opacity",
+      "duration": "0.22s, 0.2s, 0.12s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-1",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-2",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-3",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-4",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "kbd.key",
+      "property": "translate, box-shadow",
+      "duration": "0.08s, 0.08s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "kbd.key",
+      "property": "translate, box-shadow",
+      "duration": "0.08s, 0.08s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-5",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-6",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-7",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "svg.faq-chevron",
+      "property": "rotate, stroke",
+      "duration": "0.3s, 0.15s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1), ease"
+    },
+    {
+      "target": "#faq-answer-8",
+      "property": "grid-template-rows",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.faq-answer-body",
+      "property": "opacity",
+      "duration": "0.2s",
+      "easing": "ease"
+    },
+    {
+      "target": "footer.download-bar",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "a.cta-button",
+      "property": "background-color, color",
+      "duration": "0.2s, 0.2s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "filter",
+      "duration": "0.2s",
+      "easing": "ease"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 0,
+    "video": 0
+  },
+  "scripts": [
+    "https://arc.net/js/arcnet-script.js",
+    "https://arc.net/_next/static/chunks/polyfills-42372ed130431b0a.js",
+    "https://arc.net/_next/static/chunks/webpack-c7e72f719ef4fcbc.js",
+    "https://arc.net/_next/static/chunks/framework-552547284f246270.js",
+    "https://arc.net/_next/static/chunks/main-0ed5ce4e590b0f33.js",
+    "https://arc.net/_next/static/chunks/pages/_app-ce1c6c2210cd306c.js",
+    "https://arc.net/_next/static/chunks/726-2a05a6fdd6742973.js",
+    "https://arc.net/_next/static/chunks/pages/index-37d7f01eba702b00.js",
+    "https://arc.net/_next/static/99vDqTJ1prDRmym2oCIUD/_buildManifest.js",
+    "https://arc.net/_next/static/99vDqTJ1prDRmym2oCIUD/_ssgManifest.js"
+  ]
+}

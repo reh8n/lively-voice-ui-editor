@@ -1,0 +1,20 @@
+<!-- @dsCard group="Containers" height=240 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Bubble — preview</title></head>
+<body>
+<div id="root" class="rt-stack"></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  // replays one-shot animations every few seconds so the preview keeps moving
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var t = useTick(3200);
+    return h(React.Fragment, null,
+      h(X.Bubble, { key: 'a' + t, name: 'GUIDE', typing: true }, 'Welcome back! Your save file is ready.'),
+      h(X.Bubble, { name: 'YOU', side: 'right' }, 'Load it up.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

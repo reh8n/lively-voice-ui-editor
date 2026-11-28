@@ -1,0 +1,19 @@
+<!-- @dsCard group="Website" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>FeatureCard — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    return h('div', { className: 'rt-grid', style: { padding: 24 } },
+      h(X.FeatureCard, { icon: '1', title: 'Save anywhere' }, 'Your progress syncs across every device, instantly.'),
+      h(X.FeatureCard, { icon: '2', title: 'Co-op mode', tone: 'mint' }, 'Invite friends and build together in real time.'),
+      h(X.FeatureCard, { icon: '3', title: 'Boss fights', tone: 'cherry' }, 'Weekly challenges with leaderboards and prizes.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

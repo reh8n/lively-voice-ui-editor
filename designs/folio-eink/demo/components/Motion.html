@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:32px">
+  <style>
+    .mo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+    .mo-tile{background:var(--paper-100);border:var(--stroke-hair) solid var(--hairline-300);border-radius:var(--radius-1);padding:24px;display:flex;flex-direction:column;gap:16px;min-height:230px}
+    .mo-head{display:flex;justify-content:space-between;align-items:baseline}
+    .mo-name{font:500 13px/18px var(--font-sans);letter-spacing:.01em;color:var(--ink-900)}
+    .mo-tok{font:400 11px/16px var(--font-mono);letter-spacing:.08em;color:var(--ink-500);text-transform:uppercase}
+    .mo-stage{flex:1;display:flex;align-items:center}
+    .mo-text{font:400 18px/29px var(--font-serif);color:var(--ink-900);margin:0}
+    .mo-page{position:relative;width:100%;padding:16px 18px;background:var(--paper-000);border:var(--stroke-hair) solid var(--hairline-300);min-height:120px;overflow:hidden}
+    .mo-page h4{margin:0 0 6px;font:500 20px/26px var(--font-serif);color:var(--ink-900)}
+    .mo-page p{margin:0;font:400 14px/21px var(--font-serif);color:var(--ink-700)}
+    .mo-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .mo-press{text-align:left;cursor:pointer;background:var(--paper-000);border:var(--stroke-hair) solid var(--hairline-300);border-radius:var(--radius-1);padding:16px;font:500 20px/26px var(--font-serif);color:var(--ink-900)}
+    .mo-press:active{background:var(--paper-200)}
+    .mo-press small{display:block;font:400 11px/16px var(--font-mono);letter-spacing:.08em;color:var(--ink-500);margin-top:4px}
+    .mo-circle{position:relative;display:inline-block}
+    .mo-circle svg{position:absolute;left:-10px;top:-8px;width:calc(100% + 20px);height:calc(100% + 16px);overflow:visible;fill:none;stroke:var(--sepia);stroke-width:var(--stroke-pen);stroke-linecap:round}
+    .mo-under{position:relative}.mo-under svg{position:absolute;left:0;bottom:-7px;width:100%;height:10px;overflow:visible;fill:none;stroke:var(--sepia);stroke-width:var(--stroke-pen);stroke-linecap:round}
+  </style>
+  <div class="mo-grid">
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">Ink reveal</span><span class="mo-tok">dur-reveal · ease-ink</span></div>
+      <div class="mo-stage"><p class="mo-text fo-ink-words" data-replay data-words>Reading is the slow work of letting another mind rearrange your own.</p></div>
+      <div><button class="fo-btn fo-btn--quiet" data-go>Replay</button></div>
+    </section>
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">Handwriting</span><span class="mo-tok">dur-write · dur-draw</span></div>
+      <div class="mo-stage" data-replay>
+        <span class="fo-note" style="transform:rotate(-2deg)">
+          <span class="fo-write">come back to this</span>
+          <svg class="fo-note__mark fo-draw" viewBox="0 0 28 12" style="--delay:820ms"><path pathLength="1" d="M1 6c6-3 14-3 25 0M21 1.5l5 4.5-5 4.5"/></svg>
+        </span>
+      </div>
+      <div><button class="fo-btn fo-btn--quiet" data-go>Replay</button></div>
+    </section>
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">Pen strokes</span><span class="mo-tok">dur-draw · sepia</span></div>
+      <div class="mo-stage" data-replay>
+        <p class="mo-text">The margin is where you
+          <span class="mo-circle">answer<svg class="fo-draw" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="M60 4C30 0 4 8 4 20s26 18 50 17 44-7 42-19S70 2 46 5"/></svg></span>
+          back, and <span class="mo-under">underline<svg class="fo-draw" viewBox="0 0 100 10" preserveAspectRatio="none" style="--delay:500ms"><path pathLength="1" d="M2 6c14-4 22 3 34 0s20-4 32-1 18 2 30-1"/></svg></span> what matters.</p>
+      </div>
+      <div><button class="fo-btn fo-btn--quiet" data-go>Replay</button></div>
+    </section>
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">E-ink refresh</span><span class="mo-tok">dur-refresh · dur-ghost</span></div>
+      <div class="mo-stage">
+        <div class="mo-page fo-eink" id="eink"><h4 id="ek-h">Chapter three</h4><p id="ek-p">On attention, and the long habit of returning to the same page.</p></div>
+      </div>
+      <div class="mo-row"><button class="fo-btn" id="full" data-haptic="none">Full refresh</button><button class="fo-btn fo-btn--quiet" id="partial">Partial (ghosting)</button></div>
+    </section>
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">Tactile press</span><span class="mo-tok">dur-press · dur-tick</span></div>
+      <div class="mo-stage" style="flex-direction:column;align-items:stretch;gap:16px">
+        <button class="mo-press fo-press">Seminar, week nine<small>PRESS AND HOLD</small></button>
+        <div class="mo-row" style="justify-content:space-between">
+          <label class="fo-toggle"><input type="checkbox" checked><span>Night ink</span></label>
+          <label class="fo-check"><input type="checkbox"><span>Read ch. 3</span></label>
+        </div>
+      </div>
+      <div><button class="fo-btn fo-btn--primary fo-press">Save to notebook</button></div>
+    </section>
+
+    <section class="mo-tile">
+      <div class="mo-head"><span class="mo-name">Arrivals</span><span class="mo-tok">dur-sheet · ease-page</span></div>
+      <div class="mo-stage" style="flex-direction:column;align-items:flex-start;gap:20px">
+        <div class="mo-row"><svg class="fo-scribble" viewBox="0 0 64 20"><path pathLength="1" d="M2 14c6-10 10 4 16-4s8 6 14-2 10 6 16-2 8 4 14-2"/></svg><span class="fo-field__help">Syncing your notebooks…</span></div>
+        <div data-replay><div class="fo-slip">Page saved to “Seminar”.<button class="fo-btn fo-btn--quiet">Undo</button></div></div>
+      </div>
+      <div><button class="fo-btn fo-btn--quiet" data-go>Replay</button></div>
+    </section>
+
+  </div>
+</div>
+<script>
+  document.querySelectorAll("[data-words]").forEach(function (p) {
+    var words = p.textContent.trim().split(/\s+/);
+    p.innerHTML = words.map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(" ");
+  });
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = b.closest(".mo-tile").querySelector("[data-replay]");
+      el.replaceWith(el.cloneNode(true));
+    });
+  });
+  var pages = [["Chapter three", "On attention, and the long habit of returning to the same page."], ["Chapter four", "Marginalia: a short history of readers who wrote back."]];
+  var n = 0, eink = document.getElementById("eink");
+  function next() { n = (n + 1) % pages.length; document.getElementById("ek-h").textContent = pages[n][0]; document.getElementById("ek-p").textContent = pages[n][1]; }
+  document.getElementById("full").addEventListener("click", function () {
+    var f = document.createElement("div"); f.className = "fo-eink__flash"; eink.appendChild(f); window.Folio && Folio.haptic("refresh");
+    setTimeout(next, 200);
+    f.addEventListener("animationend", function () { f.remove(); });
+    setTimeout(function () { f.remove(); }, 900);
+  });
+  document.getElementById("partial").addEventListener("click", function () {
+    var g = document.createElement("div"); g.className = "fo-ghost mo-page"; g.style.cssText = "position:absolute;inset:0;border:0;background:transparent;min-height:0";
+    g.innerHTML = eink.querySelector("h4").outerHTML.replace(/id="[^"]*"/, "") + eink.querySelector("p").outerHTML.replace(/id="[^"]*"/, "");
+    next(); eink.appendChild(g);
+    setTimeout(function () { g.remove(); }, 1600);
+  });
+</script>
+
+</body>
+</html>

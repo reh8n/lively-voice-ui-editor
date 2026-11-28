@@ -1,0 +1,22 @@
+<!-- @dsCard group="Status" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProgressBar — preview</title></head>
+<body>
+<div id="root" class="rt-stack"></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  // replays one-shot animations every few seconds so the preview keeps moving
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var t = useTick(3200);
+    var hp = [30, 70, 100, 50][t % 4];
+    return h(React.Fragment, null,
+      h(X.ProgressBar, { label: 'HP', value: hp, tone: hp <= 30 ? 'cherry' : 'mint' }),
+      h(X.ProgressBar, { label: 'XP to level 4', value: 40, tone: 'plum' }),
+      h(X.ProgressBar, { label: 'Loading', value: 90, tone: 'sun', segments: 20 }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+{
+  "url": "https://rauno.me",
+  "capturedAt": "2026-11-03T05:43:52.838Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png"
+  ],
+  "hovers": [],
+  "title": "Rauno Freiberg",
+  "height": 6108,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "a.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "a.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "a.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "a.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "a.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "div.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "index_fadeFrames__RAnv2",
+      "target": "div.index_frame__XKrH1",
+      "duration": 350,
+      "delay": 800,
+      "easing": "linear",
+      "iterations": 1,
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "replace",
+          "opacity": "0",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "opacity": "1",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes fade { \n  100% { opacity: 1; }\n}",
+    "@keyframes animate { \n  100% { offset-distance: 100%; }\n}",
+    "@keyframes index_fadeFrames__RAnv2 { \n  100% { opacity: 1; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "div.minimap_line__YJFDK",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "ease-in-out"
+    },
+    {
+      "target": "a.minimap_tracker__HbSjC",
+      "property": "background, border-color, opacity",
+      "duration": "0.2s, 0.2s, 0.2s",
+      "easing": "ease-in-out, ease-in-out, ease-in-out"
+    },
+    {
+      "target": "a.minimap_tracker__HbSjC",
+      "property": "background, border-color, opacity",
+      "duration": "0.2s, 0.2s, 0.2s",
+      "easing": "ease-in-out, ease-in-out, ease-in-out"
+    },
+    {
+      "target": "a.minimap_tracker__HbSjC",
+      "property": "background, border-color, opacity",
+      "duration": "0.2s, 0.2s, 0.2s",
+      "easing": "ease-in-out, ease-in-out, ease-in-out"
+    },
+    {
+      "target": "div.minimap_tracker__HbSjC",
+      "property": "background, border-color, opacity",
+      "duration": "0.2s, 0.2s, 0.2s",
+      "easing": "ease-in-out, ease-in-out, ease-in-out"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": false,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 0,
+    "video": 0
+  },
+  "scripts": [
+    "https://rauno.me/_next/static/chunks/polyfills-42372ed130431b0a.js",
+    "https://rauno.me/_next/static/chunks/webpack-8b0d1a8e7707cac6.js",
+    "https://rauno.me/_next/static/chunks/framework-7c95b8e5103c9e90.js",
+    "https://rauno.me/_next/static/chunks/main-bff256145eb15a4d.js",
+    "https://rauno.me/_next/static/chunks/pages/_app-8bc0311d52546293.js",
+    "https://rauno.me/_next/static/chunks/540-088f4efa2701a7ea.js",
+    "https://rauno.me/_next/static/chunks/pages/index-6f720d660d3ff7f8.js",
+    "https://rauno.me/_next/static/nf-5fPrMS_TjUIJDeX_SG/_buildManifest.js",
+    "https://rauno.me/_next/static/nf-5fPrMS_TjUIJDeX_SG/_ssgManifest.js",
+    "https://rauno.me/_vercel/insights/script.js",
+    "https://rauno.me/_next/static/chunks/150-19d3218242abd104.js",
+    "https://rauno.me/_next/static/chunks/pages/projects-c5eef59e89824192.js",
+    "https://rauno.me/_next/static/chunks/587-c4779b465867fe45.js",
+    "https://rauno.me/_next/static/chunks/289-997c237818b86f43.js",
+    "https://rauno.me/_next/static/chunks/43-6ea39c415111e78e.js",
+    "https://rauno.me/_next/static/chunks/767-4b6515b63bfd27c7.js",
+    "https://rauno.me/_next/static/chunks/pages/craft-05c0c6088a002c19.js"
+  ]
+}

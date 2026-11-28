@@ -1,0 +1,996 @@
+{
+  "url": "https://liveblocks.io",
+  "capturedAt": "2026-11-03T05:43:30.677Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png",
+    "scroll-10.png",
+    "scroll-11.png",
+    "scroll-12.png",
+    "scroll-13.png"
+  ],
+  "hovers": [
+    {
+      "x": 1141.6875,
+      "y": 22,
+      "w": 72.40625,
+      "h": 36,
+      "moving": true,
+      "text": "Sign in",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 1218.09375,
+      "y": 22,
+      "w": 101.90625,
+      "h": 36,
+      "moving": true,
+      "text": "Get started",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(183, 180, 180)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 579.984375,
+      "y": 128,
+      "w": 280.015625,
+      "h": 38,
+      "moving": true,
+      "text": "New\n\nIntroducing Liveblocks Sync",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 552.015625,
+      "y": 421,
+      "w": 173.796875,
+      "h": 44,
+      "moving": true,
+      "text": "Get started for free",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 737.8125,
+      "y": 421,
+      "w": 150.171875,
+      "h": 44,
+      "moving": true,
+      "text": "Install with AI",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 622.2726440429688,
+      "y": 1105.699951171875,
+      "w": 195.4390869140625,
+      "h": 39.60009765625,
+      "moving": true,
+      "text": "Meet our customers",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(253, 252, 252, 0.16)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 747.984375,
+      "y": 3894.90625,
+      "w": 339.34375,
+      "h": 71.25,
+      "moving": true,
+      "text": "Sync\n\nThe sync engine for the agentic web",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "opacity 0.15s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 747.984375,
+      "y": 3966.15625,
+      "w": 339.34375,
+      "h": 71.25,
+      "moving": true,
+      "text": "Comments\n\nContextual commenting",
+      "shots": [
+        "hover-07-before.png",
+        "hover-07-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "opacity 0.15s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 747.984375,
+      "y": 4037.40625,
+      "w": 339.34375,
+      "h": 71.25,
+      "moving": true,
+      "text": "Notifications\n\nSmart alerts for your app",
+      "shots": [
+        "hover-08-before.png",
+        "hover-08-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(255, 255, 255) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "opacity 0.15s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    },
+    {
+      "x": 432,
+      "y": 5145.90625,
+      "w": 139.359375,
+      "h": 44,
+      "moving": true,
+      "text": "Read the docs",
+      "shots": [
+        "hover-09-before.png",
+        "hover-09-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgb(183, 180, 180)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events 0.3s cubic-bezier(0, 0, 0.2, 1)"
+      }
+    }
+  ],
+  "title": "Liveblocks | Realtime and sync for the agentic web",
+  "height": 9378,
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "name": "mask-flare-loop",
+      "target": "div.-ml-1.5.flex.animate-mask-flare-loop",
+      "duration": 3400,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+          "composite": "auto",
+          "maskImage": "linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%)",
+          "maskSize": "400% auto",
+          "webkitMaskPositionX": "100%",
+          "webkitMaskPositionY": "50%",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.7,
+          "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+          "composite": "auto",
+          "maskImage": "linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%)",
+          "maskSize": "400% auto",
+          "webkitMaskPositionX": "0%",
+          "webkitMaskPositionY": "50%",
+          "computedOffset": 0.7
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+          "composite": "auto",
+          "maskImage": "linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%)",
+          "maskSize": "400% auto",
+          "webkitMaskPositionX": "0%",
+          "webkitMaskPositionY": "50%",
+          "computedOffset": 1
+        }
+      ]
+    },
+    {
+      "type": "CSSAnimation",
+      "name": "-TjwLG_connectionPing",
+      "target": "span.-TjwLG_connectionIndicator",
+      "duration": 2000,
+      "delay": 0,
+      "easing": "linear",
+      "iterations": "infinite",
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0, 0, 0.2, 1)",
+          "composite": "replace",
+          "transform": "none",
+          "opacity": "1",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.75,
+          "easing": "cubic-bezier(0, 0, 0.2, 1)",
+          "composite": "auto",
+          "transform": "scale(3)",
+          "opacity": "0",
+          "computedOffset": 0.75
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0, 0, 0.2, 1)",
+          "composite": "auto",
+          "transform": "scale(3)",
+          "opacity": "0",
+          "computedOffset": 1
+        }
+      ]
+    }
+  ],
+  "keyframes": [
+    "@keyframes lb-animation-slide-down { \n  0% { opacity: 0; transform: translateY(-4px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes lb-animation-slide-up { \n  0% { opacity: 0; transform: translateY(4px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes lb-animation-appear { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes lb-animation-disappear { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes lb-animation-shimmer-skeleton { \n  0%, 100% { mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgb(0, 0, 0), rgb(0, 0, 0), rgba(0, 0, 0, 0.5)); mask-size: 400% 100%; }\n  0% { mask-position: 200% 0px; }\n  100% { mask-position: -200% 0px; }\n}",
+    "@keyframes lb-animation-shimmer-text { \n  0%, 100% { mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 36%, rgba(0, 0, 0, 0.2) 48%, rgba(0, 0, 0, 0.2) 52%, rgba(0, 0, 0, 0.75) 64%); mask-size: 300% 100%; }\n  0% { mask-position: 100% 0px; }\n  100% { mask-position: 0px 0px; }\n}",
+    "@keyframes lb-animation-spin { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes lb-animation-shimmer-text-invert { \n  0%, 100% { mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 36%, rgba(0, 0, 0, 0.95) 48%, rgba(0, 0, 0, 0.95) 52%, rgba(0, 0, 0, 0.5) 64%); mask-size: 300% 100%; }\n  0% { mask-position: 100% 0px; }\n  100% { mask-position: 0px 0px; }\n}",
+    "@keyframes spin { \n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes ping { \n  75%, 100% { opacity: 0; transform: scale(2); }\n}",
+    "@keyframes pulse { \n  50% { opacity: 0.5; }\n}",
+    "@keyframes fade-in { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes fade-out { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes dialog-show { \n  0% { opacity: 0; transform: scale(0.86); }\n  100% { opacity: 1; transform: scale(1); }\n}",
+    "@keyframes dialog-hide { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes mobile-dialog-show { \n  0% { filter: blur(var(--blur-xs)); opacity: 0; translate: var(--tw-translate-x) 50%; }\n  100% { filter: blur(); opacity: 1; translate: var(--tw-translate-x) var(--tw-translate-y); }\n}",
+    "@keyframes mobile-dialog-hide { \n  0% { filter: blur(); opacity: 1; transform: var(--tw-translate-x) var(--tw-translate-y); }\n  100% { filter: blur(var(--blur-xs)); opacity: 0; transform: var(--tw-translate-x) 50%; }\n}",
+    "@keyframes right-dialog-show { \n  0% { opacity: 0; translate: 110% var(--tw-translate-y); }\n  100% { opacity: 1; translate: var(--tw-translate-x) var(--tw-translate-y); }\n}",
+    "@keyframes right-dialog-hide { \n  0% { opacity: 1; translate: var(--tw-translate-x) var(--tw-translate-y); }\n  100% { opacity: 0; translate: 110% var(--tw-translate-y); }\n}",
+    "@keyframes toast-show { \n  0% { transform: translateX(calc(100% + var(--spacing-outer-gutter))); }\n  100% { transform: translate(0px); }\n}",
+    "@keyframes toast-hide { \n  0% { opacity: 1; scale: 1; }\n  100% { opacity: 0; scale: 0.98; }\n}",
+    "@keyframes toast-swipe-out { \n  0% { transform: translateX(var(--toast-swipe-movement-x)); }\n  100% { transform: translateX(calc(100% + var(--spacing-outer-gutter))); }\n}",
+    "@keyframes blink { \n  50% { opacity: 0; }\n}",
+    "@keyframes shake { \n  10%, 90% { transform: translate(-1%); }\n  20%, 80% { transform: translate(2%); }\n  30%, 50%, 70% { transform: translate(-4%); }\n  40%, 60% { transform: translate(4%); }\n}",
+    "@keyframes shine { \n  0% { left: -100%; }\n  20%, 100% { left: 100%; }\n}",
+    "@keyframes mask-reveal { \n  0% { opacity: 0; mask: linear-gradient(90deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.9) 50%, rgba(0, 0, 0, 0)) 150% 0px / 400% auto no-repeat; }\n  100% { opacity: 1; mask: linear-gradient(90deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.9) 50%, rgba(0, 0, 0, 0)) 0px center / 400% auto no-repeat; }\n}",
+    "@keyframes mask-flare { \n  0% { mask-image: linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%); mask-position: 100% center; mask-size: 400% auto; }\n  100% { mask-image: linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%); mask-position: 0% center; mask-size: 400% auto; }\n}",
+    "@keyframes mask-flare-loop { \n  0% { mask-image: linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%); mask-position: 100% center; mask-size: 400% auto; }\n  70%, 100% { mask-image: linear-gradient(60deg, rgb(0, 0, 0) 25%, rgba(0, 0, 0, 0.4) 50%, rgb(0, 0, 0) 75%); mask-position: 0% center; mask-size: 400% auto; }\n}",
+    "@keyframes accordion-down { \n  0% { height: 0px; }\n  100% { height: var(--accordion-panel-height); }\n}",
+    "@keyframes accordion-up { \n  0% { height: var(--accordion-panel-height); }\n  100% { height: 0px; }\n}",
+    "@keyframes unveil-open-label-enter { \n  0% { transform: translate(0.52em, -0.5em); }\n  48% { transform: translate(0.52em); }\n  100% { transform: translate(0px); }\n}",
+    "@keyframes lb-animation-slide-down { \n  0% { opacity: 0; transform: translateY(-4px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes lb-animation-slide-up { \n  0% { opacity: 0; transform: translateY(4px); }\n  100% { opacity: 1; transform: translateY(0px); }\n}",
+    "@keyframes lb-animation-appear { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes lb-animation-disappear { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes lb-animation-shimmer { \n  0%, 100% { mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgb(0, 0, 0), rgb(0, 0, 0), rgba(0, 0, 0, 0.5)); mask-size: 400% 100%; }\n  0% { mask-position: 200% 0px; }\n  100% { mask-position: -200% 0px; }\n}",
+    "@keyframes NHIqOW_halo-horizontal { \n  100% { transform: translate(100%); }\n}",
+    "@keyframes NHIqOW_halo-vertical { \n  100% { transform: translateY(100%); }\n}",
+    "@keyframes mbv1eG_directionalThreadMask { \n  100% { mask-position: 10px 0px; }\n}",
+    "@keyframes mbv1eG_hoverIndicator { \n  0% { opacity: 0; }\n  100% { opacity: 0.4; }\n}",
+    "@keyframes gwYugG_spin { \n  0% { opacity: 1; }\n  100% { opacity: 0.15; }\n}",
+    "@keyframes EQy-Nq_fadeIn { \n  0% { opacity: 0; }\n  100% { opacity: 1; }\n}",
+    "@keyframes EQy-Nq_fadeOut { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes BrEgZq_light-streaks { \n  0% { opacity: 0; }\n  33% { opacity: 0.18; }\n  66% { opacity: 0; }\n  100% { opacity: 0; }\n}",
+    "@keyframes BrEgZq_animate-noise { \n  0%, 100% { transform: translate(0px); }\n  10% { transform: translate(-5%, -10%); }\n  20% { transform: translate(-15%, -20%); }\n  30% { transform: translate(-5%, -10%); }\n  40% { transform: translate(-15%, -20%); }\n  50% { transform: translate(-5%, -10%); }\n  60% { transform: translate(-15%, -20%); }\n  70% { transform: translate(-5%, -10%); }\n  80% { transform: translate(-15%, -20%); }\n  90% { transform: translate(-5%, -10%); }\n}",
+    "@keyframes VbJPbW_slideAcross { \n  0% { transform: translate(-100%); }\n  100% { transform: translate(100%); }\n}",
+    "@keyframes VbJPbW_fakeLoadingBar { \n  0% { transform: translate(-100%); }\n  5% { transform: translate(-80%); }\n  10% { transform: translate(-55%); }\n  12% { transform: translate(-35%); }\n  20% { transform: translate(-20%); }\n  100% { transform: translate(0%); }\n}",
+    "@keyframes VbJPbW_fakeLoadingBarLoaded { \n  100% { transform: translate(0%); }\n}",
+    "@keyframes -TjwLG_connectionPing { \n  75%, 100% { opacity: 0; transform: scale(3); }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "a.grow.group.relative",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.grow.group.relative",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.relative.mt-16.mb-6",
+      "property": "transform, translate, scale, rotate",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.09, 1.12, 0.37, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mx-3.flex",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.-mt-3.mb-6",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.inline-flex.items-center.rounded-full",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.2s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.rounded-full.bg-marketing-surface-faded.p-1.5",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "#base-ui-_r_8_",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "#base-ui-_R_6rkqlfkqtivb_",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.-TjwLG_fallbackReflection",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "div.-TjwLG_scene.-TjwLG_sceneReady",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "div.pointer-events-none.transition-opacity.duration-150",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.transition-opacity.duration-150",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.-TjwLG_connectionCount",
+      "property": "opacity",
+      "duration": "0.5s",
+      "easing": "ease-out"
+    },
+    {
+      "target": "div.flex.flex-wrap.items-center",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.lg:scale-110.lg:opacity-0.lg:delay-75",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.transition-colors.duration-300.ease-out",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "span.transition-colors.duration-300.ease-out",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.flex.items-center",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.flex.items-center",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.flex.items-center",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "h4.relative.flex.h-full",
+      "property": "opacity",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.absolute.h-[2000px].w-[2000px]",
+      "property": "transform",
+      "duration": "0.1s",
+      "easing": "linear"
+    },
+    {
+      "target": "div.absolute.h-[2000px].w-[2000px]",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.17, 0.93, 0.38, 1)"
+    },
+    {
+      "target": "div.z-20",
+      "property": "transform",
+      "duration": "0.1s",
+      "easing": "linear"
+    },
+    {
+      "target": "div.z-20",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "cubic-bezier(0.17, 0.93, 0.38, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.flex.h-full.items-center",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "button.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "a.group.relative.inline-flex",
+      "property": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
+      "duration": "0.3s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "div.pointer-events-none.absolute.inset-0",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "svg.mt-px.-ml-1.h-3",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "svg.mt-px.-ml-1.h-3",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "target": "svg.absolute.-right-4.mt-px",
+      "property": "opacity",
+      "duration": "0.15s",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": false,
+    "three": true,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 2,
+    "video": 0
+  },
+  "scripts": [
+    "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2micpo7av9w37.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1g1hohn858wcu.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/3q15bkcv3bzv3.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2op6nbgnjz_ep.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2jqd0dpb7brv_.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/turbopack-1byz1flvc-bu1.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/239ljw_8668gz.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/3z-hw7-p9qzfc.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/07a4ek9kowm6q.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2iqaidv948jlq.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/3rss6tk_bcmz7.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/13oku52n0vy0e.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2q9v_g_yr4l4_.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/3nrkgfl6-9jjx.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2jvtqi5-9dt89.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/447-_kenq1l2c.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/164x2le98409q.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1api9x1s3l205.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1ugd3g4x9hh-f.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0tpcyhk-uqvg2.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1ymfodu6me07v.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0t5x1j4bbxkaf.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/320ew3ij8r99h.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0b7byo131-81j.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2t4pjenulayus.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1ue-1owbmd77r.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0t0vdfyl3uqcs.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0dymiz2yab2co.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/2olmr-qy4ox9c.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/05le3-myjmf9r.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0zu06vaqob9me.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0dbols8u-m2-1.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+    "https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=thsrm",
+    "https://www.dubcdn.com/analytics/script.js",
+    "https://liveblocks.io/_vercel/speed-insights/script.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1mgmwz1cmnqv6.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/1uy_vp2bs2yjq.js",
+    "https://liveblocks.io/_next/static/immutable/chunks/3a1wtr0zph7f-.js"
+  ]
+}

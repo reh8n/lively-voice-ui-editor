@@ -1,0 +1,9 @@
+node_modules/
+.lively/
+.env
+.env.*
+brag-output/
+/*.png
+library/captures/**/*.png
+dist/
+.DS_Store

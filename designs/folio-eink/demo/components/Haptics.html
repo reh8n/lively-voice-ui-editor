@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haptics — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:28px">
+  <style>
+    .hp-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:var(--stroke-hair) solid var(--hairline-300)}
+    .hp-row{display:grid;grid-template-columns:120px 1fr 150px auto;gap:16px;align-items:center;padding:12px 0;border-bottom:var(--stroke-hair) solid var(--hairline-300)}
+    .hp-name{font:500 20px/26px var(--font-serif);color:var(--ink-900)}
+    .hp-use{font:400 13px/18px var(--font-sans);color:var(--ink-700)}
+    .hp-wave{display:flex;align-items:center;gap:0;height:22px}
+    .hp-wave i{display:block;height:14px;background:var(--ink-900);border-radius:1px}
+    .hp-wave b{display:block;height:2px;background:var(--rule-200)}
+    .hp-row.is-playing .hp-wave i{animation:hp-buzz 260ms var(--ease-ink) both}
+    @keyframes hp-buzz{0%{transform:scaleY(.2)}40%{transform:scaleY(1.25)}100%{transform:none}}
+    .hp-status{font:400 11px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+  </style>
+  <div class="hp-head">
+    <span class="hp-status" id="status"></span>
+    <label class="fo-toggle"><input type="checkbox" role="switch" id="on" checked><span>Haptics</span></label>
+  </div>
+  <div id="rows"></div>
+</div>
+<script>
+  var uses = {
+    tick: "Toggles, checkboxes, tabs, toolbar", press: "Any ordinary button", confirm: "A primary action completed",
+    turn: "A page turn", refresh: "A full e-ink refresh", warn: "Destructive actions, errors", hold: "Each step of hold-to-confirm"
+  };
+  var F = window.Folio;
+  var rows = document.getElementById("rows");
+  Object.keys(uses).forEach(function (k) {
+    var p = F ? F.patterns[k] : [10];
+    var wave = p.map(function (ms, i) { return i % 2 ? '<b style="width:' + ms + 'px"></b>' : '<i style="width:' + Math.max(3, ms) + 'px"></i>'; }).join("");
+    var r = document.createElement("div"); r.className = "hp-row";
+    r.innerHTML = '<span class="hp-name">' + k + '</span><span class="hp-use">' + uses[k] + '</span><span class="hp-wave">' + wave + '</span><button class="fo-btn fo-btn--sm" data-haptic="' + k + '">Feel</button>';
+    r.querySelector("button").addEventListener("click", function () { r.classList.remove("is-playing"); void r.offsetWidth; r.classList.add("is-playing"); });
+    rows.appendChild(r);
+  });
+  var statusEl = document.getElementById("status"), on = document.getElementById("on");
+  statusEl.textContent = F && F.haptics.supported ? "This device supports haptics" : "No vibration here — try on a phone";
+  if (F) { on.checked = F.haptics.enabled; on.addEventListener("change", function () { F.haptics.set(on.checked); }); }
+</script>
+
+</body>
+</html>

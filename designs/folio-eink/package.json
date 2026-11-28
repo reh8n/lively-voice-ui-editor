@@ -1,0 +1,46 @@
+{
+  "name": "folio-eink-design-system",
+  "version": "1.0.0",
+  "description": "E-ink design system and digital paper UI kit: minimalist CSS components, design tokens, light and dark themes, page-turn and e-ink refresh animations, and haptic feedback. No dependencies.",
+  "main": "dist/folio.js",
+  "style": "dist/folio.css",
+  "types": "dist/folio.d.ts",
+  "files": [
+    "dist",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "e-ink",
+    "eink",
+    "e-paper",
+    "digital-paper",
+    "design-system",
+    "ui-kit",
+    "css",
+    "css-framework",
+    "design-tokens",
+    "minimalist",
+    "paper-ui",
+    "notebook",
+    "e-reader",
+    "reading-app",
+    "dark-mode",
+    "page-turn",
+    "animation",
+    "haptic-feedback",
+    "vibration-api",
+    "accessibility"
+  ],
+  "author": "Rehan (https://github.com/reh8n)",
+  "license": "MIT",
+  "homepage": "https://github.com/reh8n/folio-eink-design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reh8n/folio-eink-design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/reh8n/folio-eink-design-system/issues"
+  }
+}

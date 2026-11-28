@@ -1,0 +1,62 @@
+/* Retro Design System — generated from tokens.json */
+:root {
+  --surface: #fefcd0;
+  --surface-raised: #ffffff;
+  --surface-sunken: #efe9b8;
+  --ink: #1a1a1a;
+  --ink-muted: #5c5650;
+  --border: #1a1a1a;
+  --plum: #c381b5;
+  --sun: #ffd447;
+  --mint: #7ed6a5;
+  --cherry: #e5484d;
+  --on-accent: #1a1a1a;
+  --focus: #2f6fd6;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-pill: 9999px;
+  --shadow-pixel: 4px 4px 0 0 #1a1a1a;
+  --shadow-bevel: inset -4px -4px 0 0 rgba(0,0,0,0.25);
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* Dark theme: add data-theme="dark" to <html>, or let it follow the OS setting */
+[data-theme="dark"] {
+  --surface: #1e1b24;
+  --surface-raised: #2a2632;
+  --surface-sunken: #15131a;
+  --ink: #fefcd0;
+  --ink-muted: #c9c3a8;
+  --border: #fefcd0;
+  --plum: #d49bc7;
+  --sun: #ffd447;
+  --mint: #7ed6a5;
+  --cherry: #f0676b;
+  --on-accent: #1a1a1a;
+  --focus: #8fc4ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1e1b24;
+    --surface-raised: #2a2632;
+    --surface-sunken: #15131a;
+    --ink: #fefcd0;
+    --ink-muted: #c9c3a8;
+    --border: #fefcd0;
+    --plum: #d49bc7;
+    --sun: #ffd447;
+    --mint: #7ed6a5;
+    --cherry: #f0676b;
+    --on-accent: #1a1a1a;
+    --focus: #8fc4ff;
+  }
+}

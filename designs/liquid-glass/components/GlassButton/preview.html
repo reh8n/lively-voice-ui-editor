@@ -1,0 +1,30 @@
+<!-- @dsCard group="Actions" height=260 subtitle="Press and release: they squash like a drop and bounce back" -->
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "dark");</script>
+<script src="../bundle.js"></script>
+
+<meta charset="utf-8">
+<title>GlassButton — preview</title>
+<style>
+  .stage { height: 260px; display: flex; align-items: center; justify-content: center; }
+  .stage .lg-backdrop__globe { width: 760px; top: 70%; }
+  .row { position: relative; z-index: 1; display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; justify-content: center; padding: var(--space-6); }
+  .plus { font-size: 22px; line-height: 1; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stage lg-backdrop">
+  <div class="lg-backdrop__globe"></div>
+  <div class="row">
+    <button class="lg-button" data-liquid-button="accent">Start tracking</button>
+    <button class="lg-button" data-liquid-button="regular">Next pass</button>
+    <button class="lg-button lg-button--sm" data-liquid-button="regular">Share</button>
+    <button class="lg-button lg-button--icon" data-liquid-button="regular" aria-label="Add location"><span class="plus" aria-hidden="true">+</span></button>
+  </div>
+</div>
+</body>
+</html>

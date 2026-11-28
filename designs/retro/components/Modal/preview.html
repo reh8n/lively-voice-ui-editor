@@ -1,0 +1,20 @@
+<!-- @dsCard group="Website" height=340 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Modal — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var s = React.useState(true), open = s[0], set = s[1];
+    return h('div', { style: { padding: 24 } },
+      h(X.Button, { onClick: function () { set(true); } }, 'Open modal'),
+      h(X.Modal, { open: open, onClose: function () { set(false); }, title: 'Save game?', actions: h(React.Fragment, null, h(X.Button, { variant: 'secondary', onClick: function () { set(false); } }, 'Cancel'), h(X.Button, { onClick: function () { set(false); } }, 'Save')) },
+        'Your progress on level 3 will be saved to this device.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

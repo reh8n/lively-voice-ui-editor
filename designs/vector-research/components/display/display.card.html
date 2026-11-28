@@ -1,0 +1,48 @@
+<!-- @dsCard group="Components" viewport="700x360" name="Data display" subtitle="Metrics, bar chart, table, badges, tags" -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>html,body{margin:0}body{background:var(--surface-page);font-family:var(--font-mono);padding:20px}#root{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}a{color:var(--text-link)}a:hover{color:var(--text-link-hover)}</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script></head>
+<body><div id="root"></div>
+<script type="text/babel">
+const { StatBlock, BarChart, DataTable, Badge, Tag, StatusDot } = window.VectorResearchDesignSystem_332178;
+const rows=[
+ {id:1,name:"Northwind Labs",outcome:"success",roi:"+184%",src:4},
+ {id:2,name:"Halcyon Freight",outcome:"failure",roi:"−92%",src:2},
+ {id:3,name:"Trellis Bio",outcome:"unknown",roi:"—",src:1},
+];
+function Card(){return (<>
+<div style={{display:"grid",gap:20}}>
+  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18}}>
+    <StatBlock label="Model confidence" value="98.4%" meter={98.4} />
+    <StatBlock label="Anomalies flagged" value="3" caption="Requires sensitivity review" />
+  </div>
+  <div className="row">
+    <Badge tone="success">Success</Badge><Badge tone="alert">Failure</Badge>
+    <Badge tone="warn">Processing</Badge><Badge>Captions</Badge><Badge tone="ink">Whisper</Badge>
+    <Badge tone="accent">4 sources</Badge>
+  </div>
+  <div className="row">
+    <Tag active onClick={()=>{}}>Failure</Tag>
+    <Tag onClick={()=>{}}>Success</Tag>
+    <Tag onRemove={()=>{}}>ROI &gt; 20%</Tag>
+    <StatusDot state="ok" label="Online" pulse />
+    <StatusDot state="warn" label="Queued" />
+  </div>
+  <DataTable rows={rows} columns={[
+    {key:"name",label:"Company",strong:true},
+    {key:"outcome",label:"Outcome",render:(r)=><Badge tone={r.outcome==="success"?"success":r.outcome==="failure"?"alert":"neutral"}>{r.outcome}</Badge>},
+    {key:"roi",label:"ROI",align:"right"},
+    {key:"src",label:"Src",align:"right"},
+  ]} onRowClick={()=>{}} />
+</div>
+<BarChart height={240} data={[
+ {label:"Core Engagement",value:85},{label:"Burn Velocity",value:26},{label:"SaaS Expansion",value:52},
+ {label:"CAC Efficiency",value:61},{label:"Product Virality",value:76,tone:"accent"},{label:"LTV Multiplier",value:34},
+]} />
+</>);}
+ReactDOM.createRoot(document.getElementById("root")).render(<Card />);
+</script></body></html>

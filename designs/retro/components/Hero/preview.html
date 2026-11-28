@@ -1,0 +1,23 @@
+<!-- @dsCard group="Website" height=460 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Hero — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var t = useTick(6000);
+    function blk(bg, w, hgt, extra) { return h('div', { style: Object.assign({ width: w, height: hgt, background: bg, boxShadow: '0 0 0 4px var(--border)', margin: 4 }, extra) }); }
+    var art = h('div', { style: { position: 'relative', width: 280, height: 220 } },
+      h('div', { style: { position: 'absolute', left: 0, bottom: 0 } }, blk('var(--plum)', 120, 160)),
+      h('div', { style: { position: 'absolute', left: 136, bottom: 0 } }, blk('var(--mint)', 64, 96)),
+      h('div', { style: { position: 'absolute', left: 216, bottom: 0 } }, blk('var(--surface-sunken)', 56, 56)),
+      h('div', { style: { position: 'absolute', left: 156, top: 24 } }, h(X.Animate, { type: 'bounce' }, blk('var(--sun)', 24, 24, { boxShadow: '0 0 0 4px var(--border), inset -4px -4px 0 0 rgba(0,0,0,.2)' }))));
+    return h(X.Hero, { key: t, eyebrow: 'New: level 2', title: h(React.Fragment, null, 'Build sites that ', h('mark', null, 'feel like games')), subtitle: 'Pixel borders, arcade colours and sprite-timed motion, ready to drop into your next landing page.', actions: h(React.Fragment, null, h(X.Button, { size: 'lg' }, 'Get started'), h(X.Button, { variant: 'secondary', size: 'lg' }, 'See demo')), art: art });
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!-- @dsCard group="Website" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Toast — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var t = useTick(4000);
+    return h('div', { className: 'rt-toast-dock rt-inline', style: { padding: 24 }, key: t },
+      h(X.Toast, { tone: 'mint', onClose: function () {} }, 'Game saved.'),
+      h(X.Toast, { tone: 'sun' }, 'New version available.'),
+      h(X.Toast, { tone: 'cherry', onClose: function () {} }, 'Could not connect. Retrying...'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

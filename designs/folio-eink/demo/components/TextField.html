@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextField — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px">
+  <label class="fo-field"><span class="fo-field__label">Notebook name</span><input class="fo-field__input" placeholder="Untitled notebook"><span class="fo-field__help">Shown on the spine.</span></label>
+  <label class="fo-field"><span class="fo-field__label">Author</span><input class="fo-field__input" value="M. Okafor"><span class="fo-field__help">Printed on the title page.</span></label>
+  <label class="fo-field fo-field--error"><span class="fo-field__label">Page range</span><input class="fo-field__input" value="40–12" aria-invalid="true"><span class="fo-field__help">The first page must come before the last.</span></label>
+</div>
+
+</body>
+</html>

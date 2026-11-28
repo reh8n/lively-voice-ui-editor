@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button — Folio E-Ink Design System</title>
+<link rel="stylesheet" href="../../dist/folio.css">
+<style>html,body{margin:0;background:var(--paper-000)}</style>
+<script>try{var q=new URLSearchParams(location.search).get('theme');if(q)document.documentElement.dataset.theme=q;}catch(e){}</script>
+<script src="../../dist/folio.js"></script>
+</head>
+<body>
+<div class="fo-grain" style="padding:28px 28px 0">
+  <style>
+    .bt-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 0;border-bottom:var(--stroke-hair) solid var(--hairline-300)}
+    .bt-row:first-of-type{padding-top:0}
+    .bt-lab{width:112px;flex:none;font:400 11px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+    .bt-feel{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;margin:0 -28px;padding:14px 28px;background:var(--paper-100);border-top:var(--stroke-hair) solid var(--hairline-300);font:400 11px/16px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-500)}
+    .bt-wave{display:flex;align-items:center;gap:3px;height:20px}
+    .bt-wave i{display:block;height:14px;background:var(--ink-900);border-radius:1px;transform-origin:center;animation:bt-buzz 240ms var(--ease-ink) both}
+    .bt-wave b{display:block;height:2px;background:var(--rule-200)}
+    @keyframes bt-buzz{from{transform:scaleY(.2);opacity:.3}50%{transform:scaleY(1.15)}to{transform:none;opacity:1}}
+  </style>
+
+  <div class="bt-row"><span class="bt-lab">Variants</span>
+    <button class="fo-btn fo-btn--primary">Save to notebook</button>
+    <button class="fo-btn">New page</button>
+    <button class="fo-btn fo-btn--quiet">Cancel</button>
+    <button class="fo-btn fo-btn--danger">Discard draft</button>
+    <button class="fo-btn" disabled>Export</button>
+  </div>
+
+  <div class="bt-row"><span class="bt-lab">Sizes</span>
+    <button class="fo-btn fo-btn--sm">Small</button>
+    <button class="fo-btn">Default</button>
+    <button class="fo-btn fo-btn--lg fo-btn--primary">Start reading</button>
+  </div>
+
+  <div class="bt-row"><span class="bt-lab">With icons</span>
+    <button class="fo-btn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New notebook</button>
+    <button class="fo-btn" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg>Bookmark</button>
+    <button class="fo-btn fo-btn--quiet"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg>Undo</button>
+  </div>
+
+  <div class="bt-row"><span class="bt-lab">Icon only</span>
+    <button class="fo-icon-btn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <button class="fo-icon-btn" aria-label="Bookmark" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button>
+    <button class="fo-icon-btn" aria-label="Share"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v5h14v-5"/></svg></button>
+    <button class="fo-icon-btn fo-icon-btn--outline" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2" style="fill:currentColor;stroke:none"/><circle cx="12" cy="12" r="1.2" style="fill:currentColor;stroke:none"/><circle cx="18" cy="12" r="1.2" style="fill:currentColor;stroke:none"/></svg></button>
+  </div>
+
+  <div class="bt-row"><span class="bt-lab">Toolbar</span>
+    <div class="fo-seg" role="radiogroup" aria-label="Writing tool">
+      <button class="fo-seg__btn" role="radio" aria-checked="true"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Pen</button>
+      <button class="fo-seg__btn" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4.5L16 5l3 3L8.5 18.5zM14 7l3 3"/></svg>Pencil</button>
+      <button class="fo-seg__btn" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M9 15l-3 5h6M9 15l8-8 3 3-8 8z"/></svg>Highlighter</button>
+    </div>
+  </div>
+
+  <div class="bt-row"><span class="bt-lab">States</span>
+    <button class="fo-btn" id="sync"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></svg>Sync now</button>
+    <button class="fo-btn fo-btn--danger" data-hold="1200" id="tear">Hold to tear out page</button>
+  </div>
+
+  <div class="bt-feel" aria-live="polite"><span id="feelName">Haptic · tap a button</span><span class="bt-wave" id="wave"><b style="width:120px"></b></span><span id="feelNote" style="margin-left:auto"></span></div>
+</div>
+<script>
+  var wave = document.getElementById("wave"), nameEl = document.getElementById("feelName"), note = document.getElementById("feelNote");
+  note.textContent = window.Folio && Folio.haptics.supported ? "This device can feel it" : "Shown here; felt on phones";
+  document.addEventListener("folio:haptic", function (e) {
+    var p = e.detail.pattern;
+    nameEl.textContent = "Haptic · " + e.detail.name + " · " + p.join(" ") + " ms";
+    wave.innerHTML = p.map(function (ms, i) { return i % 2 ? '<b style="width:' + Math.max(4, ms / 2) + 'px"></b>' : '<i style="width:' + Math.max(3, ms / 2) + 'px;animation-delay:' + i * 40 + 'ms"></i>'; }).join("");
+  });
+  var sync = document.getElementById("sync"), syncHTML = sync.innerHTML;
+  sync.addEventListener("click", function () {
+    if (sync.getAttribute("aria-busy") === "true") return;
+    sync.setAttribute("aria-busy", "true");
+    sync.innerHTML = '<svg class="fo-scribble" viewBox="0 0 64 20"><path pathLength="1" d="M2 14c6-10 10 4 16-4s8 6 14-2 10 6 16-2 8 4 14-2"/></svg>Syncing…';
+    setTimeout(function () { sync.removeAttribute("aria-busy"); sync.innerHTML = syncHTML; window.Folio && Folio.haptic("confirm"); }, 1800);
+  });
+  var tear = document.getElementById("tear");
+  tear.addEventListener("folio:held", function () {
+    tear.textContent = "Page torn out";
+    setTimeout(function () { tear.classList.remove("is-held"); tear.textContent = "Hold to tear out page"; }, 1800);
+  });
+</script>
+
+</body>
+</html>

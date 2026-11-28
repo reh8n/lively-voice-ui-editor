@@ -1,0 +1,31 @@
+<!-- @dsCard group="Motion" height=360 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Animate — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  // replays one-shot animations every few seconds so the preview keeps moving
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    var t = useTick(3200);
+    var coin = { display: 'block', width: 24, height: 24, background: 'var(--sun)', boxShadow: '0 -4px 0 0 var(--border), 0 4px 0 0 var(--border), -4px 0 0 0 var(--border), 4px 0 0 0 var(--border), inset -4px -4px 0 0 rgba(0,0,0,.2)', margin: 4 };
+    function tile(name, child) {
+      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'flex-start', minHeight: 120 } },
+        h('span', { className: 'rt-label', style: { color: 'var(--ink-muted)' } }, name), child);
+    }
+    return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, padding: 24 } },
+      tile('pop', h(X.Animate, { type: 'pop', replayKey: t }, h(X.Badge, { tone: 'mint' }, '1UP'))),
+      tile('drop', h(X.Animate, { type: 'drop', replayKey: t }, h(X.Badge, { tone: 'plum' }, '+50 XP'))),
+      tile('wipe', h(X.Animate, { type: 'wipe', replayKey: t }, h(X.Card, { title: 'Level 2' }, 'Unlocked.'))),
+      tile('shake', h(X.Animate, { type: 'shake', replayKey: t }, h(X.Button, { variant: 'danger', size: 'sm' }, 'Wrong'))),
+      tile('flash', h(X.Animate, { type: 'flash', replayKey: t }, h(X.Badge, { tone: 'cherry' }, 'Hit!'))),
+      tile('bounce', h(X.Animate, { type: 'bounce' }, h('span', { style: coin }))),
+      tile('float', h(X.Animate, { type: 'float' }, h(X.Badge, { tone: 'sun' }, 'Bonus'))),
+      tile('blink', h(X.Animate, { type: 'blink', loop: true }, h('span', { className: 'rt-label' }, 'Press start'))));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

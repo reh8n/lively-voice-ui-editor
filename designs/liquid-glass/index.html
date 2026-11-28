@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass — components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  body { margin: 0; padding: var(--space-8); background: var(--space-ground); color: var(--ink); font-family: var(--font-sans); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-width: 1000px; margin: 0 auto var(--space-8); }
+  .top h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; }
+  .top p { margin: var(--space-1) 0 0; color: var(--ink-muted); font-size: 15px; line-height: 22px; }
+  .toggle { appearance: none; border: 1px solid var(--glass-rim-soft); background: var(--glass-tint); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; height: 36px; padding: 0 16px; border-radius: var(--radius-pill); cursor: pointer; }
+  .toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .card { max-width: 1000px; margin: 0 auto var(--space-8); }
+  .card header { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+  .card h2 { margin: 0; font-size: 19px; line-height: 26px; font-weight: 600; }
+  .card p { margin: 0; flex: 1; color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+  .card a { color: var(--ocean); font-size: 13px; font-weight: 500; }
+  iframe { display: block; width: 100%; border: 0; border-radius: var(--radius-lg); background: var(--space-ground); box-shadow: 0 0 0 1px var(--glass-rim-soft); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>Liquid Glass</h1>
+      <p>Open in Chrome or Edge for full refraction; Safari and Firefox show the frosted fallback.</p>
+    </div>
+    <button class="toggle" id="toggle" type="button" aria-pressed="false">Light theme</button>
+  </div>
+  <section class="card">
+    <header><h2>Liquid Glass</h2></header>
+    <iframe src="components/Cover/preview.html" data-src="components/Cover/preview.html" style="height:320px" title="Cover preview" loading="lazy"></iframe>
+  </section>
+  <section class="card">
+    <header><h2>GlassCard</h2><p>Drag the card across the globe</p><a href="components/GlassCard/README.md">Guidelines</a></header>
+    <iframe src="components/GlassCard/preview.html" data-src="components/GlassCard/preview.html" style="height:560px" title="GlassCard preview" loading="lazy"></iframe>
+  </section>
+  <section class="card">
+    <header><h2>GlassBox</h2><p>One piece of glass: drag boxes together to merge, pull apart to neck and split, resize from the corner</p><a href="components/GlassBox/README.md">Guidelines</a></header>
+    <iframe src="components/GlassBox/preview.html" data-src="components/GlassBox/preview.html" style="height:600px" title="GlassBox preview" loading="lazy"></iframe>
+  </section>
+  <section class="card">
+    <header><h2>LiquidToolbar</h2><p>Drag a button up out of the bar: it necks off into its own droplet. Drop it near the bar to flow back in.</p><a href="components/LiquidToolbar/README.md">Guidelines</a></header>
+    <iframe src="components/LiquidToolbar/preview.html" data-src="components/LiquidToolbar/preview.html" style="height:420px" title="LiquidToolbar preview" loading="lazy"></iframe>
+  </section>
+  <section class="card">
+    <header><h2>GlassButton</h2><p>Press and release: they squash like a drop and bounce back</p><a href="components/GlassButton/README.md">Guidelines</a></header>
+    <iframe src="components/GlassButton/preview.html" data-src="components/GlassButton/preview.html" style="height:260px" title="GlassButton preview" loading="lazy"></iframe>
+  </section>
+  <section class="card">
+    <header><h2>GlassSlider</h2><p>Drag fast, or past either end: the droplet stretches and bounces</p><a href="components/GlassSlider/README.md">Guidelines</a></header>
+    <iframe src="components/GlassSlider/preview.html" data-src="components/GlassSlider/preview.html" style="height:300px" title="GlassSlider preview" loading="lazy"></iframe>
+  </section>
+<script>
+  var t = document.getElementById('toggle'), theme = 'dark';
+  t.addEventListener('click', function () {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    t.textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
+    t.setAttribute('aria-pressed', theme === 'light');
+    document.querySelectorAll('iframe').forEach(function (f) { f.src = f.getAttribute('data-src') + '?theme=' + theme; });
+  });
+</script>
+</body>
+</html>

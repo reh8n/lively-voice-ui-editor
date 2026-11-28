@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "lively-demo", "runtimeExecutable": "node", "runtimeArgs": ["server.js", "demo"], "port": 4400 },
+    { "name": "lively-effects", "runtimeExecutable": "node", "runtimeArgs": ["server.js", "library", "--port", "4410"], "port": 4410 }
+  ]
+}

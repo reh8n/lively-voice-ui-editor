@@ -1,0 +1,69 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../bundle.css">
+<script>document.documentElement.setAttribute("data-theme", new URLSearchParams(location.search).get("theme") || "dark");</script>
+<script src="../bundle.js"></script>
+
+<meta charset="utf-8">
+<title>Liquid Glass</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--space-ground); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:320px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:320px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:320px; }
+  .ocean { fill:var(--ocean); }
+  .land { fill:var(--land); }
+  .sand { fill:var(--sand); }
+  .deep { fill:var(--ink); }
+  .cut { fill:var(--space-ground); }
+  .r-lg { rx:var(--radius-lg); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:104px; line-height:.95; font-weight:600; letter-spacing:-.035em; color:var(--ink); }
+  .tag { margin:var(--space-4) 0 0 4px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 320" width="480" height="320">
+<!--
+  blocks      ocean 160x256 slab bled off the top (the planet's identity colour, largest) · ink 296x192 bleeding off the right (the deep pane) · land 96x56 pill · sand 56 disc — about a third of 960x320
+  arrangement one tall ocean slab with satellites; land pill and sand disc ride above the ink pane; space-4 gutters
+  pattern     lenses, from "a thick, curved pane that bends the world": 15 discs cut into the ink pane at a 48px pitch (space-8 + space-4), swelling toward the left as if magnified; three ocean discs trail below the slab
+  scales      gutters space-4; pitch space-8 + space-4; pane and slab corners radius-lg; pill and discs radius-pill (half the short side)
+-->
+<rect class="ocean r-lg" x="16" y="-32" width="160" height="256" rx="32"/>
+<rect class="land" x="192" y="24" width="96" height="56" rx="28"/>
+<circle class="sand" cx="332" cy="52" r="28"/>
+<rect class="deep r-lg" x="192" y="96" width="304" height="192" rx="32"/>
+<circle class="cut" cx="240" cy="136" r="16"/>
+<circle class="cut" cx="288" cy="136" r="13.5"/>
+<circle class="cut" cx="336" cy="136" r="11"/>
+<circle class="cut" cx="384" cy="136" r="8.5"/>
+<circle class="cut" cx="432" cy="136" r="6"/>
+<circle class="cut" cx="240" cy="184" r="17"/>
+<circle class="cut" cx="288" cy="184" r="14.5"/>
+<circle class="cut" cx="336" cy="184" r="12"/>
+<circle class="cut" cx="384" cy="184" r="9.5"/>
+<circle class="cut" cx="432" cy="184" r="7"/>
+<circle class="cut" cx="240" cy="232" r="18"/>
+<circle class="cut" cx="288" cy="232" r="15.5"/>
+<circle class="cut" cx="336" cy="232" r="13"/>
+<circle class="cut" cx="384" cy="232" r="10.5"/>
+<circle class="cut" cx="432" cy="232" r="8"/>
+<circle class="ocean" cx="56" cy="264" r="12"/>
+<circle class="ocean" cx="96" cy="264" r="8"/>
+<circle class="ocean" cx="128" cy="264" r="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Liquid<br>Glass</h1>
+<p class="tag">A thick, curved pane that bends the world behind it.</p>
+</div>
+</div>
+</body>
+</html>

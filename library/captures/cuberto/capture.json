@@ -1,0 +1,1012 @@
+{
+  "url": "https://cuberto.com",
+  "capturedAt": "2026-11-03T05:43:43.734Z",
+  "viewport": {
+    "W": 1440,
+    "H": 900
+  },
+  "frames": [
+    "intro-0ms.png",
+    "intro-400ms.png",
+    "intro-1000ms.png",
+    "intro-2000ms.png",
+    "intro-3500ms.png",
+    "scroll-00.png",
+    "scroll-01.png",
+    "scroll-01-300ms.png",
+    "scroll-01-700ms.png",
+    "scroll-02.png",
+    "scroll-03.png",
+    "scroll-04.png",
+    "scroll-05.png",
+    "scroll-06.png",
+    "scroll-07.png",
+    "scroll-08.png",
+    "scroll-09.png",
+    "scroll-10.png",
+    "scroll-11.png",
+    "scroll-12.png",
+    "scroll-13.png",
+    "scroll-14.png",
+    "scroll-15.png",
+    "scroll-16.png",
+    "scroll-17.png",
+    "scroll-18.png",
+    "scroll-19.png"
+  ],
+  "hovers": [
+    {
+      "x": 108,
+      "y": 11929.203125,
+      "w": 104.390625,
+      "h": 21.59375,
+      "moving": true,
+      "text": "Digital Design & Development Agency",
+      "shots": [
+        "hover-00-before.png",
+        "hover-00-after.png"
+      ],
+      "after": {
+        "transform": "none",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "color 0.4s ease"
+      }
+    },
+    {
+      "x": 1204.921875,
+      "y": 11913.90625,
+      "w": 127.078125,
+      "h": 52.1875,
+      "moving": true,
+      "text": "Contacts",
+      "shots": [
+        "hover-01-before.png",
+        "hover-01-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgb(0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "transform, color, background 0.3s, 0.4s, 0.4s ease, ease, ease"
+      }
+    },
+    {
+      "x": 589.40625,
+      "y": 7756.9375,
+      "w": 261.1875,
+      "h": 79.1875,
+      "moving": true,
+      "text": "View all projects",
+      "shots": [
+        "hover-02-before.png",
+        "hover-02-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1.02265, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1)"
+      }
+    },
+    {
+      "x": 1032.25,
+      "y": 10319.8125,
+      "w": 191.75,
+      "h": 79.1875,
+      "moving": true,
+      "text": "Visit blog",
+      "shots": [
+        "hover-03-before.png",
+        "hover-03-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1.02266, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1)"
+      }
+    },
+    {
+      "x": 643.765625,
+      "y": 12518.828125,
+      "w": 152.453125,
+      "h": 52.1875,
+      "moving": true,
+      "text": "Get in touch",
+      "shots": [
+        "hover-04-before.png",
+        "hover-04-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1.02266, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(0, 0, 0)",
+        "transition": "transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1)"
+      }
+    },
+    {
+      "x": 108,
+      "y": 12826.09375,
+      "w": 217.03125,
+      "h": 46.78125,
+      "moving": true,
+      "text": "info@cuberto.com",
+      "shots": [
+        "hover-05-before.png",
+        "hover-05-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1.02266, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1)"
+      }
+    },
+    {
+      "x": 419.28125,
+      "y": 12826.09375,
+      "w": 201.9375,
+      "h": 46.78125,
+      "moving": true,
+      "text": "+1 301 549 9309",
+      "shots": [
+        "hover-06-before.png",
+        "hover-06-after.png"
+      ],
+      "after": {
+        "transform": "matrix(1.02266, 0, 0, 1, 0, 0)",
+        "boxShadow": "none",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "transition": "transform 0.6s cubic-bezier(0.34, 5.56, 0.64, 1)"
+      }
+    }
+  ],
+  "title": "Cuberto | Digital Design & Development Agency",
+  "height": 13191,
+  "animations": [],
+  "keyframes": [
+    "@keyframes astroFadeInOut { \n  0% { opacity: 1; }\n  100% { opacity: 0; }\n}",
+    "@keyframes astroFadeIn { \n  0% { opacity: 0; mix-blend-mode: plus-lighter; }\n  100% { opacity: 1; mix-blend-mode: plus-lighter; }\n}",
+    "@keyframes astroFadeOut { \n  0% { opacity: 1; mix-blend-mode: plus-lighter; }\n  100% { opacity: 0; mix-blend-mode: plus-lighter; }\n}",
+    "@keyframes astroSlideFromRight { \n  0% { transform: translate(100%); }\n}",
+    "@keyframes astroSlideFromLeft { \n  0% { transform: translate(-100%); }\n}",
+    "@keyframes astroSlideToRight { \n  100% { transform: translate(100%); }\n}",
+    "@keyframes astroSlideToLeft { \n  100% { transform: translate(-100%); }\n}",
+    "@keyframes cb-fx-blink { \n  0%, 100% { opacity: 0; }\n  50% { opacity: 1; }\n}",
+    "@keyframes cb-fx-rotating-360 { \n  0% { transform: rotate(0deg); }\n  100% { transform: rotate(360deg); }\n}",
+    "@keyframes cb-btn_menu-open-top { \n  0% { clip-path: inset(0%); top: calc(50% - 1px - 0.3rem); transform: rotate(0deg); }\n  30% { clip-path: inset(0% 100% 0% 0%); top: calc(50% - 1px - 0.3rem); transform: rotate(0deg); }\n  30.01% { clip-path: inset(0% 100% 0% 0%); top: calc(50% - 1px); transform: rotate(45deg); }\n  80%, 100% { clip-path: inset(0%); top: calc(50% - 1px); transform: rotate(45deg); }\n}",
+    "@keyframes cb-btn_menu-open-bottom { \n  0% { clip-path: inset(0%); top: calc(50% - 1px + 0.3rem); transform: rotate(0deg); }\n  50% { clip-path: inset(0% 0% 0% 100%); top: calc(50% - 1px + 0.3rem); transform: rotate(0deg); }\n  50.1%, 55% { clip-path: inset(0% 0% 0% 100%); top: calc(50% - 1px); transform: rotate(-45deg); }\n  100% { clip-path: inset(0%); top: calc(50% - 1px); transform: rotate(-45deg); }\n}",
+    "@keyframes summary-icon-stroka { \n  0% { stroke-dashoffset: 0; stroke-dasharray: 148, 10; }\n  50% { stroke-dasharray: 135, 30; }\n  100% { stroke-dashoffset: 157px; stroke-dasharray: 148, 10; }\n}"
+  ],
+  "transitions": [
+    {
+      "target": "div.box",
+      "property": "transform, opacity",
+      "duration": "0.35s, 0.2s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "div.text",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.3s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "div.fill",
+      "property": "transform, visibility",
+      "duration": "0.3s, 0s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "div.strip",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "a.logo",
+      "property": "color",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "nav.navs",
+      "property": "color",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "a.CtaButton.-size-md.-fill",
+      "property": "transform, color, background",
+      "duration": "0.3s, 0.4s, 0.4s",
+      "easing": "ease, ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "top, transform",
+      "duration": "0.2s, 0.3s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "top, transform",
+      "duration": "0.2s, 0.3s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "#modal-showreel",
+      "property": "opacity, clip-path, display",
+      "duration": "0.4s, 0.4s, 0.4s",
+      "easing": "ease, ease, ease"
+    },
+    {
+      "target": "div.item__content",
+      "property": "all",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.item__img",
+      "property": "opacity",
+      "duration": "0.6s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.preview",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview.-sm",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview.-sm",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview.-sm",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview.-sm",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview.-sm",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-image",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.preview__media.-video",
+      "property": "opacity, transform",
+      "duration": "0.4s, 0.6s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "video",
+      "property": "transform",
+      "duration": "1.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "a.CtaButton.-inverse",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "div.testimonial",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.testimonial",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.testimonial",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.testimonial",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.testimonial",
+      "property": "transform",
+      "duration": "1s",
+      "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+    },
+    {
+      "target": "div.thumbnail",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.thumbnail",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "div.thumbnail",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "img",
+      "property": "transform",
+      "duration": "0.4s",
+      "easing": "ease"
+    },
+    {
+      "target": "a.CtaButton.-inverse",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "span.item__arr",
+      "property": "transform",
+      "duration": "0.5s",
+      "easing": "ease"
+    },
+    {
+      "target": "a.CtaButton.-size-md.-fill",
+      "property": "transform, color, background",
+      "duration": "0.3s, 0.4s, 0.4s",
+      "easing": "ease, ease, ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "a.CtaButton.-size-sm.-inverse",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "a.CtaButton.-size-sm.-inverse",
+      "property": "transform",
+      "duration": "0.3s",
+      "easing": "ease"
+    },
+    {
+      "target": "span",
+      "property": "transform, border-radius",
+      "duration": "0.5s, 0.5s",
+      "easing": "cubic-bezier(0.4, 0, 0, 1), cubic-bezier(0.4, 0, 0, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span",
+      "property": "transform",
+      "duration": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    },
+    {
+      "target": "span.icon",
+      "property": "opacity, transform",
+      "duration": "0.2s, 0.4s",
+      "easing": "ease, ease"
+    }
+  ],
+  "libraries": {
+    "gsap": false,
+    "scrollTrigger": false,
+    "lenis": true,
+    "three": false,
+    "lottie": false,
+    "framerMotion": false,
+    "webgl": 0,
+    "video": 12
+  },
+  "scripts": [
+    "https://scripts.clarity.ms/0.8.75/clarity.js",
+    "https://www.clarity.ms/tag/xlx4fsd3r6?ref=gtm",
+    "https://www.googletagmanager.com/gtag/js?id=G-Q2LB79S2GD&cx=c&gtm=4e6b20h2",
+    "https://www.googletagmanager.com/gtm.js?id=GTM-T9VW8G26",
+    "https://cuberto.com/_astro/ClientRouter.astro_astro_type_script_index_0_lang.6os6CUTP.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.CqtjrkGh.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/page.BvzWiSnC.js",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.CW8OEsnx.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.B2DOFWPC.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.B2sJen6M.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.CUeB0S19.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.XzcFPccV.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/ShowreelModal.astro_astro_type_script_index_0_lang.B1KT2MH_.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.CHWeNzN6.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.D3dz7I0X.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.BDLoWLSu.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.DUafXxYS.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.w0O5qppz.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.D09N7-0_.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.DHNwXhyW.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.kL_H5pmt.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/RoundButton.astro_astro_type_script_index_0_lang.8lbYnMzt.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP",
+    "https://cuberto.com/_astro/index.astro_astro_type_script_index_0_lang.CcCig6ZX.js?dpl=dpl_9QJjpNzTFmS7yqLWqVJudUB2bNRP"
+  ]
+}

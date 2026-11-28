@@ -1,0 +1,19 @@
+<!-- @dsCard group="Website" height=460 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Section — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    return h(X.Section, { eyebrow: 'Why it works', title: 'Everything you need to ship', intro: 'Drop these blocks into any page. They read the tokens, so dark mode comes free.', tone: 'sunken' },
+      h(X.FeatureCard, { icon: 'A', title: 'Pixel borders' }, 'Notched 4px frames on every card, button and field.'),
+      h(X.FeatureCard, { icon: 'B', title: 'Sprite motion', tone: 'sun' }, 'Frame-stepped animations that stay snappy.'),
+      h(X.FeatureCard, { icon: 'C', title: 'Two themes', tone: 'mint' }, 'Cream by day, deep plum-black by night.'));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

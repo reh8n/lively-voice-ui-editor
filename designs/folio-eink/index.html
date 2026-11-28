@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio — E-Ink Design System &amp; Digital Paper UI Kit (CSS, no dependencies)</title>
+<meta name="description" content="Folio is an open-source e-ink design system and digital paper UI kit: minimalist paper-textured CSS components, design tokens, light and dark themes, page-turn and e-ink refresh animations, and haptic feedback. No framework required.">
+<meta name="keywords" content="e-ink design system, digital paper UI, paper UI kit, minimalist CSS components, design tokens, reading app UI, notebook UI, e-reader interface, haptic feedback web, page turn animation">
+<meta property="og:title" content="Folio — E-Ink Design System &amp; Digital Paper UI Kit">
+<meta property="og:description" content="Calm, paper-textured CSS components with page turns, e-ink refresh effects and haptics.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/folio-cover.png">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="stylesheet" href="dist/folio.css">
+<script src="dist/folio.js"></script>
+<style>
+  body { margin: 0; }
+  a.fo-btn { text-decoration: none; }
+  a.fo-btn--quiet { text-decoration: underline; text-decoration-color: var(--hairline-300); }
+  .g-wrap { max-width: 1040px; margin: 0 auto; padding: var(--space-12) var(--space-6) var(--space-18); }
+  .g-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-6); }
+  .g-cover { width: 100%; height: auto; aspect-ratio: 960 / 288; border: var(--stroke-hair) solid var(--hairline-300); display: block; background: var(--paper-000); }
+  .g-lede { max-width: 64ch; color: var(--ink-700); margin: var(--space-6) 0 var(--space-4); }
+  .g-links { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .g-sec { margin-top: var(--space-12); padding-top: var(--space-6); border-top: var(--stroke-hair) solid var(--hairline-300); }
+  .g-sec__title { color: var(--ink-500); margin: 0 0 var(--space-4); }
+  .g-card { margin-bottom: var(--space-8); }
+  .g-card__head { display: flex; justify-content: space-between; align-items: baseline; }
+  .g-card__head h3 { margin: 0; font: 500 24px/30px var(--font-serif); }
+  .g-card__sub { margin: var(--space-1) 0 var(--space-3); color: var(--ink-500); font: 400 13px/18px var(--font-sans); }
+  .g-frame { width: 100%; border: var(--stroke-hair) solid var(--hairline-300); background: var(--paper-000); display: block; }
+  .g-foot { margin-top: var(--space-12); color: var(--ink-500); }
+</style>
+</head>
+<body class="fo-grain">
+  <main class="g-wrap">
+    <div class="g-top">
+      <span class="fo-text-folio" style="color:var(--ink-500)">Folio · E-Ink Design System · v1.0.0</span>
+      <div class="fo-seg" role="radiogroup" aria-label="Theme">
+        <button class="fo-seg__btn" role="radio" aria-checked="true" data-theme-set="paper">Paper</button>
+        <button class="fo-seg__btn" role="radio" aria-checked="false" data-theme-set="night">Night ink</button>
+      </div>
+    </div>
+    <img class="g-cover" src="assets/folio-cover.png" alt="Folio e-ink design system cover: the word Folio in a serif beside ink, graphite and sepia paper blocks crossed by ruled lines">
+    <h1 class="fo-text-title" style="margin:var(--space-8) 0 0">Folio — an e-ink design system for calm, paper-like interfaces</h1>
+    <p class="g-lede fo-text-reading">Minimalist CSS components, design tokens, page-turn and e-ink refresh animations, and haptic feedback, for reading apps, note-taking tools and anything that should feel like writing on electronic paper. Every demo below is live: tap, type and turn pages.</p>
+    <div class="g-links">
+      <a class="fo-btn fo-btn--primary" href="https://github.com/reh8n/folio-eink-design-system">View on GitHub</a>
+      <a class="fo-btn" href="docs/BRAND.md">Brand book</a>
+      <a class="fo-btn" href="https://github.com/reh8n/folio-eink-design-system/releases/latest">Download zip</a>
+    </div>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Reading</h2>
+      <article class="g-card" id="reader">
+        <header class="g-card__head"><h3>Reader</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Reader.md">Guidelines</a></header>
+        <p class="g-card__sub">Two-page spread — click the right page to turn it</p>
+        <iframe class="g-frame" title="Reader — live demo" loading="lazy" data-src="demo/components/Reader.html" style="height:420px"></iframe>
+      </article>
+      <article class="g-card" id="readingprogress">
+        <header class="g-card__head"><h3>ReadingProgress</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/ReadingProgress.md">Guidelines</a></header>
+        <p class="g-card__sub">Hairline progress with chapter ticks — drag to move</p>
+        <iframe class="g-frame" title="ReadingProgress — live demo" loading="lazy" data-src="demo/components/ReadingProgress.html" style="height:140px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Actions</h2>
+      <article class="g-card" id="button">
+        <header class="g-card__head"><h3>Button</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Button.md">Guidelines</a></header>
+        <p class="g-card__sub">Every button, with the e-ink tap flash and haptics — tap anything; the strip shows what a phone would feel</p>
+        <iframe class="g-frame" title="Button — live demo" loading="lazy" data-src="demo/components/Button.html" style="height:560px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Surfaces</h2>
+      <article class="g-card" id="card">
+        <header class="g-card__head"><h3>Card</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Card.md">Guidelines</a></header>
+        <p class="g-card__sub">Paper card with folio, title and foot; turn the page to see the e-ink refresh</p>
+        <iframe class="g-frame" title="Card — live demo" loading="lazy" data-src="demo/components/Card.html" style="height:300px"></iframe>
+      </article>
+      <article class="g-card" id="dialog">
+        <header class="g-card__head"><h3>Dialog</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Dialog.md">Guidelines</a></header>
+        <p class="g-card__sub">A sheet laid on the page; Open to replay</p>
+        <iframe class="g-frame" title="Dialog — live demo" loading="lazy" data-src="demo/components/Dialog.html" style="height:320px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Inputs</h2>
+      <article class="g-card" id="checkbox">
+        <header class="g-card__head"><h3>Checkbox</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Checkbox.md">Guidelines</a></header>
+        <p class="g-card__sub">Checklist items; checked items are struck through</p>
+        <iframe class="g-frame" title="Checkbox — live demo" loading="lazy" data-src="demo/components/Checkbox.html" style="height:150px"></iframe>
+      </article>
+      <article class="g-card" id="ruledarea">
+        <header class="g-card__head"><h3>RuledArea</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/RuledArea.md">Guidelines</a></header>
+        <p class="g-card__sub">Ruled writing area with margin line</p>
+        <iframe class="g-frame" title="RuledArea — live demo" loading="lazy" data-src="demo/components/RuledArea.html" style="height:260px"></iframe>
+      </article>
+      <article class="g-card" id="searchfield">
+        <header class="g-card__head"><h3>SearchField</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/SearchField.md">Guidelines</a></header>
+        <p class="g-card__sub">Search across notebooks; results ink in as you type</p>
+        <iframe class="g-frame" title="SearchField — live demo" loading="lazy" data-src="demo/components/SearchField.html" style="height:300px"></iframe>
+      </article>
+      <article class="g-card" id="textfield">
+        <header class="g-card__head"><h3>TextField</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/TextField.md">Guidelines</a></header>
+        <p class="g-card__sub">Underline field: default, filled, error</p>
+        <iframe class="g-frame" title="TextField — live demo" loading="lazy" data-src="demo/components/TextField.html" style="height:200px"></iframe>
+      </article>
+      <article class="g-card" id="toggle">
+        <header class="g-card__head"><h3>Toggle</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Toggle.md">Guidelines</a></header>
+        <p class="g-card__sub">A small switch that clicks into place</p>
+        <iframe class="g-frame" title="Toggle — live demo" loading="lazy" data-src="demo/components/Toggle.html" style="height:150px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Navigation</h2>
+      <article class="g-card" id="sideindex">
+        <header class="g-card__head"><h3>SideIndex</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/SideIndex.md">Guidelines</a></header>
+        <p class="g-card__sub">Table of contents in the margin</p>
+        <iframe class="g-frame" title="SideIndex — live demo" loading="lazy" data-src="demo/components/SideIndex.html" style="height:300px"></iframe>
+      </article>
+      <article class="g-card" id="tabs">
+        <header class="g-card__head"><h3>Tabs</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Tabs.md">Guidelines</a></header>
+        <p class="g-card__sub">Underline tabs with a soft ink reveal</p>
+        <iframe class="g-frame" title="Tabs — live demo" loading="lazy" data-src="demo/components/Tabs.html" style="height:170px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Marks</h2>
+      <article class="g-card" id="annotation">
+        <header class="g-card__head"><h3>Annotation</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Annotation.md">Guidelines</a></header>
+        <p class="g-card__sub">Margin note, highlight and wavy underline</p>
+        <iframe class="g-frame" title="Annotation — live demo" loading="lazy" data-src="demo/components/Annotation.html" style="height:200px"></iframe>
+      </article>
+      <article class="g-card" id="tag">
+        <header class="g-card__head"><h3>Tag</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Tag.md">Guidelines</a></header>
+        <p class="g-card__sub">Outline, filled, ink</p>
+        <iframe class="g-frame" title="Tag — live demo" loading="lazy" data-src="demo/components/Tag.html" style="height:96px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Feedback</h2>
+      <article class="g-card" id="scribble">
+        <header class="g-card__head"><h3>Scribble</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Scribble.md">Guidelines</a></header>
+        <p class="g-card__sub">Loading, drawn as a pencil line</p>
+        <iframe class="g-frame" title="Scribble — live demo" loading="lazy" data-src="demo/components/Scribble.html" style="height:120px"></iframe>
+      </article>
+      <article class="g-card" id="slip">
+        <header class="g-card__head"><h3>Slip</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Slip.md">Guidelines</a></header>
+        <p class="g-card__sub">A paper slip confirming an action — Show to replay</p>
+        <iframe class="g-frame" title="Slip — live demo" loading="lazy" data-src="demo/components/Slip.html" style="height:160px"></iframe>
+      </article>
+    </section>
+    <section class="g-sec">
+      <h2 class="fo-text-folio g-sec__title">Motion</h2>
+      <article class="g-card" id="haptics">
+        <header class="g-card__head"><h3>Haptics</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Haptics.md">Guidelines</a></header>
+        <p class="g-card__sub">The seven haptic patterns — press Feel on a phone; on a computer the wave shows the rhythm</p>
+        <iframe class="g-frame" title="Haptics — live demo" loading="lazy" data-src="demo/components/Haptics.html" style="height:520px"></iframe>
+      </article>
+      <article class="g-card" id="motion">
+        <header class="g-card__head"><h3>Motion</h3><a class="fo-btn fo-btn--quiet fo-btn--sm" href="docs/components/Motion.md">Guidelines</a></header>
+        <p class="g-card__sub">Every Folio motion in one place — press Replay on any tile</p>
+        <iframe class="g-frame" title="Motion — live demo" loading="lazy" data-src="demo/components/Motion.html" style="height:720px"></iframe>
+      </article>
+    </section>
+    <p class="g-foot fo-text-caption">Folio is MIT licensed. Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono and Caveat via Google Fonts.</p>
+  </main>
+<script>
+  var theme = "paper";
+  function frameSrc(f) { return f.getAttribute("data-src") + "?theme=" + theme; }
+  function load() { document.querySelectorAll("iframe[data-src]").forEach(function (f) { f.src = frameSrc(f); }); }
+  document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      theme = b.getAttribute("data-theme-set");
+      document.documentElement.dataset.theme = theme;
+      load();
+    });
+  });
+  load();
+</script>
+</body>
+</html>

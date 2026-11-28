@@ -1,0 +1,17 @@
+<!-- @dsCard group="Website" height=320 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Footer — preview</title></head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var X = window.Retro, h = React.createElement;
+  function useTick(ms) { var s = React.useState(0); React.useEffect(function () { var t = setInterval(function () { s[1](function (n) { return n + 1; }); }, ms); return function () { clearInterval(t); }; }, []); return s[0]; }
+  function Demo() {
+    return h('div', { style: { paddingTop: 8 } }, h(X.Footer, { brand: 'Pixelpal', note: 'Pixel-perfect components for playful websites.', legal: '© 2026 Pixelpal', extra: h('a', { className: 'rt-link', href: '#' }, 'Back to top'),
+      columns: [ { title: 'Product', links: [{ label: 'Features' }, { label: 'Pricing' }, { label: 'Changelog' }] }, { title: 'Learn', links: [{ label: 'Docs' }, { label: 'Tutorials' }, { label: 'Blog' }] }, { title: 'Company', links: [{ label: 'About' }, { label: 'Contact' }] } ] }));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>
