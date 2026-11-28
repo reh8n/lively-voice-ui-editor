@@ -167,6 +167,24 @@
       ]
     },
     {
+      "name": "click-momentum",
+      "file": "click-momentum.js",
+      "label": "Click momentum",
+      "category": "cursor",
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "example": "let me knock these objects around",
+      "phrases": "\\b(click momentum|(?:object|shape|item|card)s? (?:with|have|has|get) (?:their own )?(?:momentum|physics)|(?:knock|bump|push|bat|fling|throw) (?:the |these |those |them |it )?(?:\\w+ )?(?:around|about)|physics (?:box|playground|objects?|shapes?)|(?:give|add) (?:them |these |it )?(?:momentum|physics)|bouncing objects?)\\b",
+      "settings": {
+        "--lv-mom-friction": "0.6",
+        "--lv-mom-kick": "1"
+      },
+      "source": "reel: \"Object-click momentum\" (described in chat, no capture)",
+      "credits": []
+    },
+    {
       "name": "clip-skew-frame",
       "file": "clip-skew-frame.js",
       "label": "Clip-skew frame",
@@ -519,6 +537,24 @@
       "credits": []
     },
     {
+      "name": "genie-scroll",
+      "file": "genie-scroll.js",
+      "label": "Genie scroll",
+      "category": "scroll",
+      "vibe": [
+        "playful",
+        "bold"
+      ],
+      "example": "add a genie pinch when I scroll",
+      "phrases": "\\b(genie(?: effect| scroll\\w*| pinch\\w*)?|(?:cards?|items?|tiles?|it|them) (?:pinch|squeeze|suck)\\w* (?:in )?(?:like a genie|when|as|while) ?(?:i |you )?(?:scroll\\w*)?|pinch(?:es|ing)? (?:on|when|as|while) (?:i |you )?scroll\\w*|mac(?:os)? minimi[sz]e (?:effect|animation))\\b",
+      "settings": {
+        "--lv-genie-pinch": "0.42",
+        "--lv-genie-auto": "0"
+      },
+      "source": "reel: \"Genie scroll\" (described in chat, no capture)",
+      "credits": []
+    },
+    {
       "name": "glow-sheen",
       "file": "glow-sheen.js",
       "label": "Glow and sheen",
@@ -622,6 +658,24 @@
           "use": "behaviour reference (zoom, pop-in values); no code copied"
         }
       ]
+    },
+    {
+      "name": "hyperspace-tunnel",
+      "file": "hyperspace-tunnel.js",
+      "label": "Hyperspace tunnel",
+      "category": "scroll",
+      "vibe": [
+        "bold",
+        "techy"
+      ],
+      "example": "turn these images into a hyperspace tunnel",
+      "phrases": "\\b(hyper ?space(?: tunnel| jump)?|warp (?:speed|drive|tunnel)|(?:image|photo|media|picture) tunnel|tunnel of (?:images|photos|media|pictures)|fly (?:down|through|into) a tunnel|star ?wars jump)\\b",
+      "settings": {
+        "--lv-tunnel-cruise": "1",
+        "--lv-tunnel-gap": "340px"
+      },
+      "source": "reel: \"Hyperspace tunnel\" (described in chat, no capture)",
+      "credits": []
     },
     {
       "name": "label-follower-cursor",
@@ -901,6 +955,26 @@
       "credits": []
     },
     {
+      "name": "particle-disintegrate",
+      "file": "particle-disintegrate.js",
+      "label": "Particle disintegration",
+      "category": "cursor",
+      "vibe": [
+        "techy",
+        "bold",
+        "premium"
+      ],
+      "example": "make the image break into particles when I hover",
+      "phrases": "\\b(particle (?:disintegrat\\w*|scatter\\w*|dissolve\\w*|image|photo)|disintegrat\\w*|(?:break|burst|explode|shatter|dissolve|crumble)s? (?:it |the \\w+ |this |into )?(?:in)?to particles|(?:image|photo|picture) (?:made of|from) particles|particles? (?:scatter|fly) (?:apart|away)|thanos (?:snap|effect))\\b",
+      "settings": {
+        "--lv-pd-count": "4000",
+        "--lv-pd-radius": "80px",
+        "--lv-pd-auto": "0"
+      },
+      "source": "reel: \"Particle disintegration\" (described in chat, no capture)",
+      "credits": []
+    },
+    {
       "name": "pixel-tile-reveal",
       "file": "pixel-tile-reveal.js",
       "label": "Pixel tile reveal",
@@ -939,6 +1013,25 @@
         "--lv-pwr-stagger": "90ms"
       },
       "source": "rive.com — library/specs/rive.md#1, #2; resend.com — library/specs/resend.md#2",
+      "credits": []
+    },
+    {
+      "name": "product-spin",
+      "file": "product-spin.js",
+      "label": "3D product flip",
+      "category": "scroll",
+      "vibe": [
+        "premium",
+        "bold",
+        "playful"
+      ],
+      "example": "turn this into a 3d can that spins as I scroll",
+      "phrases": "\\b(3[- ]?d (?:product|can|bottle) (?:flip|spin|turn)\\w*|(?:product|can|bottle) (?:flip|spin|turn)s? (?:as|when|while|on) (?:i |you )?scroll\\w*|(?:spinning|rotating) (?:3[- ]?d )?(?:can|soda can|product)|(?:turn|make) (?:it|this|the \\w+) (?:into )?a (?:3[- ]?d )?(?:soda )?can|swap(?:s|ping)? (?:the )?labels? (?:mid|half)[- ]?(?:turn|way|spin))\\b",
+      "settings": {
+        "--lv-can-turn": "0.5",
+        "--lv-can-idle": "14"
+      },
+      "source": "reel: \"3D product flip\" (described in chat, no capture)",
       "credits": []
     },
     {
