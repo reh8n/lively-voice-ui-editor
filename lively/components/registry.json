@@ -176,13 +176,21 @@
         "bold"
       ],
       "example": "let me knock these objects around",
-      "phrases": "\\b(click momentum|(?:object|shape|item|card)s? (?:with|have|has|get) (?:their own )?(?:momentum|physics)|(?:knock|bump|push|bat|fling|throw) (?:the |these |those |them |it )?(?:\\w+ )?(?:around|about)|physics (?:box|playground|objects?|shapes?)|(?:give|add) (?:them |these |it )?(?:momentum|physics)|bouncing objects?)\\b",
+      "phrases": "\\b(click momentum|(?:object|shape|item|card)s? (?:with|have|has|get) (?:their own )?(?:momentum|physics)|(?:knock|bump|push|bat|fling|throw) (?:the |these |those |them |it )?(?:\\w+ )?(?:around|about)|physics (?:box|playground|objects?|shapes?)|(?:give|add) (?:them |these |it )?(?:momentum|physics)|bouncing objects?|zero[- ]?g(?:ravity)?)\\b",
       "settings": {
-        "--lv-mom-friction": "0.6",
-        "--lv-mom-kick": "1"
+        "--lv-mom-drift": "1",
+        "--lv-mom-kick": "1",
+        "--lv-mom-gravity": "0"
       },
       "source": "reel: \"Object-click momentum\" (described in chat, no capture)",
-      "credits": []
+      "credits": [
+        {
+          "name": "matter.js",
+          "url": "https://github.com/liabru/matter-js",
+          "license": "MIT",
+          "use": "rigid-body physics (loaded as a library, not copied)"
+        }
+      ]
     },
     {
       "name": "clip-skew-frame",
