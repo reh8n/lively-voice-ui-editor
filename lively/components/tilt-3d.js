@@ -81,7 +81,7 @@ Lively.component({
       if (!el.getAttribute('style')) el.removeAttribute('style');
     };
   },
-  demo: `<div data-demo-target style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:640px;max-width:100%">${['Voice editing', 'Live preview', 'Undo anything'].map((t) => `<div style="padding:26px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#1c1c2a,#12121a);color:#e8e8f0;font:14px/1.5 system-ui,sans-serif"><div style="font-weight:600;font-size:16px;margin-bottom:6px">${t}</div><div style="opacity:.6">Hover and the card leans toward you.</div></div>`).join('')}</div>`,
+  demo: `<div data-demo-target style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:640px;max-width:100%">${[['Voice editing', 'castle'], ['Live preview', 'coast'], ['Undo anything', 'forest-falls']].map(([t, img]) => `<div style="padding:14px 14px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,#1c1c2a,#12121a);color:#e8e8f0;font:14px/1.5 system-ui,sans-serif"><img src="/lively/components/media/${img}.jpg" alt="" style="display:block;width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:14px"><div style="font-weight:600;font-size:16px;margin-bottom:6px">${t}</div><div style="opacity:.6">Hover and the card leans toward you.</div></div>`).join('')}</div>`,
   source: 'library/sources.md — Spotlight / glow-follow card (glare/tilt)',
   credits: [{ name: 'Motion-Primitives', url: 'https://github.com/ibelick/motion-primitives', license: 'MIT', use: 'adapted from tilt (pointer -> rotateX/rotateY with perspective)' }],
 });

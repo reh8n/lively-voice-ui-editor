@@ -64,7 +64,7 @@ Lively.component({
       });
     };
   },
-  demo: `<div data-demo-target style="height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:90px 16px;border-radius:16px;background:#0e0e13;font:14px/1.5 system-ui,sans-serif;color:#e8e8ee">${['Ana', 'Ben', 'Chi', 'Dev', 'Eli', 'Fay', 'Gus', 'Hana'].map((n, i) => `<div style="flex:none;background:#17171c;border:1px solid #26262e;border-radius:12px;padding:16px 18px"><b>${n}</b><div style="opacity:.65">Shipping on this stack cut our launch time from weeks to days. Review ${i + 1}.</div></div>`).join('')}</div>`,
+  demo: `<div data-demo-target style="height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:90px 16px;border-radius:16px;background:#0e0e13;font:14px/1.5 system-ui,sans-serif;color:#e8e8ee">${['Ana', 'Ben', 'Chi', 'Dev', 'Eli', 'Fay', 'Gus', 'Hana'].map((n, i) => `<div style="flex:none;background:#17171c;border:1px solid #26262e;border-radius:12px;padding:16px 18px"><b style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><img src="/lively/components/media/${['puppy', 'fox', 'bear', 'lion', 'walrus', 'pug', 'jellyfish', 'strawberries'][i]}.jpg" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover">${n}</b><div style="opacity:.65">Shipping on this stack cut our launch time from weeks to days. Review ${i + 1}.</div></div>`).join('')}</div>`,
   source: 'supabase.com — library/specs/supabase.md#1',
   credits: [],
 });

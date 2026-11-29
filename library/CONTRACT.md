@@ -55,7 +55,7 @@ Own variables are prefixed `--lv-<short-name>-`.
 7. **Clean up:** after cleanup, the element and its children are exactly as they were. Remove every listener, observer, rAF loop and added node.
 8. **Scroll effects** use `IntersectionObserver` or CSS scroll-driven animations (`animation-timeline: view()`), with an IntersectionObserver fallback where those aren't supported. No scroll listeners that run on every frame.
 9. **Pointer effects** throttle to `requestAnimationFrame` and set CSS variables (e.g. `--lv-mx`, `--lv-my`) rather than writing styles directly.
-10. **Size:** about 150 lines or fewer. Plain modern JS (ES2022), no imports.
+10. **Size:** about 150 lines or fewer (WebGL/physics effects may run to ~250). Plain modern JS (ES2022). No static imports: an effect that needs three.js or matter.js wraps itself in an IIFE, takes its own URL from `document.currentScript.src` at load time, and loads the library on demand from `../vendor/` (dynamic `import()` or a `<script>` tag) with the pinned jsDelivr URL as fallback. Guard any top-level `document` use, because `tools/build-registry.mjs` runs each file in a bare VM. See `lively/vendor/README.md`.
 11. **Original code only.** Use the site capture and the open-source references to understand the technique, then write it yourself. Don't paste code from sites. Code from MIT-licensed libraries may be adapted only with a `credits` entry. Libraries marked "Reference only" in `library/sources.md` are for reading, not copying.
 
 ## Testing a component

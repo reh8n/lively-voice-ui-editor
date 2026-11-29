@@ -52,7 +52,7 @@
         if (!els.size) { removeEventListener('scroll', wake); on = false; cancelAnimationFrame(raf); raf = 0; }
       };
     },
-    demo: `<div data-demo-target style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%">${['#8b6cff', '#ff6c9d', '#5ad1ff'].map((c, i) => `<div style="height:110px;border-radius:12px;background:linear-gradient(135deg,${c},#1a1a2a);color:#fff;font:700 15px system-ui,sans-serif;padding:14px">Card ${i + 1}</div>`).join('')}</div>`,
+    demo: `<div data-demo-target style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%">${['fjord', 'aurora', 'canyon'].map((n) => `<div style="height:130px;border-radius:12px;background:linear-gradient(180deg,transparent 45%,#000b),url(/lively/components/media/${n}.jpg) center/cover;color:#fff;font:700 15px system-ui,sans-serif;padding:14px;display:flex;align-items:flex-end;text-transform:capitalize">${n}</div>`).join('')}</div>`,
     source: 'web research — library/scout/effects-scout-v2-2026-11-03.json',
     credits: [],
   });

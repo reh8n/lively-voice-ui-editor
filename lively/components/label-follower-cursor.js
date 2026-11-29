@@ -71,7 +71,7 @@ Lively.component({
       if (!el.getAttribute('style')) el.removeAttribute('style');
     };
   },
-  demo: `<div data-demo-target style="width:420px;height:200px;border-radius:20px;background:linear-gradient(135deg,#2a1f5c,#14141c);color:#e8e8f0;font:14px/1.5 system-ui,sans-serif;display:grid;place-items:center;text-align:center"><div><div style="font-weight:600;font-size:18px">Project card</div><div style="opacity:.65">Hover: the cursor turns into a pill.</div></div></div>`,
+  demo: `<div data-demo-target style="width:420px;height:200px;border-radius:20px;background:linear-gradient(180deg,#0006,#000a),url(/lively/components/media/castle.jpg) center/cover;color:#e8e8f0;font:14px/1.5 system-ui,sans-serif;display:grid;place-items:center;text-align:center"><div><div style="font-weight:600;font-size:18px">Project card</div><div style="opacity:.65">Hover: the cursor turns into a pill.</div></div></div>`,
   source: 'Magic UI pointer / Motion-Primitives cursor (behaviour) — library/scout/effects-scout-v2-2026-11-03.json#label-follower-cursor',
   credits: [{ name: 'Magic UI pointer, Motion-Primitives cursor', url: 'https://github.com/magicuidesign/magicui', license: 'MIT', use: 'behaviour reference; no code copied' }],
 });

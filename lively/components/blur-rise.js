@@ -75,8 +75,8 @@ Lively.component({
     };
   },
   demo: `<div data-demo-target style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px">
-    ${['Fast', 'Private', 'Synced', 'Open', 'Themeable', 'Tiny'].map((t, i) => `<div style="background:linear-gradient(180deg,#17171c,#101014);border:1px solid #26262e;border-radius:14px;padding:22px;min-height:120px;color:#e8e8ee;font:14px/1.5 system-ui,sans-serif">
-      <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b6cff">0${i + 1}</div>
+    ${[['Fast', 'waterfall'], ['Private', 'snowcamp'], ['Synced', 'river'], ['Open', 'hills'], ['Themeable', 'alley'], ['Tiny', 'strawberries']].map(([t, img], i) => `<div style="background:linear-gradient(180deg,#17171c,#101014);border:1px solid #26262e;border-radius:14px;padding:12px 14px 18px;min-height:120px;color:#e8e8ee;font:14px/1.5 system-ui,sans-serif">
+      <img src="/lively/components/media/${img}.jpg" alt="" style="display:block;width:100%;height:84px;object-fit:cover;border-radius:9px;margin-bottom:12px"><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b6cff">0${i + 1}</div>
       <div style="font-size:18px;font-weight:600;margin:6px 0 4px">${t}</div>
       <div style="color:#8a8a96">A short line describing this feature of the product.</div></div>`).join('')}
   </div>`,

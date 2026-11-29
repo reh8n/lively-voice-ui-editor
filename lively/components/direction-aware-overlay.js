@@ -85,7 +85,7 @@ Lively.component({
       if (!el.getAttribute('style')) el.removeAttribute('style');
     };
   },
-  demo: `<div data-demo-target style="width:260px;height:170px;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(135deg,#2a2a40,#101018);border:1px solid rgba(255,255,255,.1);color:#e8e8f0;font:14px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box"><div style="font-weight:600;font-size:17px">Northern lights</div><div style="opacity:.65">Hover from any edge.</div></div>`,
+  demo: `<div data-demo-target style="width:260px;height:170px;border-radius:16px;overflow:hidden;position:relative;background:linear-gradient(180deg,transparent 35%,#000c),url(/lively/components/media/aurora.jpg) center/cover;border:1px solid rgba(255,255,255,.1);color:#e8e8f0;font:14px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box"><div style="font-weight:600;font-size:17px">Northern lights</div><div style="opacity:.65">Hover from any edge.</div></div>`,
   source: 'library/scout/effects-scout-v2-2026-11-03.json (direction-aware-overlay)',
   credits: [{ name: 'Inspira UI (DirectionAwareHover)', url: 'https://github.com/unovue/inspira-ui', license: 'MIT', use: 'adapted technique (entry/exit edge from pointer position)' }],
 });
