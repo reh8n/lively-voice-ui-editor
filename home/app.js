@@ -64,9 +64,10 @@ function extDoc(id) {
         });
       }
       ${p.js}
+      window.__lvSettle(1500);
     } catch (e) { document.body.innerHTML = '<p class=off>Preview needs an internet connection (loads from jsDelivr).</p>'; }
   })();`;
-  return `<!doctype html><html><head><meta charset="utf-8"><base href="${location.origin}/"><style>html,body{margin:0;height:100%}body{background:#0b0b10;color:#ececf4;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;padding:20px;box-sizing:border-box;overflow:hidden}.off{color:#77778f;font-size:13px}${p.css || ''}</style></head><body>${html}<script>${boot.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><base href="${location.origin}/"><script src="/hub/preview-shim.js"><\/script><style>html,body{margin:0;height:100%}body{background:#0b0b10;color:#ececf4;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;padding:20px;box-sizing:border-box;overflow:hidden}.off{color:#77778f;font-size:13px}${p.css || ''}</style></head><body>${html}<script>${boot.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
 }
 
 function libTags(lib) {
@@ -262,7 +263,17 @@ function frame({ src, srcdoc, system, ext, title, cls = '' }) {
   return `<div class="frame ${cls}"><div class="ph">Loading preview…</div><iframe title="${esc(title)}" loading="lazy" ${src ? `data-src="${esc(src)}"` : ''} ${srcdoc ? `data-srcdoc="${esc(srcdoc)}" data-system="${esc(system)}"` : ''} ${ext ? `data-ext="${esc(ext)}" sandbox="allow-scripts"` : ''}></iframe></div>`;
 }
 function observeFrames() {
-  for (const f of view.querySelectorAll('iframe')) io.observe(f);
+  for (const f of view.querySelectorAll('iframe')) {
+    io.observe(f);
+    // Previews freeze after their first moments and play while their card is hovered
+    const card = f.closest('.card') || f.parentElement;
+    if (card.dataset.hoverPlay) continue;
+    card.dataset.hoverPlay = '1';
+    const send = (m) => { for (const x of card.querySelectorAll('iframe')) x.contentWindow?.postMessage({ lvPreview: m }, '*'); };
+    card.addEventListener('mouseenter', () => { card.dataset.hot = '1'; send('play'); });
+    card.addEventListener('mouseleave', () => { delete card.dataset.hot; send('pause'); });
+    f.addEventListener('load', () => { if (card.dataset.hot) send('play'); });
+  }
 }
 
 // ---------------------------------------------------------------------------

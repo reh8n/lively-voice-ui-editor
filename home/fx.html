@@ -4,10 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Effect preview</title>
+  <script src="/hub/preview-shim.js"></script>
   <style>
     html, body { margin: 0; height: 100%; }
     body { background: #0b0b10; color: #ececf4; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; display: grid; place-items: center; overflow: hidden; }
-    #stage { width: 100%; max-width: 760px; padding: 20px; box-sizing: border-box; }
+    /* Centre the demo in the card: inline demos (buttons, links) and fixed-width blocks alike */
+    #stage { width: 100%; max-width: 760px; padding: 20px; box-sizing: border-box; text-align: center; }
+    #stage > * { margin-inline: auto; text-align: start; }
     .sample { padding: 40px; border-radius: 12px; background: #1a1a26; text-align: center; }
   </style>
   <script src="/hub/fx-runtime.js"></script>
@@ -17,15 +20,20 @@
   <script>
     // Renders one effect's demo with the effect switched on: /hub/fx.html?name=magnetic
     // Settings from the page: ?strength=1&speed=1&color=%238b6cff
+    // In the Library the preview freezes until its card is hovered (preview-shim.js). While the
+    // card is hovered but the real cursor is outside this frame, a ghost cursor plays the effect.
     const q = new URLSearchParams(location.search);
     const name = q.get('name');
+    const REPLAY = ['load-in', 'text'];
+    let def, targets = [];
+
     fetch('/lively/components/registry.json').then((r) => r.json()).then(({ components }) => {
       const entry = components.find((c) => c.name === name);
       if (!entry) return;
       const s = document.createElement('script');
       s.src = `/lively/components/${entry.file}`;
       s.onload = () => {
-        const def = Lively.effects().find((d) => d.name === name);
+        def = Lively.effects().find((d) => d.name === name);
         const stage = document.getElementById('stage');
         stage.innerHTML = def.demo || '<div data-demo-target class="sample">Sample element</div>';
         const target = stage.querySelector('[data-demo-target]') || stage.firstElementChild;
@@ -33,13 +41,116 @@
         if (q.get('speed')) target.style.setProperty('--lv-fx-speed', q.get('speed'));
         if (q.get('color')) target.style.setProperty('--lv-fx-color', q.get('color'));
         const kids = [...target.children];
-        for (const t of def.target === 'children' && kids.length ? kids : [target]) {
-          t.setAttribute('data-lv-fx', name);
-          t.animate([{ '--lv-fx-in': 0 }, { '--lv-fx-in': 1 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        }
+        targets = def.target === 'children' && kids.length ? kids : [target];
+        switchOn();
+        cloneHoverRules();
+        requestAnimationFrame(() => fit(stage));
+        window.__lvSettle(1800);
       };
       document.head.append(s);
     });
+
+    // Demos wider or taller than the card shrink to fit so they stay centred (not scroll demos,
+    // whose content runs past the edge on purpose)
+    function fit(stage) {
+      if (def.category === 'scroll') return;
+      const w = Math.max(stage.scrollWidth, ...[...stage.children].map((c) => c.scrollWidth + 40));
+      const h = stage.getBoundingClientRect().height;
+      const k = Math.min(1, innerWidth / w, innerHeight / h);
+      if (k < .98) stage.style.zoom = Math.max(.5, k).toFixed(3);
+    }
+
+    function switchOn() {
+      for (const t of targets) {
+        t.setAttribute('data-lv-fx', name);
+        t.animate([{ '--lv-fx-in': 0 }, { '--lv-fx-in': 1 }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    }
+
+    // :hover rules also apply to [data-lv-hover], which the ghost cursor sets
+    function cloneHoverRules() {
+      const out = [];
+      const walk = (rules, into) => {
+        for (const r of rules) {
+          if (r.selectorText && r.selectorText.includes(':hover')) into.push(r.cssText.replace(r.selectorText, r.selectorText.replace(/:hover/g, '[data-lv-hover]')));
+          else if (r.cssRules && r.media) { const inner = []; walk(r.cssRules, inner); if (inner.length) into.push(`@media ${r.media.mediaText}{${inner.join('\n')}}`); }
+        }
+      };
+      for (const sh of document.styleSheets) { try { walk(sh.cssRules, out); } catch { /* cross-origin sheet */ } }
+      const st = document.createElement('style');
+      st.textContent = out.join('\n');
+      document.head.append(st);
+    }
+
+    // Real cursor inside this frame?
+    let inside = false;
+    document.addEventListener('mouseover', (e) => { if (e.isTrusted) { inside = true; ghostStop(); } });
+    document.documentElement.addEventListener('mouseleave', (e) => { if (!e.isTrusted) return; inside = false; if (playing) ghostStart(); });
+
+    let playing = false;
+    addEventListener('lv-preview-play', () => {
+      playing = true;
+      if (def && REPLAY.includes(def.category)) { for (const t of targets) t.removeAttribute('data-lv-fx'); requestAnimationFrame(switchOn); }
+      if (!inside) ghostStart();
+    });
+    addEventListener('lv-preview-pause', () => { playing = false; ghostStop(); });
+
+    // Ghost cursor: wanders over the targets, firing pointer/mouse events and :hover
+    let ghost = 0, hovered = [], last = null;
+    function box() {
+      const rs = targets.map((t) => t.getBoundingClientRect()).filter((r) => r.width);
+      if (!rs.length) return null;
+      const l = Math.max(0, Math.min(...rs.map((r) => r.left))), t = Math.max(0, Math.min(...rs.map((r) => r.top)));
+      const r = Math.min(innerWidth, Math.max(...rs.map((x) => x.right))), b = Math.min(innerHeight, Math.max(...rs.map((x) => x.bottom)));
+      return { l, t, w: r - l, h: b - t };
+    }
+    function fire(el, type, x, y, Ctor = PointerEvent) {
+      el.dispatchEvent(new Ctor(type, { bubbles: !/enter|leave/.test(type), cancelable: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'mouse', isPrimary: true, view: window }));
+    }
+    function setHover(el) {
+      const chain = [];
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) chain.push(n);
+      for (const n of hovered) if (!chain.includes(n)) n.removeAttribute('data-lv-hover');
+      for (const n of chain) n.setAttribute('data-lv-hover', '');
+      hovered = chain;
+    }
+    function ghostStart() {
+      if (ghost || !targets.length) return;
+      const t0 = performance.now();
+      if (def && def.category === 'feedback') {
+        const b = box();
+        if (b) { const x = b.l + b.w / 2, y = b.t + b.h / 2, el = document.elementFromPoint(x, y); if (el) { fire(el, 'pointerdown', x, y); fire(el, 'pointerup', x, y); fire(el, 'click', x, y, MouseEvent); } }
+      }
+      const step = () => {
+        const b = box();
+        if (b) {
+          const k = (performance.now() - t0) / 1000;
+          const x = b.l + b.w * (.5 + .38 * Math.sin(k * 1.3)), y = b.t + b.h * (.5 + .32 * Math.sin(k * 1.9 + .6));
+          const el = document.elementFromPoint(x, y) || document.body;
+          if (el !== last) {
+            if (last) { fire(last, 'pointerout', x, y); fire(last, 'mouseout', x, y, MouseEvent); }
+            fire(el, 'pointerover', x, y); fire(el, 'mouseover', x, y, MouseEvent);
+            for (const n of [el, ...targets]) if (!hovered.includes(n)) { fire(n, 'pointerenter', x, y); fire(n, 'mouseenter', x, y, MouseEvent); }
+            last = el;
+          }
+          setHover(el);
+          fire(el, 'pointermove', x, y); fire(el, 'mousemove', x, y, MouseEvent);
+        }
+        ghost = requestAnimationFrame(step);
+      };
+      ghost = requestAnimationFrame(step);
+    }
+    function ghostStop() {
+      if (!ghost) return;
+      cancelAnimationFrame(ghost); ghost = 0;
+      if (last) {
+        const r = last.getBoundingClientRect();
+        fire(last, 'pointerout', r.left, r.top); fire(last, 'mouseout', r.left, r.top, MouseEvent);
+        for (const n of hovered) { fire(n, 'pointerleave', -1, -1); fire(n, 'mouseleave', -1, -1, MouseEvent); }
+      }
+      for (const n of hovered) n.removeAttribute('data-lv-hover');
+      hovered = []; last = null;
+    }
   </script>
 </body>
 </html>

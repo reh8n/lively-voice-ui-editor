@@ -46,7 +46,7 @@
       "init": "window.__lvLenis ||= new Lenis({ autoRaf: true })",
       "preview": {
         "html": "<div class=p>${['Smooth','inertial','scrolling','that','still','feels','native'].map(w=>`<h2>${w}</h2>`).join('')}</div>",
-        "css": "body{display:block;overflow:auto}.p{padding:30px 30px 40px}.p h2{font:800 46px/1.2 system-ui;margin:0 0 30px;color:#fff}.p h2:nth-child(even){color:#8b6cff}",
+        "css": "body{display:block;overflow:auto}.p{padding:30px 30px 40px;text-align:center}.p h2{font:800 46px/1.2 system-ui;margin:0 0 30px;color:#fff}.p h2:nth-child(even){color:#8b6cff}",
         "js": "const l=new Lenis({autoRaf:true});let d=1;setInterval(()=>{l.scrollTo(d>0?'bottom':'top',{duration:2.4});d=-d},2800)"
       }
     },
@@ -106,7 +106,7 @@
       "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.min.js" }],
       "preview": {
         "html": "<h1 data-splitting>Split every letter</h1>",
-        "css": "h1{font:900 44px system-ui;color:#fff}.char{display:inline-block;animation:w 1.6s ease-in-out infinite;animation-delay:calc(var(--char-index)*70ms)}@keyframes w{50%{transform:translateY(-16px) rotate(-8deg);color:#8b6cff}}",
+        "css": "h1{font:900 clamp(26px,9vw,44px) system-ui;color:#fff;text-align:center;margin:0}.char{display:inline-block;animation:w 1.6s ease-in-out infinite;animation-delay:calc(var(--char-index)*70ms)}@keyframes w{50%{transform:translateY(-16px) rotate(-8deg);color:#8b6cff}}",
         "js": "Splitting()"
       }
     },
@@ -168,7 +168,7 @@
       "preview": {
         "html": "<div class=swiper><div class=swiper-wrapper>${['fjord','aurora','castle','jellyfish','fox','coast','canyon'].map(n=>`<div class=swiper-slide><img src=\"/lively/components/media/${n}.jpg\" alt=\"\"></div>`).join('')}</div></div>",
         "css": "body{padding:0}.swiper{width:100%;padding:30px 0}.swiper-slide{width:220px;height:260px;border-radius:16px;overflow:hidden}.swiper-slide img{width:100%;height:100%;object-fit:cover;display:block}",
-        "js": "new Swiper('.swiper',{effect:'coverflow',centeredSlides:true,slidesPerView:'auto',loop:true,grabCursor:true,autoplay:{delay:1400},coverflowEffect:{rotate:40,depth:120,slideShadows:false}})"
+        "js": "new Swiper('.swiper',{effect:'coverflow',centeredSlides:true,slidesPerView:'auto',loop:true,grabCursor:true,autoplay:{delay:1800},coverflowEffect:{rotate:40,depth:120,slideShadows:false}})"
       }
     },
     {
