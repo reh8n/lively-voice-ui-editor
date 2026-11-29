@@ -19,7 +19,7 @@ const ICON = {
 // ---------------------------------------------------------------------------
 // Data
 
-const state = { effects: [], defs: {}, systems: [], q: '', cat: 'all' };
+const state = { effects: [], defs: {}, systems: [], libs: [], q: '', cat: 'all', kind: 'all' };
 const textCache = new Map();
 const getText = (url) => {
   if (!textCache.has(url)) textCache.set(url, fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${r.status} ${url}`)))));
@@ -38,6 +38,39 @@ async function loadEffects() {
     document.head.append(s);
   })));
   for (const d of window.Lively.effects()) state.defs[d.name] = d;
+}
+
+async function loadExternal() {
+  const m = await fetch('/lively/components/external.json').then((r) => r.json()).catch(() => ({ libraries: [] }));
+  state.libs = m.libraries;
+}
+
+// A sandboxed preview page for an external library: its CDN files, then its demo code.
+// The catalog's html is a template literal (it may build repeated markup with ${...}).
+function extDoc(id) {
+  const lib = state.libs.find((l) => l.id === id);
+  const p = lib.preview;
+  let html = p.html;
+  try { html = new Function(`return \`${p.html}\``)(); } catch { /* plain markup */ }
+  const boot = `(async () => {
+    const load = ${JSON.stringify(lib.load)};
+    try {
+      for (const x of load) {
+        if (x.type === 'module' && x.as) { window[x.as] = await import(x.url); continue; }
+        await new Promise((ok, no) => {
+          const n = document.createElement(x.type === 'css' ? 'link' : 'script');
+          if (x.type === 'css') { n.rel = 'stylesheet'; n.href = x.url; } else { n.src = x.url; if (x.type === 'module') n.type = 'module'; }
+          n.onload = ok; n.onerror = no; document.head.append(n);
+        });
+      }
+      ${p.js}
+    } catch (e) { document.body.innerHTML = '<p class=off>Preview needs an internet connection (loads from jsDelivr).</p>'; }
+  })();`;
+  return `<!doctype html><html><head><meta charset="utf-8"><base href="${location.origin}/"><style>html,body{margin:0;height:100%}body{background:#0b0b10;color:#ececf4;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;padding:20px;box-sizing:border-box;overflow:hidden}.off{color:#77778f;font-size:13px}${p.css || ''}</style></head><body>${html}<script>${boot.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
+}
+
+function libTags(lib) {
+  return lib.load.map((x) => (x.type === 'css' ? `<link rel="stylesheet" href="${x.url}">` : x.type === 'module' ? (x.as ? `<script type="module">import * as ${x.as} from '${x.url}'; window.${x.as} = ${x.as};</script>` : `<script type="module" src="${x.url}"></script>`) : `<script src="${x.url}"></script>`)).join('\n');
 }
 
 async function loadDesigns() {
@@ -204,7 +237,8 @@ const io = new IntersectionObserver((entries) => {
     if (en.isIntersecting) {
       if (f.dataset.loaded) continue;
       f.dataset.loaded = '1';
-      if (f.dataset.srcdoc) buildSrcdoc(f).then((html) => { if (f.dataset.loaded) f.srcdoc = html; });
+      if (f.dataset.ext) f.srcdoc = extDoc(f.dataset.ext);
+      else if (f.dataset.srcdoc) buildSrcdoc(f).then((html) => { if (f.dataset.loaded) f.srcdoc = html; });
       else f.src = f.dataset.src;
     } else if (f.dataset.loaded) {
       delete f.dataset.loaded;
@@ -224,8 +258,8 @@ async function buildSrcdoc(f) {
   return `<!doctype html><html><head><meta charset="utf-8"><base href="${base}">${sys.previewHead || ''}${headExtra}</head><body>${body}</body></html>`;
 }
 
-function frame({ src, srcdoc, system, title, cls = '' }) {
-  return `<div class="frame ${cls}"><div class="ph">Loading preview…</div><iframe title="${esc(title)}" loading="lazy" ${src ? `data-src="${esc(src)}"` : ''} ${srcdoc ? `data-srcdoc="${esc(srcdoc)}" data-system="${esc(system)}"` : ''}></iframe></div>`;
+function frame({ src, srcdoc, system, ext, title, cls = '' }) {
+  return `<div class="frame ${cls}"><div class="ph">Loading preview…</div><iframe title="${esc(title)}" loading="lazy" ${src ? `data-src="${esc(src)}"` : ''} ${srcdoc ? `data-srcdoc="${esc(srcdoc)}" data-system="${esc(system)}"` : ''} ${ext ? `data-ext="${esc(ext)}" sandbox="allow-scripts"` : ''}></iframe></div>`;
 }
 function observeFrames() {
   for (const f of view.querySelectorAll('iframe')) io.observe(f);
@@ -265,6 +299,39 @@ function renderEffects() {
           </div>
         </div>
       </article>`).join('')}</div>` : `<p class="empty">No effects match "${esc(state.q)}".</p>`}`;
+  observeFrames();
+}
+
+function renderExternal() {
+  const q = state.q;
+  const kinds = {};
+  for (const l of state.libs) kinds[l.kind] = (kinds[l.kind] || 0) + 1;
+  const list = state.libs.filter((l) => (state.kind === 'all' || l.kind === state.kind) && match(q, l.name, l.kind, l.description, l.license));
+  view.innerHTML = `
+    <section class="hero">
+      <div>
+        <p class="eyebrow">External libraries</p>
+        <h1>UI libraries, plugged in</h1>
+        <p>Hand-picked open-source libraries, running live. Open the official site inside the app, copy the CDN tags, or say <q>load the GSAP library</q> in Live build and Lively adds it to the page.</p>
+      </div>
+    </section>
+    <div class="chips" role="toolbar" aria-label="Filter by kind">
+      ${['all', ...Object.keys(kinds).sort()].map((k) => `<button class="chip" data-kind="${k}" aria-pressed="${state.kind === k}">${k === 'all' ? 'All' : esc(k.replace('-', ' '))}<span class="n">${k === 'all' ? state.libs.length : kinds[k]}</span></button>`).join('')}
+    </div>
+    ${list.length ? `<div class="grid">${list.map((l) => `
+      <article class="card" data-lib="${l.id}">
+        ${l.preview ? frame({ ext: l.id, title: `${l.name} preview` }) : `<div class="frame"><div class="nopreview"><div><b>${esc(l.name)}</b>React components: open the site to browse them</div></div></div>`}
+        <div class="card-body">
+          <div class="card-title"><h3>${esc(l.name)}</h3><span class="tag cat">${esc(l.kind)}</span></div>
+          <p class="say">${esc(l.description)}</p>
+          <div class="tags"><span class="tag lic">${esc(l.license)}</span>${l.usable ? `<span class="tag phrase">Live build: <q>load the ${esc(l.name)} library</q></span>` : '<span class="tag">needs React</span>'}</div>
+          <div class="card-actions">
+            <a class="btn primary" href="${esc(l.site)}" target="_blank" rel="noopener">${ICON.open} Open site</a>
+            ${l.load.length ? `<button class="btn" data-copy-lib="${l.id}">${ICON.copy} Copy tags</button>` : ''}
+            <a class="btn" href="${esc(l.repo)}" target="_blank" rel="noopener">${ICON.code} Source</a>
+          </div>
+        </div>
+      </article>`).join('')}</div>` : `<p class="empty">No libraries match "${esc(state.q)}".</p>`}`;
   observeFrames();
 }
 
@@ -425,7 +492,7 @@ const isHome = () => { const page = location.hash.split('/')[1]; return !page ||
 function route() {
   for (const f of view.querySelectorAll('iframe')) io.unobserve(f);
   const [, page, arg] = location.hash.split('/');
-  const tab = !page || page === 'home' ? 'home' : page === 'design' || page === 'designs' ? 'designs' : 'effects';
+  const tab = !page || page === 'home' ? 'home' : page === 'design' || page === 'designs' ? 'designs' : page === 'external' ? 'external' : 'effects';
   document.body.dataset.page = tab;
   for (const a of document.querySelectorAll('.tabs a')) {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
@@ -435,6 +502,7 @@ function route() {
   if (tab === 'home') renderHome();
   else if (page === 'design' && arg) renderSystem(decodeURIComponent(arg));
   else if (tab === 'designs') renderDesigns();
+  else if (tab === 'external') renderExternal();
   else renderEffects();
 }
 
@@ -442,6 +510,8 @@ view.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.cat) { state.cat = b.dataset.cat; renderEffects(); return; }
+  if (b.dataset.kind) { state.kind = b.dataset.kind; renderExternal(); return; }
+  if (b.dataset.copyLib) return copy(libTags(state.libs.find((l) => l.id === b.dataset.copyLib)), b);
   if (b.dataset.copyFx) return copy(await effectSnippet(b.dataset.copyFx), b);
   if (b.dataset.viewFx) return openEffectCode(b.dataset.viewFx);
   const sys = state.systems.find((s) => s.slug === view.dataset.system);
@@ -525,7 +595,8 @@ $('#settings-form').addEventListener('submit', async (e) => {
 // ---------------------------------------------------------------------------
 
 view.innerHTML = '<p class="empty">Loading the library…</p>';
-await Promise.all([loadEffects(), loadDesigns()]);
+await Promise.all([loadEffects(), loadDesigns(), loadExternal()]);
+$('[data-count="external"]').textContent = state.libs.length;
 $('[data-count="effects"]').textContent = state.effects.length;
 $('[data-count="designs"]').textContent = state.systems.length;
 route();

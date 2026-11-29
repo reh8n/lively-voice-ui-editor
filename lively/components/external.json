@@ -1,0 +1,250 @@
+{
+  "about": "External UI libraries Lively can show and load. Read by the Library (External tab) and by Live build (\"load the gsap library\"). load: tags injected in order; type is script | module | css. usable: false means it needs a framework (React) so Live build won't inject it. Versions pinned; URLs checked on jsDelivr 2026-11-29.",
+  "libraries": [
+    {
+      "id": "gsap", "name": "GSAP", "kind": "animation", "license": "GSAP Standard (free, incl. commercial)",
+      "site": "https://gsap.com", "repo": "https://github.com/greensock/GSAP",
+      "description": "The industry-standard JavaScript animation engine: timelines, easing, ScrollTrigger, SplitText.",
+      "aliases": ["gsap", "greensock", "scrolltrigger"], "usable": true, "global": "gsap",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" }],
+      "preview": {
+        "html": "<div class=row>${'<i></i>'.repeat(7)}</div>",
+        "css": ".row{display:flex;gap:12px}.row i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8b6cff,#ff7ab6)}",
+        "js": "gsap.to('.row i',{y:-60,rotation:180,duration:.7,ease:'back.out(2)',stagger:{each:.08,yoyo:true,repeat:-1}})"
+      }
+    },
+    {
+      "id": "anime", "name": "Anime.js", "kind": "animation", "license": "MIT",
+      "site": "https://animejs.com", "repo": "https://github.com/juliangarnier/anime",
+      "description": "Lightweight animation engine for CSS, SVG, DOM attributes and JS objects, with timelines and staggering.",
+      "aliases": ["anime", "anime\\.?js", "animejs"], "usable": true, "global": "anime",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js" }],
+      "preview": {
+        "html": "<div class=g>${'<i></i>'.repeat(49)}</div>",
+        "css": ".g{display:grid;grid-template-columns:repeat(7,18px);gap:8px}.g i{width:18px;height:18px;border-radius:50%;background:#22d3ee}",
+        "js": "anime.animate('.g i',{scale:[{to:.2},{to:1}],background:['#22d3ee','#8b6cff'],delay:anime.stagger(90,{grid:[7,7],from:'center'}),loop:true,alternate:true})"
+      }
+    },
+    {
+      "id": "motion", "name": "Motion", "kind": "animation", "license": "MIT",
+      "site": "https://motion.dev", "repo": "https://github.com/motiondivision/motion",
+      "description": "Hybrid animation library (formerly Framer Motion) with springs, scroll and in-view animations, for vanilla JS too.",
+      "aliases": ["motion", "motion\\.dev", "motion one", "framer motion"], "usable": true, "global": "Motion",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js" }],
+      "preview": {
+        "html": "<div class=box></div>",
+        "css": ".box{width:90px;height:90px;border-radius:24px;background:linear-gradient(135deg,#f5b941,#ff7ab6)}",
+        "js": "const {animate}=Motion;(async function loop(){await animate('.box',{rotate:90,scale:1.25,borderRadius:'50%'},{type:'spring',stiffness:220,damping:9});await animate('.box',{rotate:0,scale:1,borderRadius:'24px'},{type:'spring',stiffness:220,damping:9});loop()})()"
+      }
+    },
+    {
+      "id": "lenis", "name": "Lenis", "kind": "scroll", "license": "MIT",
+      "site": "https://lenis.darkroom.engineering", "repo": "https://github.com/darkroomengineering/lenis",
+      "description": "Smooth, inertial scrolling that keeps native scroll behaviour (sticky, scroll-driven animations still work).",
+      "aliases": ["lenis", "smooth scroll(?:ing)?"], "usable": true, "global": "Lenis",
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" }],
+      "init": "window.__lvLenis ||= new Lenis({ autoRaf: true })",
+      "preview": {
+        "html": "<div class=p>${['Smooth','inertial','scrolling','that','still','feels','native'].map(w=>`<h2>${w}</h2>`).join('')}</div>",
+        "css": "body{display:block;overflow:auto}.p{padding:30px 30px 40px}.p h2{font:800 46px/1.2 system-ui;margin:0 0 30px;color:#fff}.p h2:nth-child(even){color:#8b6cff}",
+        "js": "const l=new Lenis({autoRaf:true});let d=1;setInterval(()=>{l.scrollTo(d>0?'bottom':'top',{duration:2.4});d=-d},2800)"
+      }
+    },
+    {
+      "id": "three", "name": "three.js", "kind": "3d", "license": "MIT",
+      "site": "https://threejs.org", "repo": "https://github.com/mrdoob/three.js",
+      "description": "The most popular WebGL library: scenes, cameras, materials, lights and loaders for 3D on the web.",
+      "aliases": ["three", "three\\.?js", "webgl"], "usable": true, "global": "THREE",
+      "load": [{ "type": "module", "url": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "as": "THREE" }],
+      "preview": {
+        "html": "<canvas id=c></canvas>",
+        "css": "#c{width:100%;height:100%;display:block}body{padding:0}",
+        "js": "const c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,antialias:true});r.setSize(innerWidth,innerHeight,false);const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,50);cam.position.z=4;const m=new THREE.Mesh(new THREE.TorusKnotGeometry(.8,.28,200,32),new THREE.MeshNormalMaterial());s.add(m);r.setAnimationLoop(t=>{m.rotation.x=t/1400;m.rotation.y=t/900;r.render(s,cam)})"
+      }
+    },
+    {
+      "id": "matter", "name": "Matter.js", "kind": "physics", "license": "MIT",
+      "site": "https://brm.io/matter-js/", "repo": "https://github.com/liabru/matter-js",
+      "description": "2D rigid-body physics engine: gravity, collisions, constraints and mouse dragging.",
+      "aliases": ["matter", "matter\\.?js", "physics engine"], "usable": true, "global": "Matter",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" }],
+      "preview": {
+        "html": "",
+        "css": "body{padding:0}",
+        "js": "const {Engine,Render,Runner,Bodies,Composite,Mouse,MouseConstraint}=Matter,e=Engine.create(),W=innerWidth,H=innerHeight,r=Render.create({element:document.body,engine:e,options:{width:W,height:H,wireframes:false,background:'#0b0b10'}});const cols=['#8b6cff','#ff7ab6','#22d3ee','#f5b941'];Composite.add(e.world,[Bodies.rectangle(W/2,H+20,W,40,{isStatic:true}),Bodies.rectangle(-20,H/2,40,H,{isStatic:true}),Bodies.rectangle(W+20,H/2,40,H,{isStatic:true})]);setInterval(()=>{const c=cols[Math.random()*4|0],x=W*(.2+Math.random()*.6);Composite.add(e.world,Math.random()<.5?Bodies.circle(x,-30,14+Math.random()*16,{restitution:.7,render:{fillStyle:c}}):Bodies.rectangle(x,-30,30,30,{chamfer:{radius:8},render:{fillStyle:c}}));if(e.world.bodies.length>60)Composite.remove(e.world,e.world.bodies[3])},300);Composite.add(e.world,MouseConstraint.create(e,{mouse:Mouse.create(r.canvas)}));Render.run(r);Runner.run(Runner.create(),e)"
+      }
+    },
+    {
+      "id": "tsparticles", "name": "tsParticles", "kind": "particles", "license": "MIT",
+      "site": "https://particles.js.org", "repo": "https://github.com/tsparticles/tsparticles",
+      "description": "Highly customisable particle backgrounds, confetti and fireworks (the maintained successor to particles.js).",
+      "aliases": ["tsparticles", "particles\\.?js", "particle background"], "usable": true, "global": "tsParticles",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/@tsparticles/slim@4.6.0/tsparticles.slim.bundle.min.js" }],
+      "preview": {
+        "html": "<div id=tsp></div>",
+        "css": "body{padding:0}#tsp{position:fixed;inset:0}",
+        "js": "(async()=>{if(window.loadSlim)await loadSlim(tsParticles);await tsParticles.load({id:'tsp',options:{background:{color:'#0b0b10'},particles:{number:{value:80},color:{value:['#8b6cff','#22d3ee','#ff7ab6']},links:{enable:true,color:'#8b6cff',opacity:.35,distance:120},move:{enable:true,speed:1.2},size:{value:{min:1,max:3}}},interactivity:{events:{onHover:{enable:true,mode:'grab'}},modes:{grab:{distance:160}}}}})})()"
+      }
+    },
+    {
+      "id": "confetti", "name": "canvas-confetti", "kind": "particles", "license": "ISC",
+      "site": "https://www.kirilv.com/canvas-confetti/", "repo": "https://github.com/catdad/canvas-confetti",
+      "description": "Performant confetti bursts in one function call. Great for success moments.",
+      "aliases": ["confetti", "canvas[- ]confetti"], "usable": true, "global": "confetti",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js" }],
+      "preview": {
+        "html": "<button>Celebrate</button>",
+        "css": "button{font:700 16px system-ui;padding:14px 26px;border:0;border-radius:999px;background:#8b6cff;color:#fff;cursor:pointer}",
+        "js": "const go=()=>{confetti({particleCount:120,spread:80,origin:{y:.7}})};document.querySelector('button').onclick=go;go();setInterval(go,2600)"
+      }
+    },
+    {
+      "id": "splitting", "name": "Splitting", "kind": "text", "license": "MIT",
+      "site": "https://splitting.js.org", "repo": "https://github.com/shshaw/Splitting",
+      "description": "Splits text into words and characters with CSS variables (--char-index) so you can animate them in pure CSS.",
+      "aliases": ["splitting", "splitting\\.?js"], "usable": true, "global": "Splitting",
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.min.js" }],
+      "preview": {
+        "html": "<h1 data-splitting>Split every letter</h1>",
+        "css": "h1{font:900 44px system-ui;color:#fff}.char{display:inline-block;animation:w 1.6s ease-in-out infinite;animation-delay:calc(var(--char-index)*70ms)}@keyframes w{50%{transform:translateY(-16px) rotate(-8deg);color:#8b6cff}}",
+        "js": "Splitting()"
+      }
+    },
+    {
+      "id": "split-type", "name": "SplitType", "kind": "text", "license": "ISC",
+      "site": "https://github.com/lukePeavey/SplitType", "repo": "https://github.com/lukePeavey/SplitType",
+      "description": "Splits text into lines, words and characters for animation, re-splitting cleanly on resize.",
+      "aliases": ["split ?type", "splittype"], "usable": true, "global": "SplitType",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js" }],
+      "preview": {
+        "html": "<p id=t>Lines, words and characters, each ready to animate.</p>",
+        "css": "#t{font:800 30px/1.25 system-ui;color:#fff;max-width:420px}.word{display:inline-block;opacity:0;transform:translateY(20px);animation:in .6s forwards}@keyframes in{to{opacity:1;transform:none}}",
+        "js": "const s=new SplitType('#t',{types:'words'});s.words.forEach((w,i)=>w.style.animationDelay=i*90+'ms');setInterval(()=>{s.words.forEach(w=>{w.style.animation='none';w.offsetWidth;w.style.animation=''})},3200)"
+      }
+    },
+    {
+      "id": "aos", "name": "AOS", "kind": "scroll", "license": "MIT",
+      "site": "https://michalsnik.github.io/aos/", "repo": "https://github.com/michalsnik/aos",
+      "description": "Animate On Scroll: add data-aos=\"fade-up\" to any element and it animates in as it enters the view.",
+      "aliases": ["aos", "animate on scroll"], "usable": true, "global": "AOS",
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" }],
+      "init": "AOS.init()",
+      "preview": {
+        "html": "<div class=s>${['fade-up','zoom-in','flip-left','fade-right','fade-left','zoom-in-up'].map(a=>`<div data-aos=\"${a}\">${a}</div>`).join('')}</div>",
+        "css": "body{display:block;overflow:auto}.s{padding:30px 30px 300px;display:grid;gap:20px}.s div{height:90px;border-radius:14px;background:#1c1830;color:#cfc8ff;display:grid;place-items:center;font:600 15px ui-monospace,monospace}",
+        "js": "AOS.init({once:false,mirror:true});let d=1;setInterval(()=>{scrollTo({top:d>0?document.body.scrollHeight:0,behavior:'smooth'});d=-d},2600)"
+      }
+    },
+    {
+      "id": "rough-notation", "name": "Rough Notation", "kind": "text", "license": "MIT",
+      "site": "https://roughnotation.com", "repo": "https://github.com/rough-stuff/rough-notation",
+      "description": "Hand-drawn underlines, circles, boxes and highlights that animate onto your text.",
+      "aliases": ["rough ?notation", "hand[- ]drawn (?:highlight|underline)s?"], "usable": true, "global": "RoughNotation",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js" }],
+      "preview": {
+        "html": "<p>Make the <b id=a>important</b> words <b id=b>stand out</b>, <b id=c>by hand</b>.</p>",
+        "css": "p{font:600 28px/1.6 system-ui;color:#eee;max-width:460px}b{font-weight:800}",
+        "js": "const {annotate,annotationGroup}=RoughNotation,g=annotationGroup([annotate(a,{type:'highlight',color:'#8b6cff88'}),annotate(b,{type:'underline',color:'#ff7ab6',strokeWidth:3}),annotate(c,{type:'circle',color:'#22d3ee',padding:6})]);const run=()=>{g.hide();setTimeout(()=>g.show(),300)};run();setInterval(run,4200)"
+      }
+    },
+    {
+      "id": "lottie", "name": "Lottie", "kind": "animation", "license": "MIT",
+      "site": "https://airbnb.io/lottie/", "repo": "https://github.com/airbnb/lottie-web",
+      "description": "Plays After Effects animations exported as JSON, crisp at any size (thousands free on LottieFiles).",
+      "aliases": ["lottie", "lottie[- ]web", "bodymovin"], "usable": true, "global": "lottie",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/build/player/lottie.min.js" }],
+      "preview": {
+        "html": "<div id=l></div>",
+        "css": "#l{width:100%;height:100%;max-height:300px}body{padding:0}",
+        "js": "lottie.loadAnimation({container:l,renderer:'svg',loop:true,autoplay:true,path:'https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/test/animations/monster.json'})"
+      }
+    },
+    {
+      "id": "swiper", "name": "Swiper", "kind": "ui-kit", "license": "MIT",
+      "site": "https://swiperjs.com", "repo": "https://github.com/nolimits4web/swiper",
+      "description": "The most complete touch slider: carousels, coverflow, cards and cube effects, with keyboard and a11y.",
+      "aliases": ["swiper", "carousel library", "slider library"], "usable": true, "global": "Swiper",
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/swiper@14.5.0/swiper-bundle.min.js" }],
+      "preview": {
+        "html": "<div class=swiper><div class=swiper-wrapper>${['fjord','aurora','castle','jellyfish','fox','coast','canyon'].map(n=>`<div class=swiper-slide><img src=\"/lively/components/media/${n}.jpg\" alt=\"\"></div>`).join('')}</div></div>",
+        "css": "body{padding:0}.swiper{width:100%;padding:30px 0}.swiper-slide{width:220px;height:260px;border-radius:16px;overflow:hidden}.swiper-slide img{width:100%;height:100%;object-fit:cover;display:block}",
+        "js": "new Swiper('.swiper',{effect:'coverflow',centeredSlides:true,slidesPerView:'auto',loop:true,grabCursor:true,autoplay:{delay:1400},coverflowEffect:{rotate:40,depth:120,slideShadows:false}})"
+      }
+    },
+    {
+      "id": "atropos", "name": "Atropos", "kind": "3d", "license": "MIT",
+      "site": "https://atroposjs.com", "repo": "https://github.com/nolimits4web/atropos",
+      "description": "Touch-friendly 3D parallax hover cards with layered depth, shadows and highlights.",
+      "aliases": ["atropos", "parallax (?:hover )?cards?"], "usable": true, "global": "Atropos",
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.js" }],
+      "preview": {
+        "html": "<div class=atropos><div class=atropos-scale><div class=atropos-rotate><div class=atropos-inner><img src=\"/lively/components/media/canyon.jpg\" data-atropos-offset=\"-4\" alt=\"\"><h2 data-atropos-offset=\"8\">Hover me</h2></div></div></div></div>",
+        "css": ".atropos{width:300px;height:200px}.atropos-inner{border-radius:16px}.atropos-inner img{position:absolute;inset:-10%;width:120%;height:120%;object-fit:cover}.atropos-inner h2{position:absolute;left:22px;bottom:16px;margin:0;font:800 28px system-ui;color:#fff;text-shadow:0 4px 18px #000}",
+        "js": "const a=Atropos({el:'.atropos',shadowScale:1.05});let t=0;setInterval(()=>{if(!document.querySelector('.atropos:hover')){t+=.05;const r=document.querySelector('.atropos-rotate');r.style.transform=`rotateX(${Math.sin(t)*8}deg) rotateY(${Math.cos(t)*12}deg)`}},30)"
+      }
+    },
+    {
+      "id": "vanilla-tilt", "name": "Vanilla-tilt", "kind": "3d", "license": "MIT",
+      "site": "https://micku7zu.github.io/vanilla-tilt.js/", "repo": "https://github.com/micku7zu/vanilla-tilt.js",
+      "description": "Smooth 3D tilt with glare on hover, one data attribute, no dependencies.",
+      "aliases": ["vanilla[- ]?tilt", "tilt\\.?js"], "usable": true, "global": "VanillaTilt",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" }],
+      "preview": {
+        "html": "<div class=c data-tilt data-tilt-glare data-tilt-max-glare=\".4\"><img src=\"/lively/components/media/aurora.jpg\" alt=\"\"></div>",
+        "css": ".c{width:280px;height:190px;border-radius:18px;overflow:hidden;transform-style:preserve-3d}.c img{width:100%;height:100%;object-fit:cover}",
+        "js": "const c=document.querySelector('.c');VanillaTilt.init(c,{max:18,speed:600});let t=0;setInterval(()=>{if(c.matches(':hover'))return;t+=.06;const r=c.getBoundingClientRect();c.vanillaTilt.onMouseMove({clientX:r.left+r.width*(.5+.45*Math.cos(t)),clientY:r.top+r.height*(.5+.45*Math.sin(t))})},40)"
+      }
+    },
+    {
+      "id": "vanta", "name": "Vanta.js", "kind": "3d", "license": "MIT",
+      "site": "https://www.vantajs.com", "repo": "https://github.com/tengbao/vanta",
+      "description": "Animated 3D backgrounds (waves, net, fog, birds) in a few lines; runs on three.js.",
+      "aliases": ["vanta", "vanta\\.?js", "animated 3d background"], "usable": true, "global": "VANTA",
+      "load": [{ "type": "script", "url": "https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js" }, { "type": "script", "url": "https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js" }],
+      "preview": {
+        "html": "<div id=v></div>",
+        "css": "body{padding:0}#v{position:fixed;inset:0}",
+        "js": "VANTA.NET({el:'#v',color:0x8b6cff,backgroundColor:0x0b0b10,points:11,maxDistance:22,spacing:17,mouseControls:true})"
+      }
+    },
+    {
+      "id": "shoelace", "name": "Shoelace", "kind": "ui-kit", "license": "MIT",
+      "site": "https://shoelace.style", "repo": "https://github.com/shoelace-style/shoelace",
+      "description": "A forward-thinking library of framework-agnostic web components: buttons, dialogs, tabs, inputs and more.",
+      "aliases": ["shoelace", "web components? (?:library|kit)"], "usable": true,
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/themes/dark.css" }, { "type": "module", "url": "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/shoelace-autoloader.js" }],
+      "init": "document.documentElement.classList.add('sl-theme-dark')",
+      "preview": {
+        "html": "<div class=k><sl-button variant=primary>Primary</sl-button><sl-button variant=default pill>Pill</sl-button><sl-switch checked>Switch</sl-switch><sl-rating value=4></sl-rating><sl-progress-ring value=72>72%</sl-progress-ring><sl-badge variant=success pill>new</sl-badge></div>",
+        "css": ".k{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;max-width:420px}",
+        "js": "document.documentElement.classList.add('sl-theme-dark')"
+      }
+    },
+    {
+      "id": "pico", "name": "Pico CSS", "kind": "ui-kit", "license": "MIT",
+      "site": "https://picocss.com", "repo": "https://github.com/picocss/pico",
+      "description": "Minimal CSS framework for semantic HTML: elegant forms, buttons and type with no classes. Restyles the whole page.",
+      "aliases": ["pico", "pico\\.?css", "classless css"], "usable": true,
+      "load": [{ "type": "css", "url": "https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css" }],
+      "preview": {
+        "html": "<main class=container><article><h3>Plain HTML, styled</h3><input placeholder=\"Email\"><label><input type=checkbox role=switch checked> Notifications</label><button>Subscribe</button></article></main>",
+        "css": ":root{color-scheme:dark}body{padding:10px;display:block}",
+        "js": "document.documentElement.dataset.theme='dark'"
+      }
+    },
+    {
+      "id": "shadcn", "name": "shadcn/ui", "kind": "react", "license": "MIT",
+      "site": "https://ui.shadcn.com", "repo": "https://github.com/shadcn-ui/ui",
+      "description": "Beautifully designed, copy-in React components built on Radix and Tailwind. React projects only.",
+      "aliases": ["shadcn", "shadcn/ui"], "usable": false,
+      "load": [], "preview": null
+    },
+    {
+      "id": "magicui", "name": "Magic UI", "kind": "react", "license": "MIT",
+      "site": "https://magicui.design", "repo": "https://github.com/magicuidesign/magicui",
+      "description": "Animated React components for landing pages (marquees, beams, number tickers), copy-in like shadcn/ui.",
+      "aliases": ["magic ?ui"], "usable": false,
+      "load": [], "preview": null
+    }
+  ]
+}
