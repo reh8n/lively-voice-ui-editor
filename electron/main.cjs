@@ -3,6 +3,7 @@
 
 const { app, BrowserWindow, Menu, shell, session, systemPreferences, utilityProcess, dialog } = require('electron');
 const path = require('node:path');
+const fs = require('node:fs');
 
 const ROOT = path.join(__dirname, '..');
 let server = null;
@@ -29,6 +30,19 @@ function startServer() {
   });
 }
 
+// Sites of the curated external libraries (lively/components/external.json) open inside the app,
+// in their own window with a way back to the Library; any other link goes to the default browser
+const SITE_HOSTS = (() => {
+  const hosts = new Set(['github.com']);
+  try {
+    for (const l of JSON.parse(fs.readFileSync(path.join(ROOT, 'lively', 'components', 'external.json'), 'utf8')).libraries) {
+      for (const u of [l.site, l.repo]) try { hosts.add(new URL(u).hostname); } catch { /* skip */ }
+    }
+  } catch { /* no catalog: only GitHub */ }
+  return hosts;
+})();
+const isSite = (url) => { try { const h = new URL(url).hostname; return /^https:$/.test(new URL(url).protocol) && [...SITE_HOSTS].some((s) => h === s || h.endsWith(`.${s}`)); } catch { return false; } };
+
 const isLibrary = (url) => { try { return /^\/hub\b/.test(new URL(url).pathname); } catch { return false; } };
 
 // Outside the Library (including design previews), add a draggable strip with a way home, clear of the traffic lights
@@ -46,6 +60,31 @@ const BACK_BAR = `(() => {
     boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.14)' });
   document.documentElement.append(bar);
 })();`;
+
+// Same strip for external library sites, linking back by absolute URL
+const SITE_BAR = () => BACK_BAR.replace('href="/hub/#/">&#8592; Home', `href="${origin}/hub/#/external">&#8592; Lively`);
+
+function createSiteWindow(url) {
+  const win = new BrowserWindow({
+    width: 1360, height: 900, minWidth: 700, minHeight: 500, title: 'Lively',
+    backgroundColor: '#09090d', titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 16, y: 18 }, show: false,
+    webPreferences: { contextIsolation: true, sandbox: true },
+  });
+  win.once('ready-to-show', () => win.show());
+  win.webContents.on('did-finish-load', () => { win.webContents.executeJavaScript(SITE_BAR()).catch(() => {}); });
+  win.webContents.setWindowOpenHandler(({ url: next }) => {
+    if (next.startsWith(origin)) createWindow(next);
+    else if (isSite(next)) win.loadURL(next);
+    else if (/^https?:/.test(next)) shell.openExternal(next);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, next) => {
+    if (next.startsWith(origin)) { e.preventDefault(); (main && !main.isDestroyed() ? main : createWindow()).loadURL(next); win.close(); return; }
+    if (!isSite(next)) { e.preventDefault(); if (/^https?:/.test(next)) shell.openExternal(next); }
+  });
+  win.loadURL(url);
+  return win;
+}
 
 function createWindow(url = `${origin}/hub/`) {
   const win = new BrowserWindow({
@@ -67,11 +106,12 @@ function createWindow(url = `${origin}/hub/`) {
   // Our own pages open in a new Lively window; anything else goes to the default browser
   win.webContents.setWindowOpenHandler(({ url: next }) => {
     if (next.startsWith(origin)) { createWindow(next); return { action: 'deny' }; }
+    if (isSite(next)) { createSiteWindow(next); return { action: 'deny' }; }
     if (/^https?:/.test(next)) shell.openExternal(next);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (e, next) => {
-    if (!next.startsWith(origin)) { e.preventDefault(); if (/^https?:/.test(next)) shell.openExternal(next); }
+    if (!next.startsWith(origin)) { e.preventDefault(); if (isSite(next)) createSiteWindow(next); else if (/^https?:/.test(next)) shell.openExternal(next); }
   });
   win.loadURL(url);
   return win;
@@ -93,6 +133,7 @@ function buildMenu() {
         { label: 'Home', accelerator: 'CmdOrCtrl+0', click: go('/hub/#/') },
         { label: 'Effects', accelerator: 'CmdOrCtrl+1', click: go('/hub/#/effects') },
         { label: 'Design systems', accelerator: 'CmdOrCtrl+2', click: go('/hub/#/designs') },
+        { label: 'External libraries', accelerator: 'CmdOrCtrl+3', click: go('/hub/#/external') },
         { label: 'Live build', accelerator: 'CmdOrCtrl+B', click: go('/new.html') },
         { label: 'Live build demo page', click: go('/') },
         { type: 'separator' },
