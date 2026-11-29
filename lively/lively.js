@@ -213,9 +213,63 @@
     component.t = setTimeout(() => { if (openPanel === 'library') renderLibrary(); }, 80);
   }
 
+  // External libraries (components/external.json): "load the gsap library" adds its CDN tags to
+  // the page, and they're listed in the session and in the hand-off to Claude
+  const LIBS = {};
+  const loadedLibs = [];
+  function registerLibraries(list) {
+    for (const lib of list || []) {
+      if (!lib.usable || !lib.load.length) continue;
+      LIBS[lib.id] = lib;
+      const a = `(?:${lib.aliases.map((x) => x.replace(/\\\.\?/g, '[. ]?')).join('|')})`; // "anime.js" may arrive as "anime js"
+      LIBRARY.unshift({ cat: 'Libraries', label: `Load ${lib.name}`, ex: `load the ${lib.name.toLowerCase()} library`,
+        re: new RegExp(`\\b(?:(?:use|add|bring in|include) (?:the )?${a} (?:library|lib|package)|(?:load|install|import|plug in) (?:the )?${a}(?: library| lib| package)?)\\b`),
+        ops: () => [{ op: 'lib', id: lib.id }] });
+    }
+  }
+  async function useLibrary(id) {
+    const lib = LIBS[id];
+    if (!lib) return false;
+    if (loadedLibs.includes(id)) { toast(`${lib.name} is already on the page`); return true; }
+    loadedLibs.push(id);
+    try {
+      for (const x of lib.load) {
+        await new Promise((ok, no) => {
+          const n = document.createElement(x.type === 'css' ? 'link' : 'script');
+          n.setAttribute('data-lively-lib', id);
+          if (x.type === 'css') { n.rel = 'stylesheet'; n.href = x.url; }
+          else if (x.type === 'module' && x.as) { n.type = 'module'; n.textContent = `import * as m from '${x.url}'; window.${x.as} = m; dispatchEvent(new Event('lively-lib-${id}'));`; addEventListener(`lively-lib-${id}`, ok, { once: true }); n.onerror = no; document.head.append(n); return; }
+          else { n.src = x.url; if (x.type === 'module') n.type = 'module'; }
+          n.onload = ok; n.onerror = no;
+          document.head.append(n);
+        });
+      }
+      if (lib.init) new Function(lib.init)();
+      toast(`${lib.name} loaded${lib.global ? ` (window.${lib.global})` : ''}`);
+      persist();
+      return true;
+    } catch {
+      loadedLibs.splice(loadedLibs.indexOf(id), 1);
+      toast(`Couldn't load ${lib.name} (needs an internet connection)`);
+      return false;
+    }
+  }
+  // Library commands are side effects, not style changes: run them and drop them from the list
+  function takeLibs(cmds) {
+    let any = false;
+    const rest = cmds.filter((c) => {
+      const libs = (c.ops || []).filter((o) => o.op === 'lib');
+      for (const o of libs) { useLibrary(o.id); any = true; }
+      return !libs.length;
+    });
+    return { rest, any };
+  }
+  const libTag = (x) => (x.type === 'css' ? `<link rel="stylesheet" href="${x.url}">` : x.type === 'module' ? (x.as ? `<script type="module">import * as ${x.as} from '${x.url}'; window.${x.as} = ${x.as};</script>` : `<script type="module" src="${x.url}"></script>`) : `<script src="${x.url}"></script>`);
+
   // Components ship as separate files next to lively.js, listed in components/registry.json
   async function loadComponents() {
     const base = new URL('components/', (script && script.src) || location.href);
+    fetch(new URL('external.json', base)).then((r) => r.json()).then((d) => registerLibraries(d.libraries)).catch(() => {});
     const registry = await fetch(new URL('registry.json', base)).then((r) => r.json()).catch(() => null);
     for (const c of (registry && registry.components) || []) {
       const s = document.createElement('script');
@@ -1566,7 +1620,10 @@
   // Run a phrase straight away on a target (library browser, API)
   function apply(text, target) {
     const regionList = regions();
-    const { cmds, named } = parseFor(text, regionList);
+    const parsed = parseFor(text, regionList);
+    const { named } = parsed;
+    const { rest: cmds, any: libs } = takeLibs(parsed.cmds);
+    if (libs && !cmds.length) return true;
     const t = named || target || lastTarget || root();
     if (cmds.some((c) => c.meta === 'replay')) replay();
     if (!cmds.some((c) => c.ops || c.meta === 'undo' || c.meta === 'reset')) return false;
@@ -1648,15 +1705,20 @@
     fetch(`${ENDPOINT}/session`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ page: location.pathname, updatedAt: new Date().toISOString(), changes: changes(), components: components(), css: supportCss(), log }),
+      body: JSON.stringify({ page: location.pathname, updatedAt: new Date().toISOString(), changes: changes(), components: components(), libraries: loadedLibs.map((id) => ({ id, name: LIBS[id].name, license: LIBS[id].license, tags: LIBS[id].load.map(libTag) })), css: supportCss(), log }),
     }).catch(() => {});
   }
 
   function forClaude() {
     const list = changes();
     const comps = components();
-    if (!list.length && !comps.length) return 'No Lively changes yet.';
+    if (!list.length && !comps.length && !loadedLibs.length) return 'No Lively changes yet.';
     const lines = [];
+    if (loadedLibs.length) {
+      lines.push('Add these external libraries to the page (or install them with npm if the project uses a bundler):', '');
+      for (const id of loadedLibs) lines.push(`- ${LIBS[id].name} (${LIBS[id].license}, ${LIBS[id].site})`, '```html', ...LIBS[id].load.map(libTag), ...(LIBS[id].init ? [`<script>${LIBS[id].init}</script>`] : []), '```');
+      lines.push('');
+    }
     if (comps.length) {
       lines.push('Add these new components (Tailwind CSS markup) to the page, converted to this project\'s framework and styling approach:', '');
       for (const c of comps) {
@@ -2591,6 +2653,11 @@
     if (cmds.some((c) => c.meta === 'replay')) replay();
     if (cmds.length && cmds.every((c) => c.meta === 'replay')) return;
 
+    if (cmds.some((c) => c.ops?.some((o) => o.op === 'lib'))) {
+      const { rest } = takeLibs(cmds);
+      if (!rest.length) { log.push({ at: new Date().toISOString(), said: text }); return; }
+      cmds.splice(0, cmds.length, ...rest);
+    }
     if (cmds.length) {
       const needsTarget = cmds.some((c) => c.ops && c.ops.some((o) => o.op !== 'show' && !o.target));
       if (needsTarget && !target) return askWhere(base, cmds, regionList, text);
@@ -2839,6 +2906,8 @@
     replay,
     changes,
     forClaude,
+    useLibrary,
+    libraries: () => Object.values(LIBS).map(({ id, name, license }) => ({ id, name, license, loaded: loadedLibs.includes(id) })),
     library: () => LIBRARY.filter((r) => r.ex).map(({ cat, label, ex }) => ({ cat, label, example: ex })),
   };
 })();
