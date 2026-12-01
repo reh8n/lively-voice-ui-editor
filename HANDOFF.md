@@ -8,6 +8,7 @@
 - **Bug fixed**: in the app, the empty Live build page never loaded settings, so voice stayed off. Also the centre builder made every utterance a component search.
 - **Auto-update** (`electron/updater.cjs`): checks `api.github.com/repos/reh8n/lively-voice-ui-editor/releases/latest` 8 s after launch and every 6 h, plus Lively › Check for Updates…. Needs the release to carry `Lively-<v>-arm64-mac.zip` (`npm run dist` now builds dmg + zip). Verifies the asset sha256 digest, unzips with ditto, swaps the bundle after quit, reopens. Falls back to the release page when running from the DMG or a read-only folder. `LIVELY_UPDATE_TEST=auto` auto-accepts (testing).
 - Tests used (scratchpad, not committed): headless Chrome with a fake recogniser and with fake mic audio (`say` → wav), and a stand-in OpenAI server via `OPENAI_BASE_URL`.
+- **Released v0.2.0** (2026-12-01): https://github.com/reh8n/lively-voice-ui-editor/releases/tag/v0.2.0 (dmg + mac zip). Self-update tested for real: a copy relabelled 0.1.9 downloaded the release zip, swapped itself to 0.2.0 and reopened (~110 s, signature still valid). Installs of 0.1.0 have no updater, so they need this DMG installed once by hand.
 - **Not verified**: real model output and real transcription (no API key on this machine); a real microphone in the app.
 
 Branch: `feat/library-app` (git repo created 2026-11-29; nothing pushed, no remote).
