@@ -772,17 +772,25 @@
     // Layout
     // "Center it": the element moves to the middle of what holds it, and its content centres too
     center(st, el) {
+      if (el === root() || el === document.body) return centerPage(st, false);
       centerContent(st, el, false);
-      if (el !== root() && el !== document.body) centerSelf(st, el);
+      centerSelf(st, el);
     },
     // "Center it on the screen": the middle of the viewport, both ways
     'center-screen'(st, el) {
       const r = root();
-      if (el === r || el === document.body) return centerContent(st, r, true);
+      if (el === r || el === document.body) return centerPage(st, true);
       centerContent(st, el, false);
-      // Every wrapper between it and the page centres it too, so it lands mid-screen however deep it is
-      for (let n = el; n && n !== r && n !== document.body; n = n.parentElement) centerSelf(st, n);
-      centerContent(st, r, true);
+      centerSelf(st, el);
+      // Wrappers narrower than what holds them centre too, so it lands mid-screen however deep it is
+      for (let n = el.parentElement; n && n !== r && n !== document.body; n = n.parentElement) {
+        const p = n.parentElement;
+        if (p && n.getBoundingClientRect().width < p.getBoundingClientRect().width - 2) centerSelf(st, n);
+      }
+      // The page centres up/down only: its full-width sections keep their width
+      if (!/flex/.test(getComputedStyle(r).display)) { set(st, r, 'display', 'flex'); set(st, r, 'flex-direction', 'column'); }
+      if (/column/.test(get(st, r, 'flex-direction'))) set(st, r, 'justify-content', 'center');
+      set(st, r, 'min-height', '100vh');
     },
     left(st, el) {
       set(st, el, 'text-align', 'left');
@@ -824,6 +832,27 @@
       set(st, el, 'align-items', 'center');
     }
     if (vertical) set(st, el, 'min-height', '100vh');
+  }
+
+  // The whole screen: what's on it moves to the middle. Full-width sections keep their width
+  // (they're already centred); anything narrower moves to the middle; with vertical, up/down too.
+  function centerPage(st, vertical) {
+    const r = root();
+    set(st, r, 'text-align', 'center');
+    if (!/flex/.test(getComputedStyle(r).display)) { set(st, r, 'display', 'flex'); set(st, r, 'flex-direction', 'column'); }
+    const rw = r.getBoundingClientRect().width;
+    const shown = (n) => n && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|LINK)$/.test(n.tagName) && !n.closest('[data-lively-ui]') && !n.hasAttribute('data-lv-preview') && n.getBoundingClientRect().height > 0;
+    for (let kid of r.children) {
+      if (!shown(kid)) continue;
+      // Full-width wrappers holding one thing: look inside for what actually sits off to one side
+      for (let d = 0; d < 4 && kid.getBoundingClientRect().width >= rw - 2 && kid.children.length === 1 && shown(kid.firstElementChild); d++) kid = kid.firstElementChild;
+      if (kid.getBoundingClientRect().width < rw - 2) centerSelf(st, kid);
+    }
+    if (vertical) {
+      if (/column/.test(get(st, r, 'flex-direction'))) set(st, r, 'justify-content', 'center');
+      else set(st, r, 'align-items', 'center');
+      set(st, r, 'min-height', '100vh');
+    }
   }
 
   // Centre an element within its parent, whatever layout the parent uses
@@ -1231,6 +1260,7 @@
   // Targets: what the user is pointing at, or what they named.
 
   const root = () => document.querySelector('[data-lively-root]') || document.querySelector('main') || document.body;
+  const SCREEN_AS_PLACE = /\b(?:on|in|to|of|across|within|fill(?:s|ing)?|cover(?:s|ing)?|the middle of|the cent(?:er|re) of)\s+(?:the\s+)?(?:whole\s+|entire\s+)?(?:screen|page|viewport|window)\b/g;
   const ROOT_WORDS = /\b(whole page|entire page|the page|page|whole screen|the screen|screen|everything|whole thing|the app|app)\b/;
   const TAG_NAMES = { NAV: ['nav bar', 'navbar', 'navigation', 'nav', 'menu bar', 'top bar'], HEADER: ['header', 'top bar'], FOOTER: ['footer'] };
 
@@ -1274,7 +1304,8 @@
       if (r.ref && !ref) continue;
       return { el: r.el, start: m.index, end: m.index + m[0].length, ref, fx: r.fx };
     }
-    if (ROOT_WORDS.test(text)) return { el: root() };
+    // "Center it on the screen" / "make it fill the page" are about it, not the screen
+    if (ROOT_WORDS.test(text.replace(SCREEN_AS_PLACE, ' '))) return { el: root() };
     return null;
   }
   const findNamed = (text, regionList) => findNamedSpan(text, regionList)?.el || null;
@@ -1850,7 +1881,7 @@
     .sel-name { overflow: hidden; text-overflow: ellipsis; }
     .hud.hands .mic { background: #e5484d; }
     .hud.hands.heard .mic { box-shadow: 0 0 0 7px rgba(229,72,77,.35); }
-    .convo { position: fixed; left: 16px; bottom: 84px; z-index: 2147483000; width: min(340px, calc(100vw - 32px)); max-height: min(52vh, 460px);
+    .convo { position: fixed; left: 16px; top: 44px; z-index: 2147483000; width: min(340px, calc(100vw - 32px)); max-height: min(46vh, 420px);
       display: flex; flex-direction: column; border-radius: 18px; font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px);
       transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
     .convo.on { opacity: 1; pointer-events: auto; transform: none; }
@@ -1983,7 +2014,7 @@
     .b-chips .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9d98b8; font-weight: 600; margin-bottom: 8px; }
     .b-foot { margin-top: 12px; font-size: 11px; color: #9d98b8; display: flex; gap: 12px; flex-wrap: wrap; }
     .b-status { margin-left: auto; color: #c9c5e0; }
-    @media (max-width: 640px) { .sel { max-width: 110px; } .convo { bottom: 72px; } }
+    @media (max-width: 640px) { .sel { max-width: 110px; } }
     @media (max-width: 520px) { .hud { bottom: 12px; } .line .keys { display: none; } .panel, .builder { bottom: 72px; } .builder.center { padding: 20px; } }
   </style>
 
@@ -2045,7 +2076,7 @@
   <div class="hud glass">
     <button class="mic" title="Hold to talk, or tap to talk hands-free">${svg('mic', 18)}</button>
     <div class="body">
-      <div class="line"><span class="keys">Click something, then hold <kbd>⌥</kbd> and talk · tap the mic to talk hands-free · <kbd>Esc</kbd> whole screen</span></div>
+      <div class="line"><span class="keys">Click something, hold <kbd>⌥</kbd> and talk · <kbd>Esc</kbd> = whole screen</span></div>
       <input class="typed" placeholder="Describe a change, e.g. make this bigger and glassy" hidden>
       <div class="chips"></div>
     </div>
@@ -2308,8 +2339,8 @@
 
   const built = []; // { el, item, description, tailored }
   const SUGGESTIONS = ['A hero section with a signup button', 'A pricing table with three tiers', 'A login form', 'Testimonials from customers', 'A feature grid', 'An FAQ', 'A newsletter signup', 'A footer with links'];
-  const BUILD_NOUNS = /\b(section|hero|header|navbar|nav bar|navigation|footer|pricing|table|form|login|log in|sign ?in|sign ?up|signup|card|cards|testimonials?|faq|features?|grid|gallery|modal|dialog|banner|cta|call to action|newsletter|team|stats|blog|product|cart|sidebar|tabs|timeline|stepper|alert|toast|avatar|list|menu|dropdown|pagination|breadcrumbs?|carousel|empty state|404|page|panel|widget|component|block|accordion|contact|chat|calendar|profile|dashboard|search bar)\b/i;
-  const BUILD_RE = /^\s*(?:(?:can you|could you|please|let's|lets|now)\s+)*(?:add|insert|build|create|make|put in|give me|i want|i need|we need|drop in|show me)\s+(?:a|an|some|another)\s+(.{3,})$/i;
+  const BUILD_NOUNS = /\b(section|hero|header|navbar|nav bar|navigation|footer|pricing|table|form|login|log in|sign ?in|sign ?up|signup|card|cards|testimonials?|faq|features?|grid|gallery|modal|dialog|banner|cta|call to action|newsletter|team|stats|blog|product|cart|sidebar|tabs|timeline|stepper|alert|toast|avatar|list|menu|dropdown|pagination|breadcrumbs?|carousel|empty state|404|page|panel|widget|component|block|accordion|contact|chat|calendar|profile|dashboard|search bar|website|site|landing|portfolio|app|homepage|home page|store|shop)\b/i;
+  const BUILD_RE = /^\s*(?:(?:can you|could you|please|let's|lets|now)\s+)*(?:add|insert|build|create|make|design|put in|give me|i want|i need|we need|drop in|show me)\s+(?:me\s+|us\s+)?(?:a|an|some|another)\s+(.{3,})$/i;
   let twReady = null;
   let preview = null; // { slot, item, results, description }
   let builderMode = null; // 'center' | 'docked' | null
@@ -2399,7 +2430,7 @@
     const r = root();
     // Built components count even mid-animation (height can still be 0 while they grow in)
     return ![...r.children].some((c) => !c.closest('[data-lively-ui]') && !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(c.tagName)
-      && ((c.hasAttribute('data-lv-component') && !c.hasAttribute('data-lv-preview')) || c.getBoundingClientRect().height > 0));
+      && !c.hasAttribute('data-lv-preview') && (c.hasAttribute('data-lv-component') || c.getBoundingClientRect().height > 0));
   }
 
   // Where a new component goes: navs at the top, footers at the bottom, everything else after what you last touched
@@ -2472,6 +2503,12 @@
     }, 160);
   }
 
+  // "a pricing table with three tiers" -> "pricing table"
+  function shortName(text) {
+    const t = text.toLowerCase().replace(/^\s*(?:(?:an?|some|the|another)\s+)/, '').split(/\s+(?:with|for|that|which|where|showing|about|and|in|on|using|like)\s+/)[0];
+    return t.split(/\s+/).slice(0, 4).join(' ') || 'component';
+  }
+
   // A component made from scratch (no catalog match) still needs an item for the hand-off
   const GENERATED = { id: 'generated', name: 'Generated', lib: 'AI', license: 'yours', source: null, category: 'generated', html: '' };
 
@@ -2507,6 +2544,8 @@
     preview = null;
     slot.removeAttribute('data-lv-preview');
     const b = { el: slot, item, description: text, tailored: false };
+    // Named after what was asked for, so "the pricing table" finds it later
+    if (!slot.dataset.livelyName) slot.dataset.livelyName = shortName(text);
     built.push(b);
     actions.push({ built: b });
     version++;
@@ -2518,7 +2557,7 @@
     persist();
     // Spoken builds put the builder away so the page has the room; typed ones keep it for the next
     if (m && builderMode) setBuilder(null);
-    tell(m, item === GENERATED || item.id === 'generated' ? `Building ${text}…` : `Building ${text} (starting from ${item.name})…`, 'busy');
+    tell(m, fromScratch(b) ? `Building ${text}…` : `Building ${text} (starting from ${item.name})…`, 'busy');
     await tailor(b, m);
   }
 
@@ -2605,14 +2644,17 @@
     return cleanHtml(raw);
   }
 
+  // Whole pages are better written fresh than stretched from one catalog section
+  const fromScratch = (b) => b.item.id === 'generated' || /\b(page|website|site|landing|portfolio|homepage|app)\b/i.test(b.description);
+
   // With a key, the model rewrites the picked component (or writes one from scratch) to match
   let warnedNoKey = false;
   async function tailor(b, m) {
     shimmerEl = b.el;
     $('.b-status').textContent = 'Writing it…';
     try {
-      const fromScratch = b.item.id === 'generated';
-      await streamInto(b.el, { mode: 'build', description: b.description, name: fromScratch ? null : b.item.name, html: fromScratch ? null : b.item.html });
+      const scratch = fromScratch(b);
+      await streamInto(b.el, { mode: 'build', description: b.description, name: scratch ? null : b.item.name, html: scratch ? null : b.item.html });
       b.tailored = true;
       version++;
       $('.b-status').textContent = 'Built';
@@ -2751,8 +2793,9 @@
     if (mode === 'voice' && noVoice()) mode = 'type';
     closeBubble();
     const target = selection();
-    // The big "What are we building?" card: everything said describes a component
-    S = { mode, target, named: null, chain: chainFrom(target), chainIdx: 0, base: clone(history[histIdx]), at: version, key: '', cmds: [], text: '', regions: regions(), working: null, build: builderMode === 'center', handsFree: !!opts.handsFree, you: null };
+    // What's said is read the same everywhere: edits apply to the selection, descriptions build
+    S = { mode, target, named: null, chain: chainFrom(target), chainIdx: 0, base: clone(history[histIdx]), at: version, key: '', cmds: [], text: '', regions: regions(), working: null, build: false, handsFree: !!opts.handsFree, you: null };
+    if (builderMode === 'center') setBuilder(null, false);
     ui.hud.classList.add('live');
     setChips([]);
     if (mode === 'type') {
@@ -2901,6 +2944,7 @@
       else cancel();
     }
     reset();
+    backToStart();
   }
 
   function heard(text) {
@@ -3118,6 +3162,14 @@
       return;
     }
     S.building = null;
+    // On an empty page, naming a kind of thing ("a dark hero section") describes what to build
+    if (isEmptyPage() && BUILD_NOUNS.test(text) && text.trim().length > 6) {
+      if (S.key) { S.key = ''; S.cmds = []; render(S.base); }
+      S.building = text.trim().replace(/^\s*(?:(?:can you|could you|please|let's|lets|now|okay|ok|so|um|uh)\s+)*(?:add|insert|build|create|make|put in|give me|i want|i need|we need|drop in|show me)\s+/i, '');
+      setChips([{ label: 'Build' }]);
+      describeLive(S.building);
+      return;
+    }
 
     const { cmds, named } = parseFor(text, S.regions);
     S.named = named && !isWhole(named) ? named : named ? root() : null;
@@ -3167,6 +3219,12 @@
     render(history[histIdx]);
     if (s.you) s.you.remove();
     reset();
+    backToStart();
+  }
+
+  // An empty page with nothing on the way: show "What are we building?" again
+  function backToStart() {
+    setTimeout(() => { if (!S && !talk && !preview && !builderMode && isEmptyPage()) setBuilder('center', false); }, 300);
   }
 
   // ---------------------------------------------------------------------------
@@ -3181,7 +3239,7 @@
     const text = s.text.trim();
     reset();
     if (s.answered != null) { if (s.you) s.you.classList.remove('live'); return pickOption(s.answered); }
-    if (!text) { render(history[histIdx]); if (s.you) s.you.remove(); return; }
+    if (!text) { render(history[histIdx]); if (s.you) s.you.remove(); backToStart(); return; }
     youSaid(s, text, true);
     if (CANCEL_RE.test(text)) { render(history[histIdx]); say('lv', 'Okay, ignored that.'); return; }
     const m = say('lv', 'On it…', 'busy');

@@ -69,10 +69,12 @@ class OpenAIError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 const openaiKey = () => config.openaiKey || process.env.OPENAI_API_KEY || null;
+// Overridable for local testing against a stand-in server
+const OPENAI_BASE = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
 
 async function openai(pathname, init = {}, key = openaiKey()) {
   if (!key) throw new OpenAIError(0, 'no key');
-  const res = await fetch(`https://api.openai.com/v1${pathname}`, { ...init, headers: { authorization: `Bearer ${key}`, ...(init.headers || {}) } });
+  const res = await fetch(`${OPENAI_BASE}${pathname}`, { ...init, headers: { authorization: `Bearer ${key}`, ...(init.headers || {}) } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new OpenAIError(res.status, data.error?.message || res.statusText);
   return data;
@@ -316,7 +318,7 @@ async function llmStream({ system, user, maxTokens }, onText, signal) {
   if (config.provider === 'openai') {
     const key = openaiKey();
     if (!key) throw new OpenAIError(0, 'no key');
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    const res = await fetch(`${OPENAI_BASE}/chat/completions`, {
       method: 'POST',
       signal,
       headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
