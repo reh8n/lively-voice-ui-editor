@@ -16,18 +16,33 @@ Use **Chrome or Safari** for voice (it uses the browser's Web Speech API; in Chr
 
 | Do this | To |
 |---|---|
-| Hold **⌥ Option** (or the mic button) and talk | Speak a change; release to keep it |
+| **Click** anything | Select it. It stays selected, so "it" and "this" mean it until you click something else |
+| **Esc** | Select the whole screen ("center it on the screen", "make it dark") |
+| Double-click | Select what holds the selection |
+| **⌘-click** | Use the page itself (follow a link, press a button) |
+| Tap the mic, or double-tap **⌥** | Talk hands-free: every pause acts on what you just said while it keeps listening |
+| Hold **⌥ Option** (or the mic button) and talk | Push-to-talk: one change, release to keep it |
 | Press **/** and type | Same thing, typed |
-| Point at something while you talk | Make "this" mean that element |
 | **↑ / ↓** while talking | Grow or shrink the selection to the parent or child |
 | **+** button, or say "add a pricing section" | Build a new component |
-| Grid button | Browse every phrase and try it on the selected element |
-| Gear button | Add your Anthropic API key and pick a model |
-| **Esc** | Throw away the change you're making, or close a panel |
+| Grid button, or the selection pill | See what's selected, its parts, and phrases that suit it |
+| Gear button | Add your Anthropic or OpenAI key and pick a model |
 | Undo button, "undo", or **⌘⌥Z** | Step back, including removing a built component |
 | Copy button | Copy everything for Claude to write into your code |
 
-You can also name parts of the page instead of pointing: "make the **nav bar** dark", "move the **stats** to the top". Names come from `data-lively-name`, `aria-label`, `id`, and tags like `nav` and `footer`.
+### Talking hands-free
+
+Talk to it like a chat assistant: "build me a landing page for a coffee shop" … "make the heading bigger" … "add a pricing table below it" … "center it on the screen". Each sentence is acted on as soon as you pause, while the mic keeps listening, and a conversation panel shows what you said and what Lively did. Sentences run in order, so "build a pricing table" then "make it blue" turns the new table blue. Builds and rewrites stream onto the page as the model writes them. Say "never mind" to drop a sentence.
+
+What each sentence does: library phrases (sizes, colours, glass, motion, centering…) apply instantly to the selection; "add/build a …" builds a new component; anything else said about something Lively built rewrites that component in place ("swap the buttons for an email signup"); anything else goes to the model as style changes. Everything is undoable.
+
+You can also name parts of the page instead of clicking: "make the **nav bar** dark", "move the **stats** to the top". Names come from `data-lively-name`, `aria-label`, `id`, and tags like `nav` and `footer`.
+
+## Desktop app
+
+Download the latest `.dmg` from [Releases](https://github.com/reh8n/lively-voice-ui-editor/releases) (Apple silicon, macOS 14+), drag Lively into Applications, then right-click → Open the first time (it isn't notarized). Voice in the app uses OpenAI speech-to-text, so add an OpenAI key in settings.
+
+The app keeps itself up to date: on launch and every few hours it checks this repository's latest release, and when there's a newer one it offers **Update and restart** (or Lively › Check for Updates…). It downloads the release's mac `.zip`, checks its sha256, swaps itself in place and reopens. Run from source with `npm run app`; build with `npm run dist`.
 
 ## The phrase library
 

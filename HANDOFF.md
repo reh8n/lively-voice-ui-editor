@@ -1,5 +1,15 @@
 # Lively — handoff
 
+## Voice build + auto-update (branch `feat/voice-build`, 2026-12-01)
+- **Selection model** (`lively/lively.js`): click selects and it stays selected (solid outline + pill in the HUD); Esc = whole screen; double-click = parent; ⌘-click passes through to the page. Every utterance acts on the selection unless it names something ("the footer"). Built components get `data-lively-name` from what was asked ("pricing table").
+- **Centering**: `center` moves the element within its parent and centres its content; `center-screen` ("center it on the screen", "in the middle of the page") also centres up/down. Whole screen: narrow children move to the middle, full-width sections keep their width. "on the screen" no longer retargets the whole page.
+- **Hands-free**: tap the mic / double-tap ⌥ / Talk button. Chrome: continuous recogniser, final result = sentence. Desktop app: loudness-based sentence detection (750 ms pause), partial transcripts every ~1.1 s, final per sentence. Sentences queue and run in order; a conversation panel (top-left) logs what was said and done. "never mind" drops one.
+- **Streaming**: `POST /lively/compose {stream:true, mode:'build'|'edit'}` streams plain HTML (Anthropic `messages.stream` / OpenAI SSE). Builds stream into the slot; unknown phrases about a built component rewrite it in place (undoable). Pages/sites are written from scratch; sections start from the catalog match.
+- **Bug fixed**: in the app, the empty Live build page never loaded settings, so voice stayed off. Also the centre builder made every utterance a component search.
+- **Auto-update** (`electron/updater.cjs`): checks `api.github.com/repos/reh8n/lively-voice-ui-editor/releases/latest` 8 s after launch and every 6 h, plus Lively › Check for Updates…. Needs the release to carry `Lively-<v>-arm64-mac.zip` (`npm run dist` now builds dmg + zip). Verifies the asset sha256 digest, unzips with ditto, swaps the bundle after quit, reopens. Falls back to the release page when running from the DMG or a read-only folder. `LIVELY_UPDATE_TEST=auto` auto-accepts (testing).
+- Tests used (scratchpad, not committed): headless Chrome with a fake recogniser and with fake mic audio (`say` → wav), and a stand-in OpenAI server via `OPENAI_BASE_URL`.
+- **Not verified**: real model output and real transcription (no API key on this machine); a real microphone in the app.
+
 Branch: `feat/library-app` (git repo created 2026-11-29; nothing pushed, no remote).
 
 ## Done

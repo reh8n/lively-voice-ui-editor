@@ -1,9 +1,11 @@
 // Lively desktop app: runs the Lively server in a utility process and opens the
 // Library (/hub/). "Live build" in the Library opens the voice builder (/new.html).
+// Updates itself from the public GitHub releases (see updater.cjs).
 
 const { app, BrowserWindow, Menu, shell, session, systemPreferences, utilityProcess, dialog } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+const updater = require('./updater.cjs');
 
 const ROOT = path.join(__dirname, '..');
 let server = null;
@@ -124,7 +126,21 @@ function focused() {
 function buildMenu() {
   const go = (p) => () => focused().loadURL(`${origin}${p}`);
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { role: 'appMenu' },
+    {
+      label: app.name,
+      submenu: [
+        { role: 'about' },
+        { label: 'Check for Updates…', click: () => updater.check({ manual: true }) },
+        { type: 'separator' },
+        { role: 'services' },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        { role: 'quit' },
+      ],
+    },
     { role: 'fileMenu' },
     { role: 'editMenu' },
     {
@@ -164,6 +180,8 @@ app.whenReady().then(async () => {
   main = createWindow();
   main.on('closed', () => { main = null; });
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) main = createWindow(); });
+  // New versions come from the public GitHub releases
+  updater.start();
 });
 
 app.on('before-quit', () => { app.isQuitting = true; server?.kill(); });
