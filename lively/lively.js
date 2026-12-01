@@ -3462,7 +3462,8 @@
     micDownAt = performance.now();
     micWasTalking = !!talk;
     if (talk || S) return;
-    if (noVoice()) return start('type');
+    // No way to listen yet (the app without an OpenAI key): say how to turn it on
+    if (noVoice()) return startTalk();
     start('voice');
   });
   ui.mic.addEventListener('pointerup', () => {
