@@ -135,3 +135,7 @@ Everything is saved to `.lively/session.json`:
 - **Supporting CSS:** keyframes and hover rules the changes rely on.
 
 Ask Claude Code to "apply the Lively session", or paste what the copy button gives you, and it writes it into your code in your own framework and styling approach. A dedicated Claude Code skill for this is the next step.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party code, models and photos keep their own licences: see `library/CREDITS.md`, `lively/vendor/README.md` and `lively/components/media/README.md`.

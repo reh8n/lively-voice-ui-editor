@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "description": "Talk to your UI while it changes — a push-to-talk live editing overlay for front-end dev.",
   "type": "module",
+  "license": "MIT",
+  "author": "Rehan Ali",
   "scripts": {
     "dev": "node server.js demo",
     "app": "electron .",
