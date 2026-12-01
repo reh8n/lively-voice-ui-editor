@@ -3,6 +3,7 @@
 //   POST /lively/session  — writes the current changes to .lively/session.json for Claude Code
 //   GET/POST /lively/config — the AI provider (Anthropic or OpenAI), keys and model, set from Lively's settings panel
 //   POST /lively/transcribe — speech to text with OpenAI, for browsers without speech recognition (the desktop app)
+//   POST /lively/compose  — writes a component's HTML (build from a description, or edit one); {stream:true} streams it as text
 //   /hub/     — the Lively library home page (effects + design systems), /designs/ — the design system files
 //
 // Usage: node server.js [folder] [--port 4400]
@@ -127,6 +128,8 @@ async function transcribe(audio, type) {
     const form = new FormData();
     form.append('file', new Blob([audio], { type }), `speech.${/mp4/.test(type) ? 'mp4' : /ogg/.test(type) ? 'ogg' : 'webm'}`);
     form.append('model', model);
+    // Bias toward UI words people say while building ("navbar", "hero", "glassmorphism")
+    form.append('prompt', 'Building a web page by voice: navbar, hero section, pricing table, call to action, glassmorphism, gradient, padding, centered, footer, Tailwind.');
     try {
       return (await openai('/audio/transcriptions', { method: 'POST', body: form })).text || '';
     } catch (error) {
@@ -189,11 +192,11 @@ const RESULT = {
 
 function systemPrompt(catalog = {}) {
   const list = (xs) => (xs && xs.length ? xs.join(', ') : '(none)');
-  return `You are the intent parser inside Lively, a live voice editor for front-end developers. The developer is pointing at an element on their page and speaking a change. The page morphs to whatever ops you return, so return concrete, tasteful values.
+  return `You are the intent parser inside Lively, a live voice editor for front-end developers. The developer has selected an element on their page (pointingAt; "the whole screen" means the page itself) and is speaking a change to it. The page morphs to whatever ops you return, so return concrete, tasteful values.
 
 Ops (unused fields are null):
 - scale {mode: all|text|spacing|width|height, factor}: proportional size change. factor 1.08 = a bit, 1.18 = normal, 1.4 = a lot; below 1 shrinks.
-- preset {name, value?}: one of: ${list(catalog.presets)}. value is an optional colour for presets that take one (neon, gradient).
+- preset {name, value?}: one of: ${list(catalog.presets)}. value is an optional colour for presets that take one (neon, gradient). "center" centres the element inside what holds it (and its content); "center-screen" puts it in the middle of the screen both ways — use that for "centre it on the screen/page", "in the middle".
 - animate {name, stagger}: one of: ${list(catalog.animations)}, or "none" to stop. stagger=true runs it on the children one after another.
 - hover {name}: hover/press effect, one of: ${list(catalog.hovers)}, or "none".
 - speed {factor}: animation speed; below 1 is faster.
@@ -305,6 +308,80 @@ async function compose({ description, html, name }) {
   if (out.refusal) throw Object.assign(new Error(`${aiName()} declined that request.`), { refusal: true });
   if (out.empty) throw new SyntaxError('empty');
   return out.value;
+}
+
+// Streaming: the HTML arrives as plain text, so the page can build it while it's written.
+// Calls onText(delta) for each piece; resolves when the model is done.
+async function llmStream({ system, user, maxTokens }, onText, signal) {
+  if (config.provider === 'openai') {
+    const key = openaiKey();
+    if (!key) throw new OpenAIError(0, 'no key');
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      signal,
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model: config.openaiModel, max_completion_tokens: maxTokens, stream: true, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new OpenAIError(res.status, data.error?.message || res.statusText);
+    }
+    const decoder = new TextDecoder();
+    let buf = '';
+    for await (const chunk of res.body) {
+      buf += decoder.decode(chunk, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line.startsWith('data:')) continue;
+        const payload = line.slice(5).trim();
+        if (payload === '[DONE]') return;
+        try {
+          const delta = JSON.parse(payload).choices?.[0]?.delta?.content;
+          if (delta) onText(delta);
+        } catch { /* partial line */ }
+      }
+    }
+    return;
+  }
+  client ||= makeClient(config.apiKey);
+  const model = config.model;
+  const stream = client.beta.messages.stream({
+    model,
+    max_tokens: maxTokens,
+    output_config: { effort: 'low' },
+    system,
+    messages: [{ role: 'user', content: user }],
+  }, { signal });
+  stream.on('text', (delta) => onText(delta));
+  const final = await stream.finalMessage();
+  if (final.stop_reason === 'refusal') throw Object.assign(new Error(`${aiName()} declined that request.`), { refusal: true });
+}
+
+const HTML_RULES = `Use Tailwind CSS v4 utility classes for all styling (the page compiles them live). Write short, realistic copy — never lorem ipsum. Images: keep existing URLs, or use https://picsum.photos/seed/<word>/<w>/<h>. No <html>, <head>, <body>, <script>, <style> or inline event handlers. Output ONLY the HTML, starting with "<" — no markdown fences, no explanation. Write it top to bottom in reading order, so it can be shown while you write it.`;
+
+// mode "build": a new component from a description (optionally starting from a catalog match)
+// mode "edit": rewrite an existing component the way the developer said
+function composePrompt({ mode, description, instruction, html, name, page }) {
+  if (mode === 'edit') {
+    return {
+      system: `You edit one component of a web page that a developer is building by voice, live. Apply exactly the change they asked for and keep everything else the same: structure, copy, classes and images, except where the change needs otherwise. The element marked data-lv-selected="" is what they are pointing at; "this" or "it" means that element unless they name something else. Keep the data-lv-selected attribute where it is. ${HTML_RULES}`,
+      user: JSON.stringify({ change: instruction, component: html, page }),
+    };
+  }
+  return {
+    system: `You build components for a web page that a developer is describing by voice, live. ${html ? 'Start from the given Tailwind component: keep its structure and quality, and change copy, item counts, labels, icons and colours to fit the description.' : 'Design it from scratch: modern, clean, well spaced, responsive, accessible.'} Build only what was described (one section unless they ask for a whole page). It should fill the width it's given and centre its own content sensibly. ${HTML_RULES}`,
+    user: JSON.stringify({ description, startingComponent: name || null, html: html || null, page }),
+  };
+}
+
+async function composeStream(body, res, signal) {
+  // Headers wait for the first piece, so a bad key still comes back as a normal JSON error
+  const head = () => { if (!res.headersSent) res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }); };
+  await llmStream({ ...composePrompt(body), maxTokens: 16000 }, (delta) => { head(); res.write(delta); }, signal);
+  head();
+  res.end();
 }
 
 const NO_KEY ='Add your Anthropic or OpenAI API key in Lively settings (gear icon) to handle phrases the library doesn\'t know. Library phrases still work.';
@@ -494,6 +571,23 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/lively/catalog/theme.css') return send(res, 200, await fs.readFile(path.join(here, 'catalog', 'theme.css'), 'utf8').catch(() => ''), 'text/css');
     if (req.method === 'POST' && url.pathname === '/lively/compose') {
       const body = await readJson(req);
+      if (body.stream) {
+        const abort = new AbortController();
+        res.on('close', () => { if (!res.writableEnded) abort.abort(); });
+        const started = Date.now();
+        try {
+          await composeStream(body, res, abort.signal);
+          console.log(`compose ${body.mode || 'build'} "${body.description || body.instruction}" streamed (${Date.now() - started}ms)`);
+        } catch (error) {
+          if (abort.signal.aborted) return;
+          const [status, message, code] = error.refusal ? [422, error.message] : apiError(error);
+          console.error(message);
+          // Headers already went out: say so in-band, the page looks for this marker
+          if (res.headersSent) { res.end(`\n<!--lively-error ${JSON.stringify({ error: message, code, status })}-->`); return; }
+          return send(res, status, { error: message, code });
+        }
+        return;
+      }
       try {
         const result = await compose(body);
         console.log(`compose "${body.description}" from ${body.name}: ${result.summary}`);

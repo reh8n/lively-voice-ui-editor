@@ -284,11 +284,13 @@
 
   const DISCRETE = new Set([
     'display', 'flex-direction', 'flex-wrap', 'order', 'grid-template-columns', 'justify-content',
-    'align-items', 'text-align', 'text-transform', 'text-decoration', 'overflow', 'pointer-events',
+    'align-items', 'align-self', 'justify-self', 'justify-items', 'align-content', 'text-align', 'text-transform', 'text-decoration', 'overflow', 'pointer-events',
     'background-image', 'background-clip', 'font-family', 'font-style', 'visibility', 'position', 'z-index', 'transition',
     'border-top-style', 'border-right-style', 'border-bottom-style', 'border-left-style', ...ANIM_PROPS,
   ]);
-  const LAYOUT = new Set(['order', 'grid-template-columns', 'flex-direction', 'display', 'flex-wrap']);
+  const LAYOUT = new Set(['order', 'grid-template-columns', 'flex-direction', 'display', 'flex-wrap', 'justify-content', 'align-items', 'justify-items', 'align-content']);
+  // Props that move the element itself inside its parent: its siblings (and it) slide to their new places
+  const SELF_LAYOUT = new Set(['align-self', 'justify-self']);
   const camel = (p) => (p.startsWith('--') ? p : p.replace(/-([a-z])/g, (_, c) => c.toUpperCase()));
 
   function setInline(el, prop, value) {
@@ -355,6 +357,7 @@
         if ((before[p] ?? orig.get(id).inline[p]) !== v) {
           target[p] = v;
           if (LAYOUT.has(p)) flipParents.add(p === 'order' ? el.parentElement : el);
+          if (SELF_LAYOUT.has(p)) flipParents.add(el.parentElement);
         }
       }
       if (Object.keys(target).length) jobs.push([el, target]);
@@ -767,9 +770,19 @@
     'text-shadow': style({ 'text-shadow': '0 2px 12px rgba(0, 0, 0, 0.25)' }),
     'no-text-shadow': style({ 'text-shadow': 'none' }),
     // Layout
+    // "Center it": the element moves to the middle of what holds it, and its content centres too
     center(st, el) {
-      set(st, el, 'text-align', 'center');
-      if (/flex|grid/.test(getComputedStyle(el).display)) { set(st, el, 'justify-content', 'center'); set(st, el, 'align-items', 'center'); }
+      centerContent(st, el, false);
+      if (el !== root() && el !== document.body) centerSelf(st, el);
+    },
+    // "Center it on the screen": the middle of the viewport, both ways
+    'center-screen'(st, el) {
+      const r = root();
+      if (el === r || el === document.body) return centerContent(st, r, true);
+      centerContent(st, el, false);
+      // Every wrapper between it and the page centres it too, so it lands mid-screen however deep it is
+      for (let n = el; n && n !== r && n !== document.body; n = n.parentElement) centerSelf(st, n);
+      centerContent(st, r, true);
     },
     left(st, el) {
       set(st, el, 'text-align', 'left');
@@ -797,6 +810,46 @@
       set(st, el, 'pointer-events', 'none');
     },
   };
+  // Centre an element's content. With vertical, it fills the viewport height and centres up/down too.
+  function centerContent(st, el, vertical) {
+    set(st, el, 'text-align', 'center');
+    const disp = getComputedStyle(el).display;
+    if (/grid/.test(disp)) {
+      set(st, el, 'justify-content', 'center');
+      set(st, el, 'justify-items', 'center');
+      set(st, el, 'align-content', 'center');
+    } else if (/flex/.test(disp) || vertical) {
+      if (!/flex/.test(disp)) { set(st, el, 'display', 'flex'); set(st, el, 'flex-direction', 'column'); }
+      set(st, el, 'justify-content', 'center');
+      set(st, el, 'align-items', 'center');
+    }
+    if (vertical) set(st, el, 'min-height', '100vh');
+  }
+
+  // Centre an element within its parent, whatever layout the parent uses
+  function centerSelf(st, el) {
+    const parent = el.parentElement;
+    if (!parent) return;
+    const pcs = getComputedStyle(parent);
+    if (/flex/.test(pcs.display)) {
+      if (/column/.test(pcs.flexDirection)) set(st, el, 'align-self', 'center');
+      else { set(st, el, 'margin-left', 'auto'); set(st, el, 'margin-right', 'auto'); set(st, el, 'align-self', 'center'); }
+    } else if (/grid/.test(pcs.display)) {
+      set(st, el, 'justify-self', 'center');
+      set(st, el, 'align-self', 'center');
+    } else {
+      set(st, el, 'margin-left', 'auto');
+      set(st, el, 'margin-right', 'auto');
+    }
+    // A block that already fills its parent has nowhere to move: shrink it to its content
+    const r = el.getBoundingClientRect();
+    const pr = parent.getBoundingClientRect();
+    if (getComputedStyle(el).display === 'block' && pr.width && r.width >= pr.width - 2) {
+      set(st, el, 'width', 'fit-content');
+      set(st, el, 'max-width', '100%');
+    }
+  }
+
   const HIDE_PROPS = ['opacity', 'transform', 'height', 'padding-top', 'padding-bottom', 'margin-top', 'margin-bottom', 'border-top-width', 'border-bottom-width', 'overflow', 'pointer-events'];
 
   function show(st, el) {
@@ -1147,7 +1200,7 @@
     return null;
   }
 
-  const STYLE_OK = /^(color|background(-color|-image|-size|-clip)?|opacity|font-(size|weight|family|style)|letter-spacing|line-height|text-(align|transform|decoration|shadow)|padding(-(top|right|bottom|left))?|margin(-(top|right|bottom|left))?|(row-|column-)?gap|border(-(width|style|color|radius))?|box-shadow|backdrop-filter|filter|transform|translate|scale|rotate|(max-|min-)?(width|height)|aspect-ratio|display|flex-(direction|wrap)|justify-content|align-items|grid-template-columns|order|outline|position|top|z-index|transition)$/;
+  const STYLE_OK = /^(color|background(-color|-image|-size|-clip)?|opacity|font-(size|weight|family|style)|letter-spacing|line-height|text-(align|transform|decoration|shadow)|padding(-(top|right|bottom|left))?|margin(-(top|right|bottom|left))?|(row-|column-)?gap|border(-(width|style|color|radius))?|box-shadow|backdrop-filter|filter|transform|translate|scale|rotate|(max-|min-)?(width|height)|aspect-ratio|display|flex-(direction|wrap)|justify-content|justify-items|justify-self|align-items|align-self|align-content|grid-template-columns|order|outline|position|top|z-index|transition)$/;
 
   function execOp(st, op, el) {
     if (op.op === 'show') return show(st, op.target ? el : null);
@@ -1417,6 +1470,7 @@
     { cat: 'Typography', label: 'No text shadow', ex: 'remove the text shadow', re: /\b(no text shadow|remove (?:the )?text shadow)\b/, ops: preset('no-text-shadow') },
 
     // Layout
+    { cat: 'Layout', label: 'Centered on screen', ex: 'center it on the screen', re: /\b(cent(?:er|re)(?:ed)?(?: (?:it|this|that|everything|them|the content))? (?:on|in|to|within|across)(?: the)? (?:middle of the )?(?:screen|page|viewport|window)|(?:in|to|at) the (?:very )?(?:middle|center|centre) of the (?:screen|page|viewport|window)|cent(?:er|re)(?:ed)? (?:vertically|both ways|horizontally and vertically)|dead cent(?:er|re)|middle of the screen)\b/, ops: preset('center-screen') },
     { cat: 'Layout', label: 'Centered', ex: 'center it', re: /\b(cent(?:er|re)(?:ed)?(?: (?:everything|the content|it))?|align(?:ed)? (?:to the )?(?:center|centre|middle))\b/, ops: preset('center') },
     { cat: 'Layout', label: 'Left aligned', ex: 'align it left', re: /\b(left[- ]align(?:ed)?|align(?:ed)? (?:to the )?left)\b/, ops: preset('left') },
     { cat: 'Layout', label: 'Right aligned', ex: 'align it right', re: /\b(right[- ]align(?:ed)?|align(?:ed)? (?:to the )?right)\b/, ops: preset('right') },
@@ -1598,6 +1652,7 @@
     history = history.slice(0, histIdx + 1);
     history.push(st);
     histIdx++;
+    version++;
     actions.push('style');
     log.push({ at: new Date().toISOString(), said: label });
     if (lastSpawned && st[idOf(lastSpawned)]?.['~exists']) lastTarget = lastSpawned;
@@ -1609,10 +1664,19 @@
     const last = actions.pop();
     if (last && last.built) {
       removeBuilt(last.built);
+      version++;
+      say('lv', 'Undid that build.');
+      return;
+    }
+    if (last && last.rewrite) {
+      if (last.rewrite.el.isConnected) swapContent(last.rewrite.el, last.rewrite.html);
+      version++;
+      say('lv', 'Undid that change.');
       return;
     }
     if (histIdx === 0) return toast('Nothing to undo');
     histIdx--;
+    version++;
     render(history[histIdx]);
     persist();
   }
@@ -1774,6 +1838,36 @@
     .hl.on { opacity: 1; }
     .hl span { position: absolute; top: -26px; left: -2px; background: ${ACCENT}; color: #fff; font-size: 11px; font-weight: 600;
       padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .hl.whole { border-width: 2px; box-shadow: inset 0 0 0 4px rgba(139,108,255,.12); }
+    .hl.whole span { top: 8px; left: 8px; }
+    .hv { position: fixed; pointer-events: none; z-index: 2147482998; border: 1.5px dashed rgba(139,108,255,.75); border-radius: 8px; opacity: 0; transition: opacity .12s; }
+    .hv.on { opacity: 1; }
+    .sel { flex: none; max-width: 190px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; border: 0; cursor: pointer;
+      background: rgba(139,108,255,.22); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .sel:hover { background: rgba(139,108,255,.36); }
+    .sel .dot { flex: none; width: 7px; height: 7px; border-radius: 2px; border: 1.5px solid #fff; }
+    .sel.whole .dot { border-radius: 1px; width: 9px; height: 7px; }
+    .sel-name { overflow: hidden; text-overflow: ellipsis; }
+    .hud.hands .mic { background: #e5484d; }
+    .hud.hands.heard .mic { box-shadow: 0 0 0 7px rgba(229,72,77,.35); }
+    .convo { position: fixed; left: 16px; bottom: 84px; z-index: 2147483000; width: min(340px, calc(100vw - 32px)); max-height: min(52vh, 460px);
+      display: flex; flex-direction: column; border-radius: 18px; font-size: 13px; opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+    .convo.on { opacity: 1; pointer-events: auto; transform: none; }
+    .convo header { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 14px; font-size: 12px; color: #c9c5e0; }
+    .convo header b { flex: 1; color: #fff; font-weight: 600; }
+    .convo .icon { width: 26px; height: 26px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b6785; }
+    .convo.listening .live-dot { background: #e5484d; box-shadow: 0 0 0 4px rgba(229,72,77,.25); }
+    .msgs { overflow: auto; padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; }
+    .m { line-height: 1.45; max-width: 92%; overflow-wrap: anywhere; }
+    .m.you { align-self: flex-end; background: rgba(139,108,255,.32); color: #fff; padding: 7px 11px; border-radius: 14px 14px 4px 14px; }
+    .m.you.live { background: rgba(139,108,255,.16); color: #e6defe; font-style: italic; }
+    .m.lv { align-self: flex-start; color: #dcd8f0; padding: 0 2px; }
+    .m.lv.busy::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; animation: spin .8s linear infinite; vertical-align: -1px; }
+    .m.lv.bad { color: #fecaca; }
+    .m .to { display: block; font-size: 11px; color: #9d98b8; margin-top: 2px; font-style: normal; }
+    @keyframes spin { to { transform: rotate(1turn); } }
     .shimmer { position: fixed; pointer-events: none; z-index: 2147482999; overflow: hidden; opacity: 0; transition: opacity .2s; }
     .shimmer.on { opacity: 1; }
     .shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
@@ -1784,7 +1878,7 @@
     .glass { background: rgba(22, 20, 34, .86); color: #f4f2ff; border: 1px solid rgba(255,255,255,.12);
       backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 12px 40px rgba(10, 8, 30, .35); }
     .hud { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2147483001;
-      display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 8px; width: min(620px, calc(100vw - 32px));
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 8px; width: min(760px, calc(100vw - 32px));
       border-radius: 999px; font-size: 13px; }
     .mic { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
       background: ${ACCENT}; color: #fff; transition: transform .15s, box-shadow .2s; touch-action: none; }
@@ -1876,6 +1970,7 @@
     .builder .lede { margin: 0 0 16px; color: #c9c5e0; font-size: 13px; line-height: 1.5; }
     .builder:not(.center) .b-head, .builder:not(.center) .b-chips { display: none; }
     .b-input { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); }
+    .b-talk { display: inline-flex; align-items: center; gap: 6px; }
     .b-input:focus-within { border-color: ${ACCENT}; box-shadow: 0 0 0 4px rgba(139,108,255,.2); }
     .b-text { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font-size: 15px; padding: 8px 0; }
     .b-text::placeholder { color: #9d98b8; }
@@ -1888,26 +1983,30 @@
     .b-chips .label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9d98b8; font-weight: 600; margin-bottom: 8px; }
     .b-foot { margin-top: 12px; font-size: 11px; color: #9d98b8; display: flex; gap: 12px; flex-wrap: wrap; }
     .b-status { margin-left: auto; color: #c9c5e0; }
+    @media (max-width: 640px) { .sel { max-width: 110px; } .convo { bottom: 72px; } }
     @media (max-width: 520px) { .hud { bottom: 12px; } .line .keys { display: none; } .panel, .builder { bottom: 72px; } .builder.center { padding: 20px; } }
   </style>
 
   <section class="builder glass">
     <div class="b-head">
       <h2>What are we building?</h2>
-      <p class="lede">Describe a component. Lively finds the closest match in 940 open-source components (HyperUI, Meraki UI, Flowbite) and builds it as you type.</p>
+      <p class="lede">Just talk, like you would to a chat assistant: “a landing page for a coffee shop”, “add a pricing table”, “make the heading bigger”. It builds as you speak. Click anything to talk about it; <kbd>Esc</kbd> means the whole screen.</p>
     </div>
     <div class="b-input">
       <input class="b-text" placeholder="e.g. a pricing table with three tiers" autocomplete="off" spellcheck="false">
       <button class="btn b-go">Build</button>
+      <button class="btn quiet b-talk" title="Talk hands-free: describe it and it builds as you speak">${svg('mic', 14)} Talk</button>
     </div>
     <div class="b-alts"></div>
     <div class="b-chips">
       <div class="label">Try</div>
       <div class="opts"></div>
     </div>
-    <div class="b-foot"><span>Hold <kbd>⌥</kbd> to describe it out loud</span><span><kbd>Enter</kbd> keeps it</span><span><kbd>Esc</kbd> closes</span><span class="b-status"></span></div>
+    <div class="b-foot"><span>Tap <b>Talk</b> or double-tap <kbd>⌥</kbd> for hands-free · hold <kbd>⌥</kbd> to push-to-talk</span><span><kbd>Enter</kbd> keeps it</span><span><kbd>Esc</kbd> closes</span><span class="b-status"></span></div>
   </section>
+  <div class="hv"></div>
   <div class="hl"><span></span></div>
+  <section class="convo glass"><header><span class="live-dot"></span><b>Conversation</b><button class="icon convo-close" title="Hide">${svg('close', 12)}</button></header><div class="msgs"></div></section>
   <div class="shimmer"></div>
   <div class="bubble glass"><div class="q"></div><div class="opts"></div><div class="hint">Click one, or hold ⌥ and say it</div></div>
   <div class="toast glass"></div>
@@ -1944,12 +2043,13 @@
   </section>
 
   <div class="hud glass">
-    <button class="mic" title="Hold to talk">${svg('mic', 18)}</button>
+    <button class="mic" title="Hold to talk, or tap to talk hands-free">${svg('mic', 18)}</button>
     <div class="body">
-      <div class="line"><span class="keys">Hold <kbd>⌥ Option</kbd> and talk · <kbd>/</kbd> to type · point at what to change</span></div>
+      <div class="line"><span class="keys">Click something, then hold <kbd>⌥</kbd> and talk · tap the mic to talk hands-free · <kbd>Esc</kbd> whole screen</span></div>
       <input class="typed" placeholder="Describe a change, e.g. make this bigger and glassy" hidden>
       <div class="chips"></div>
     </div>
+    <button class="sel whole" title="What you're talking about. Click anything on the page to change it; Esc for the whole screen"><span class="dot"></span><span class="sel-name">Whole screen</span></button>
     <button class="icon undo" title="Undo (⌘⌥Z)">${svg('undo')}</button>
     <button class="icon open-builder" title="Build a component">${svg('plus')}</button>
     <button class="icon open-library" title="Phrase library">${svg('library')}</button>
@@ -1958,7 +2058,8 @@
   </div>`;
   const $ = (s) => shadow.querySelector(s);
   const ui = { hl: $('.hl'), hlLabel: $('.hl span'), shimmer: $('.shimmer'), bubble: $('.bubble'), hud: $('.hud'),
-    line: $('.line'), typed: $('.typed'), chips: $('.chips'), mic: $('.mic'), toast: $('.toast') };
+    line: $('.line'), typed: $('.typed'), chips: $('.chips'), mic: $('.mic'), toast: $('.toast'),
+    hv: $('.hv'), sel: $('.sel'), selName: $('.sel-name'), convo: $('.convo'), msgs: $('.msgs') };
   const idleLine = ui.line.innerHTML;
 
   let toastTimer;
@@ -1981,24 +2082,55 @@
   let openPanel = null;
   let picking = false;
   let pinned = false; // the side panel's target stays put instead of following the pointer
-  let hoverCand = null;
-  let hoverSince = 0;
-  function frame() {
-    // With the library open, whatever the pointer rests on (for 300ms, so crossing the page to
-    // reach the panel doesn't change it) becomes the target, and the panel says what it's called
-    if (openPanel === 'library' && !S && !picking && !pinned) {
-      const cand = hovered && hovered.isConnected && !hovered.closest?.('[data-lively-ui]') ? componentize(hovered) : null;
-      if (cand !== hoverCand) { hoverCand = cand; hoverSince = performance.now(); }
-      else if (cand && cand !== lastTarget && performance.now() - hoverSince > 300) { lastTarget = cand; renderHere(); }
+  // The selection: what "this" and "it" mean. Clicking an element selects it and it stays selected
+  // until something else is clicked; Escape selects the whole screen. Speaking always acts on it.
+  const selection = () => (lastTarget && lastTarget.isConnected && !lastTarget.closest?.('[data-lively-ui]') ? lastTarget : root());
+  const isWhole = (el) => el === root() || el === document.body || el === document.documentElement;
+  function select(el, quiet) {
+    lastTarget = el && !isWhole(el) ? el : root();
+    pinned = true;
+    if (S) {
+      S.target = lastTarget;
+      S.chain = chainFrom(lastTarget);
+      S.chainIdx = 0;
+      S.key = '';
+      if (S.text) onText(S.text);
     }
-    const t = S ? S.target : picking ? hovered && !hovered.closest?.('[data-lively-ui]') && componentize(hovered) : openPanel === 'library' ? lastTarget : null;
-    ui.hl.classList.toggle('on', !!t);
-    if (t && t.isConnected) {
-      place(ui.hl, t);
-      const nm = nameOf(t);
+    renderHere();
+    renderSel();
+    if (!quiet && !REDUCED) ui.hl.animate([{ scale: '1.015' }, { scale: '1' }], { duration: 220, easing: EASE });
+  }
+  function selName(el = selection()) {
+    if (isWhole(el)) return 'the whole screen';
+    const nm = nameOf(el);
+    return `the ${nm.say}`;
+  }
+  function renderSel() {
+    const el = selection();
+    ui.selName.textContent = isWhole(el) ? 'Whole screen' : nameOf(el).say;
+    ui.sel.classList.toggle('whole', isWhole(el));
+  }
+
+  function frame() {
+    const live = S ? S.target : null;
+    const sel = picking ? null : live || selection();
+    const whole = !sel || isWhole(sel);
+    ui.hl.classList.toggle('on', !!sel);
+    ui.hl.classList.toggle('whole', whole);
+    if (sel && whole) {
+      Object.assign(ui.hl.style, { left: '6px', top: '6px', width: `${innerWidth - 12}px`, height: `${innerHeight - 12}px`, borderRadius: '14px' });
+      if (ui.hlLabel.textContent !== 'Whole screen') ui.hlLabel.textContent = 'Whole screen';
+    } else if (sel && sel.isConnected) {
+      place(ui.hl, sel);
+      const nm = nameOf(sel);
       const label = `${nm.say}${nm.kind !== nm.say && !nm.say.endsWith(nm.kind) ? ` · ${nm.kind}` : ''}`;
       if (ui.hlLabel.textContent !== label) ui.hlLabel.textContent = label;
     }
+    // A faint outline on whatever a click would select
+    const cand = hovered && hovered.isConnected && hovered !== host && !hovered.closest?.('[data-lively-ui]') ? componentize(hovered) : null;
+    const showHv = cand && cand !== sel && !isWhole(cand) && (!S || S.handsFree);
+    ui.hv.classList.toggle('on', !!showHv);
+    if (showHv) place(ui.hv, cand);
     ui.shimmer.classList.toggle('on', !!shimmerEl);
     if (shimmerEl) place(ui.shimmer, shimmerEl);
     if (ui.bubble.classList.contains('on')) positionBubble();
@@ -2089,21 +2221,21 @@
     const box = $('.here');
     if (!box || openPanel !== 'library') return;
     const el = lastTarget && lastTarget.isConnected ? lastTarget : root();
-    const nm = nameOf(el);
+    const nm = isWhole(el) ? { say: 'whole screen', kind: 'page' } : nameOf(el);
     const fxOn = [...new Set([el, ...el.querySelectorAll('[data-lv-fx]')].flatMap((n) => (n.getAttribute('data-lv-fx') || '').split(' ')).filter((t) => FX[t]))];
     const parts = [...el.children].filter(isBoxy).slice(0, 10);
     const textual = /heading|paragraph|text|button|link|label|list item/.test(nm.kind);
     const container = parts.length > 0;
     box.innerHTML = `
-      <div class="k">${pinned ? 'Pinned' : 'Pointing at'} · ${escHtml(nm.kind)}</div>
+      <div class="k">Talking about · ${escHtml(isWhole(el) ? 'whole screen' : nm.kind)}</div>
       <div class="nm">${escHtml(nm.say[0].toUpperCase() + nm.say.slice(1))}</div>
-      <div class="say">Call it <q>the ${escHtml(nm.say)}</q>${nm.kind !== 'page' ? ` or just <q>this</q> while pointing` : ''}</div>
+      <div class="say">${isWhole(el) ? 'Click anything on the page to talk about just that.' : `Call it <q>the ${escHtml(nm.say)}</q> or just <q>it</q> — it stays selected until you click something else. <kbd>Esc</kbd> for the whole screen.`}</div>
       ${fxOn.length ? `<div class="sub"><div class="k">Effects on it</div><div class="row">${fxOn.map((t) => `<button class="chip" data-unfx="${t}" title="Remove this effect">${escHtml(FX[t].label)}<b>×</b></button>`).join('')}</div>
         <div class="say">Say <q>remove the ${escHtml(FX[fxOn[0]].label.toLowerCase())}</q>, <q>make the effect stronger</q> or <q>slower</q></div></div>` : ''}
       ${parts.length ? `<div class="sub"><div class="k">Its parts</div><div class="row">${parts.map((p, i) => `<button class="chip" data-part="${i}" title="Pin this part">${escHtml(nameOf(p).say)}</button>`).join('')}</div></div>` : ''}
       <div class="sub"><div class="k">Try on it</div><div class="row">${suggestFor(nm.kind, container).map((x) => `<button class="pill" data-say="${escHtml(x.say)}" title="Click to try it"><b>${escHtml(x.label)}</b> · “${escHtml(x.say)}”</button>`).join('')}</div>
         <div class="say">${textual ? 'Say <q>change the text to …</q> to rewrite it. ' : ''}${container ? 'Say <q>add a heading that says …</q> or <q>add a button</q> to put something inside.' : 'Say <q>add a box below this</q> to add something next to it.'}</div></div>
-      <div class="row" style="margin-top:12px">${pinned ? '<button class="pill unpin">Follow the pointer</button>' : ''}<button class="pill pick">Pin an element</button>${el !== root() ? '<button class="pill" data-up="1">Select its container</button>' : ''}</div>`;
+      <div class="row" style="margin-top:12px">${!isWhole(el) ? '<button class="pill" data-up="1">Select its container</button><button class="pill" data-whole="1">Whole screen</button>' : ''}</div>`;
   }
 
   function renderLibrary() {
@@ -2340,58 +2472,201 @@
     }, 160);
   }
 
-  async function keepPreview() {
+  // A component made from scratch (no catalog match) still needs an item for the hand-off
+  const GENERATED = { id: 'generated', name: 'Generated', lib: 'AI', license: 'yours', source: null, category: 'generated', html: '' };
+
+  // Nothing in the catalog matched: an empty slot the model writes into
+  async function blankPreview(text) {
+    await ensureTailwind();
+    if (preview) return;
+    const slot = document.createElement('div');
+    slot.setAttribute('data-lv-component', 'generated');
+    slot.setAttribute('data-lv-preview', '');
+    slot.style.minHeight = '120px';
+    const { parent, before } = placement({ category: 'generated', name: text });
+    parent.insertBefore(slot, before);
+    preview = { slot, item: { ...GENERATED, name: text.slice(0, 60) }, results: [], description: text };
+    slot.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+  }
+
+  // Keep what's previewed (or find something for `text`) and have the model write the real thing
+  async function keepPreview(m, said) {
     clearTimeout(searchTimer);
-    const text = $('.b-text').value.trim() || preview?.description || '';
+    const text = (said || $('.b-text').value).trim() || preview?.description || '';
+    if (said && preview && preview.description !== said) preview.description = said;
     if (!preview && text.length >= 3) {
       const results = await search(text);
       if (results.length) await showPreview(results[0], results, text);
+      else await blankPreview(text);
     }
-    if (!preview) return toast('Describe a component first — e.g. "a pricing table"');
+    if (!preview) {
+      tell(m, 'Tell me what to build — e.g. "a pricing table with three tiers".', 'bad');
+      return toast('Describe a component first — e.g. "a pricing table"');
+    }
     const { slot, item } = preview;
     preview = null;
     slot.removeAttribute('data-lv-preview');
     const b = { el: slot, item, description: text, tailored: false };
     built.push(b);
     actions.push({ built: b });
+    version++;
     log.push({ at: new Date().toISOString(), said: `build: ${text}`, from: item.id });
-    lastTarget = slot;
+    select(slot, true);
     $('.b-text').value = '';
     $('.b-text').placeholder = 'Add another — e.g. a footer with links';
     renderAlts();
     persist();
-    tailor(b);
+    // Spoken builds put the builder away so the page has the room; typed ones keep it for the next
+    if (m && builderMode) setBuilder(null);
+    tell(m, item === GENERATED || item.id === 'generated' ? `Building ${text}…` : `Building ${text} (starting from ${item.name})…`, 'busy');
+    await tailor(b, m);
   }
 
-  // With a key, Claude rewrites the picked component to match what was described
-  let warnedNoKey = false;
-  async function tailor(b) {
-    shimmerEl = b.el;
-    $('.b-status').textContent = 'Tailoring with Claude…';
-    try {
-      const res = await fetch(`${ENDPOINT}/compose`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ description: b.description, name: b.item.name, html: b.item.html }),
-      });
-      const data = await res.json();
-      shimmerEl = null;
-      if (!res.ok) {
-        $('.b-status').textContent = '';
-        if (data.code === 'no_key') {
-          if (!warnedNoKey) toast('Built from the library as-is. Add an API key in settings and Claude will tailor components to your description.', 5000);
-          warnedNoKey = true;
-        } else toast(data.error || 'Couldn\'t tailor that one — kept the library version');
-        return;
+  // The model's HTML arrives as it's written; show it as it comes
+  function cleanHtml(raw) {
+    let h = raw.replace(/^\s*```(?:html)?\s*/i, '').replace(/\s*```\s*$/, '');
+    const err = h.indexOf('<!--lively-error');
+    if (err >= 0) h = h.slice(0, err);
+    // Drop a half-written tag at the end
+    const lt = h.lastIndexOf('<');
+    if (lt > h.lastIndexOf('>')) h = h.slice(0, lt);
+    return h;
+  }
+
+  function pageOutline() {
+    return {
+      sections: [...root().children].filter((c) => !c.closest('[data-lively-ui]') && isBoxy(c)).slice(0, 20).map((c) => nameOf(c).say),
+      built: built.filter((b) => b.el.isConnected).map((b) => b.description).slice(-10),
+    };
+  }
+
+  // Inner HTML of a slot without the wrapper div swapContent/streamInto put around it
+  function contentOf(slot) {
+    const only = slot.children.length === 1 ? slot.firstElementChild : null;
+    return (only && only.tagName === 'DIV' && !only.attributes.length ? only.innerHTML : slot.innerHTML).replace(/\sdata-lively-id="\d+"/g, '');
+  }
+
+  // Stream generated HTML into a slot. What's there stays until the new HTML has enough to show,
+  // then the new one takes over and keeps growing as the model writes.
+  async function streamInto(box, body) {
+    const res = await fetch(`${ENDPOINT}/compose`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true, page: pageOutline() }),
+    });
+    if (!res.ok || !/^text\/plain/.test(res.headers.get('content-type') || '')) {
+      const data = await res.json().catch(() => ({}));
+      throw Object.assign(new Error(data.error || 'Couldn\'t build that one'), { code: data.code });
+    }
+    await ensureTailwind();
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    const old = [...box.children];
+    const oldH = box.getBoundingClientRect().height;
+    const enough = old.length ? Math.min(600, contentOf(box).length * 0.25) : 1;
+    let raw = '';
+    let next = null;
+    let shown = '';
+    let last = 0;
+    const paint = (final) => {
+      const h = cleanHtml(raw);
+      if (h === shown || (!next && !final && h.length < enough)) return;
+      if (!next) {
+        next = document.createElement('div');
+        box.style.minHeight = `${Math.min(oldH, innerHeight)}px`;
+        for (const o of old) o.remove();
+        box.appendChild(next);
+        if (!REDUCED) next.animate([{ opacity: 0.2, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 320, easing: EASE });
       }
-      if (!b.el.isConnected) return;
-      await swapContent(b.el, data.html);
+      next.innerHTML = sanitize(h);
+      shown = h;
+    };
+    for (;;) {
+      const { done: finished, value } = await reader.read();
+      if (finished) break;
+      raw += decoder.decode(value, { stream: true });
+      if (performance.now() - last > 110) { last = performance.now(); paint(false); }
+    }
+    raw += decoder.decode();
+    const err = raw.match(/<!--lively-error (.*?)-->/);
+    if (err) {
+      let info = {};
+      try { info = JSON.parse(err[1]); } catch {}
+      if (!next) throw Object.assign(new Error(info.error || 'Couldn\'t build that one'), { code: info.code });
+    }
+    paint(true);
+    if (!cleanHtml(raw).trim()) throw new Error('The model sent back nothing — try saying it another way');
+    // Settle the height from what it was holding to what the content needs
+    await settle();
+    const from = box.getBoundingClientRect().height;
+    box.style.minHeight = '';
+    const to = box.getBoundingClientRect().height;
+    if (Math.abs(from - to) > 2 && !REDUCED) await done(box.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: DUR, easing: EASE }));
+    return cleanHtml(raw);
+  }
+
+  // With a key, the model rewrites the picked component (or writes one from scratch) to match
+  let warnedNoKey = false;
+  async function tailor(b, m) {
+    shimmerEl = b.el;
+    $('.b-status').textContent = 'Writing it…';
+    try {
+      const fromScratch = b.item.id === 'generated';
+      await streamInto(b.el, { mode: 'build', description: b.description, name: fromScratch ? null : b.item.name, html: fromScratch ? null : b.item.html });
       b.tailored = true;
-      $('.b-status').textContent = data.summary || 'Tailored';
+      version++;
+      $('.b-status').textContent = 'Built';
+      tell(m, `Built ${b.description}. Say what to change, or click part of it first.`);
       persist();
-    } catch {
-      shimmerEl = null;
+    } catch (error) {
       $('.b-status').textContent = '';
+      if (error.code === 'no_key') {
+        if (b.item.id === 'generated') {
+          removeBuilt(b);
+          const i = actions.findIndex((a) => a.built === b);
+          if (i >= 0) actions.splice(i, 1);
+          tell(m, 'Nothing in the library matched, and writing one from scratch needs an API key — add one in settings (gear).', 'bad');
+          if (openPanel !== 'settings') togglePanel('settings');
+        } else {
+          tell(m, `Built from the library (${b.item.name}). Add an API key in settings and I'll tailor it to what you said.`);
+          if (!warnedNoKey) toast('Built from the library as-is. Add an API key in settings and Lively will tailor components to your description.', 5000);
+        }
+        warnedNoKey = true;
+      } else {
+        tell(m, b.item.id === 'generated' ? error.message : `Kept the library version — ${error.message}`, 'bad');
+        if (b.item.id === 'generated') removeBuilt(b);
+      }
+    } finally {
+      shimmerEl = null;
+    }
+  }
+
+  // Change something Lively built, in words: the model rewrites that component and it rebuilds in place
+  async function rewrite(comp, target, instruction, m) {
+    const b = built.find((x) => x.el === comp);
+    const before = contentOf(comp);
+    const marked = target !== comp && comp.contains(target) ? target : null;
+    marked?.setAttribute('data-lv-selected', '');
+    const html = contentOf(comp);
+    marked?.removeAttribute('data-lv-selected');
+    shimmerEl = comp;
+    tell(m, `Changing ${selName(target)}…`, 'busy');
+    try {
+      await streamInto(comp, { mode: 'edit', instruction, html });
+      actions.push({ rewrite: { el: comp, html: before } });
+      version++;
+      const again = comp.querySelector('[data-lv-selected]');
+      for (const n of comp.querySelectorAll('[data-lv-selected]')) n.removeAttribute('data-lv-selected');
+      select(again || comp, true);
+      if (b) { b.tailored = true; (b.edits ||= []).push(instruction); }
+      log.push({ at: new Date().toISOString(), said: instruction, rewrote: comp.getAttribute('data-lv-component') });
+      tell(m, `Done — ${selName(again || comp)}`);
+      persist();
+    } catch (error) {
+      tell(m, error.code === 'no_key' ? 'Changes like that need an API key — add one in settings (gear). Styling phrases from the library still work.' : error.message, 'bad');
+      if (error.code === 'no_key' && openPanel !== 'settings') togglePanel('settings');
+    } finally {
+      shimmerEl = null;
     }
   }
 
@@ -2438,7 +2713,11 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Sessions: one push-to-talk press (or one typed line) = one utterance.
+  // Sessions: one utterance = one session. Push-to-talk (hold ⌥ or the mic) makes one.
+  // Hands-free (tap the mic, or double-tap ⌥) keeps listening and makes one per sentence,
+  // acting on each as soon as you pause, so the page builds while you keep talking.
+  // Every session acts on the selection (what you last clicked; Esc = the whole screen),
+  // unless the words name something else ("the footer").
 
   let S = null;
   let hovered = null;
@@ -2449,6 +2728,8 @@
   let voiceBroken = IS_ELECTRON || !(window.SpeechRecognition || window.webkitSpeechRecognition);
   let cloudVoice = false;
   const noVoice = () => voiceBroken && !(cloudVoice && window.MediaRecorder && navigator.mediaDevices);
+  // Bumped on every change to the page, so a session that started earlier rebuilds its preview on top
+  let version = 0;
 
   function componentize(el) {
     let n = el;
@@ -2465,24 +2746,13 @@
     return chain;
   }
 
-  function pointAt(el) {
-    if (!S || !el || el === host) return;
-    S.chain = chainFrom(el);
-    S.chainIdx = S.chain.indexOf(componentize(el));
-    S.target = S.chain[S.chainIdx] || root();
-  }
-
-  function start(mode) {
+  function start(mode, opts = {}) {
     if (S) return;
     if (mode === 'voice' && noVoice()) mode = 'type';
     closeBubble();
-    // With the builder open, everything said is a component description
-    S = { mode, target: null, locked: false, base: clone(history[histIdx]), key: '', cmds: [], text: '', regions: regions(), working: null, build: !!builderMode };
-    const under = document.elementFromPoint(mouse.x, mouse.y);
-    if (under && under !== host) pointAt(under);
-    else if (lastTarget) { S.target = lastTarget; S.chain = chainFrom(lastTarget); S.chainIdx = 0; }
-    else pointAt(hovered);
-    if (mode === 'type') S.locked = true;
+    const target = selection();
+    // The big "What are we building?" card: everything said describes a component
+    S = { mode, target, named: null, chain: chainFrom(target), chainIdx: 0, base: clone(history[histIdx]), at: version, key: '', cmds: [], text: '', regions: regions(), working: null, build: builderMode === 'center', handsFree: !!opts.handsFree, you: null };
     ui.hud.classList.add('live');
     setChips([]);
     if (mode === 'type') {
@@ -2491,15 +2761,28 @@
       ui.typed.value = '';
       ui.typed.focus();
     } else {
-      ui.line.textContent = 'Listening…';
-      listen();
+      ui.line.textContent = `Listening… about ${selName()}`;
+      if (!opts.handsFree) listen();
     }
   }
 
-  // Record while the key is held; on release, send the audio to /lively/transcribe
+  // ---------------------------------------------------------------------------
+  // Speech to text
+
+  const HALLUCINATION = /^\s*(you|thank you\.?|thanks\.?|thanks for watching!?|bye\.?|\.+|okay\.?)\s*$/i;
+  async function transcribeBlob(blob) {
+    const res = await fetch(`${ENDPOINT}/transcribe`, { method: 'POST', headers: { 'content-type': blob.type || 'audio/webm' }, body: blob });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(data.error || 'Transcription failed'), { code: data.code });
+    const text = (data.text || '').trim();
+    return HALLUCINATION.test(text) ? '' : text;
+  }
+
+  // Push-to-talk in the desktop app: record while the key is held, transcribing what's been said
+  // so far about once a second so the page moves while you talk; the final pass runs on release.
   function listenCloud() {
     const s = S;
-    const rec = { cloud: true, stop() { this.stopped = true; if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop(); else if (s.recDone) s.recDone(); } };
+    const rec = { cloud: true, stop() { this.stopped = true; clearInterval(this.tick); if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop(); else if (s.recDone) s.recDone(); } };
     s.rec = rec;
     const fail = (msg) => {
       if (S !== s) return;
@@ -2510,27 +2793,35 @@
       ui.typed.hidden = false;
       ui.typed.focus();
     };
-    navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then((stream) => {
       const chunks = [];
       const recorder = new MediaRecorder(stream);
       rec.recorder = recorder;
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      let busy = false;
+      rec.tick = setInterval(() => {
+        if (busy || !chunks.length || rec.stopped) return;
+        busy = true;
+        transcribeBlob(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }))
+          .then((text) => { if (S === s && !rec.stopped && text) onText(text); })
+          .catch(() => {})
+          .finally(() => { busy = false; });
+      }, 1100);
       recorder.onstop = async () => {
+        clearInterval(rec.tick);
         for (const t of stream.getTracks()) t.stop();
         if (!chunks.length) { if (s.recDone) s.recDone(); return; }
         ui.line.textContent = 'Transcribing…';
         try {
-          const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-          const res = await fetch(`${ENDPOINT}/transcribe`, { method: 'POST', headers: { 'content-type': blob.type }, body: blob });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Transcription failed');
-          if (S === s) onText(data.text || '');
+          const text = await transcribeBlob(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }));
+          if (S === s) onText(text);
         } catch (error) {
           toast(error.message, 4000);
+          if (error.code === 'no_key' && openPanel !== 'settings') togglePanel('settings');
         }
         if (s.recDone) s.recDone();
       };
-      recorder.start();
+      recorder.start(250);
       if (rec.stopped) recorder.stop();
     }).catch(() => fail('Microphone blocked — type your change instead'));
   }
@@ -2565,9 +2856,243 @@
     try { rec.start(); } catch { voiceBroken = true; }
   }
 
+  // ---------------------------------------------------------------------------
+  // Hands-free: talk like you would to a chat assistant. Each pause ends a sentence, which is
+  // acted on straight away while the mic keeps listening for the next one.
+
+  let talk = null;
+  let talkHelped = false;
+
+  function toggleTalk() {
+    if (talk) stopTalk();
+    else startTalk();
+  }
+
+  function startTalk() {
+    if (talk) return;
+    if (noVoice()) {
+      toast(IS_ELECTRON ? 'Add an OpenAI key in settings to talk — or press / to type' : 'Voice isn\'t supported in this browser — press / to type', 4500);
+      if (IS_ELECTRON && openPanel !== 'settings') togglePanel('settings');
+      return;
+    }
+    if (S) cancel();
+    talk = { stop() {} };
+    convoHidden = false;
+    ui.hud.classList.add('hands');
+    ui.convo.classList.add('on', 'listening');
+    ui.line.textContent = `Listening — just talk. Talking about ${selName()}.`;
+    if (!talkHelped) {
+      talkHelped = true;
+      say('lv', 'I\'m listening. Describe what to build or change and I\'ll do it as you go. Click anything to talk about it, Esc for the whole screen. Tap the mic to stop.');
+    }
+    if (voiceBroken) talkCloud(talk);
+    else talkBrowser(talk);
+  }
+
+  function stopTalk() {
+    const t = talk;
+    if (!t) return;
+    talk = null;
+    try { t.stop(); } catch {}
+    ui.hud.classList.remove('hands', 'heard');
+    ui.convo.classList.remove('listening');
+    if (S && S.handsFree) {
+      if (S.text.trim()) finish(S);
+      else cancel();
+    }
+    reset();
+  }
+
+  function heard(text) {
+    if (!text) return;
+    if (!S) start('voice', { handsFree: true });
+    if (!S || !S.handsFree) return;
+    onText(text);
+  }
+
+  function sentenceDone() {
+    if (S && S.handsFree) finish(S);
+  }
+
+  // Chrome: one continuous recogniser; a result marked final means you paused
+  function talkBrowser(t) {
+    const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null;
+    let from = 0;
+    const boot = () => {
+      if (talk !== t) return;
+      rec = new Rec();
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = navigator.language || 'en-US';
+      from = 0;
+      rec.onresult = (e) => {
+        if (talk !== t) return;
+        let text = '';
+        let final = true;
+        for (let i = from; i < e.results.length; i++) {
+          text += e.results[i][0].transcript;
+          if (!e.results[i].isFinal) final = false;
+        }
+        ui.hud.classList.toggle('heard', !final);
+        heard(text.trim());
+        if (final) { from = e.results.length; sentenceDone(); }
+      };
+      rec.onerror = (e) => {
+        if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) {
+          voiceBroken = true;
+          toast(e.error === 'not-allowed' ? 'Microphone blocked — allow it in the browser to talk' : 'Voice isn\'t available here — press / to type', 4000);
+          stopTalk();
+        }
+      };
+      // Chrome stops after a while on its own: keep going until the mic is turned off
+      rec.onend = () => { if (talk === t) { sentenceDone(); setTimeout(boot, 150); } };
+      try { rec.start(); } catch { setTimeout(boot, 400); }
+    };
+    t.stop = () => { try { rec && rec.stop(); } catch {} };
+    boot();
+  }
+
+  // Desktop app: record continuously, find sentences by loudness, transcribe each with OpenAI
+  // (and the part said so far, about once a second, so the page follows along while you talk)
+  async function talkCloud(t) {
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    } catch {
+      toast('Microphone blocked — allow Lively to use the microphone in System Settings › Privacy', 5000);
+      stopTalk();
+      return;
+    }
+    if (talk !== t) { for (const tr of stream.getTracks()) tr.stop(); return; }
+    const ctx = new AudioContext();
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    let floor = 0.004;
+    let speaking = false;
+    let voiced = 0;
+    let quiet = 0;
+    let recorder = null;
+    let chunks = [];
+    let startedAt = 0;
+    let lastInterim = 0;
+    let busy = false;
+    let finals = Promise.resolve();
+    let seq = 0;
+    let pending = 0; // sentences still being transcribed: the next one waits its turn
+    const fresh = () => {
+      chunks = [];
+      const mine = chunks;
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = (e) => { if (e.data.size) mine.push(e.data); };
+      recorder.start(250);
+      startedAt = performance.now();
+    };
+    fresh();
+    const STEP = 50;
+    const tick = setInterval(() => {
+      if (talk !== t) return;
+      analyser.getFloatTimeDomainData(buf);
+      let sum = 0;
+      for (const v of buf) sum += v * v;
+      const rms = Math.sqrt(sum / buf.length);
+      if (!speaking) floor = floor * 0.97 + Math.min(rms, 0.03) * 0.03;
+      const loud = rms > Math.max(0.01, floor * 2.6);
+      if (loud) {
+        voiced += STEP;
+        quiet = 0;
+        if (!speaking && voiced >= 150) { speaking = true; ui.hud.classList.add('heard'); }
+      } else {
+        quiet += STEP;
+        if (!speaking) voiced = Math.max(0, voiced - STEP / 2);
+      }
+      const now = performance.now();
+      if (speaking && quiet >= 750) {
+        // A pause: this sentence is done. Transcribe it properly, in order, and act on it.
+        speaking = false;
+        voiced = 0;
+        ui.hud.classList.remove('heard');
+        const r = recorder;
+        const mine = chunks;
+        const type = r.mimeType || 'audio/webm';
+        const my = ++seq;
+        const stopped = new Promise((res) => { r.onstop = res; });
+        pending++;
+        r.stop();
+        fresh();
+        finals = finals.then(async () => {
+          await stopped;
+          if (talk !== t) return;
+          ui.line.textContent = 'Got it…';
+          try {
+            const text = await transcribeBlob(new Blob(mine, { type }));
+            if (talk !== t) return;
+            if (text) heard(text);
+          } catch (error) {
+            toast(error.message, 4000);
+            if (error.code === 'no_key') { stopTalk(); if (openPanel !== 'settings') togglePanel('settings'); return; }
+          }
+          sentenceDone();
+        }).finally(() => { pending--; });
+      } else if (!speaking && now - startedAt > 8000) {
+        // Long silence: start a fresh recording so silence isn't sent along with the next sentence
+        recorder.onstop = null;
+        try { recorder.stop(); } catch {}
+        fresh();
+      } else if (speaking && !busy && !pending && now - lastInterim > 1100 && chunks.length > 1) {
+        lastInterim = now;
+        busy = true;
+        const my = seq;
+        transcribeBlob(new Blob(chunks, { type: recorder.mimeType || 'audio/webm' }))
+          .then((text) => { if (talk === t && my === seq && speaking && !pending) heard(text); })
+          .catch(() => {})
+          .finally(() => { busy = false; });
+      }
+    }, STEP);
+    t.stop = () => {
+      clearInterval(tick);
+      try { recorder.onstop = null; recorder.stop(); } catch {}
+      for (const tr of stream.getTracks()) tr.stop();
+      ctx.close().catch(() => {});
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // The conversation: what you said, and what Lively did about it
+
+  let convoHidden = false;
+  function say(who, text, cls = '') {
+    const m = document.createElement('div');
+    m.className = `m ${who} ${cls}`.trim();
+    m.textContent = text;
+    ui.msgs.append(m);
+    while (ui.msgs.children.length > 60) ui.msgs.firstElementChild.remove();
+    if (!convoHidden) ui.convo.classList.add('on');
+    ui.msgs.scrollTop = ui.msgs.scrollHeight;
+    return m;
+  }
+  function tell(m, text, cls = '') {
+    if (!m) return;
+    m.className = `m lv ${cls}`.trim();
+    m.textContent = text;
+    ui.msgs.scrollTop = ui.msgs.scrollHeight;
+  }
+  function youSaid(s, text, done) {
+    if (!s.you) s.you = say('you', text, 'live');
+    s.you.textContent = text;
+    s.you.classList.toggle('live', !done);
+    ui.msgs.scrollTop = ui.msgs.scrollHeight;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Live preview while talking
+
   function onText(text) {
     S.text = text;
     if (S.mode === 'voice') ui.line.textContent = text || 'Listening…';
+    if (text.trim()) youSaid(S, text, false);
 
     // Answering an open question by voice
     if (bubbleOpts.length) {
@@ -2581,6 +3106,8 @@
       describeLive(text);
       return;
     }
+    // Something else changed the page since this session started (an earlier sentence finished): build on that
+    if (S.at !== version) { S.base = clone(history[histIdx]); S.at = version; S.key = ''; }
     // "Add a pricing section…" builds a component instead of restyling one
     const wants = text.match(BUILD_RE);
     if (wants && BUILD_NOUNS.test(wants[1]) && !INSERT_RE.test(text)) {
@@ -2593,13 +3120,20 @@
     S.building = null;
 
     const { cmds, named } = parseFor(text, S.regions);
-    const target = named || S.target;
-    const key = JSON.stringify(cmds) + (target ? idOf(target) : '');
+    S.named = named && !isWhole(named) ? named : named ? root() : null;
+    const target = S.named || selection();
+    S.target = target;
+    // On an empty page, anything that isn't an edit describes what to build
+    if (!cmds.length && isEmptyPage() && text.trim().length > 6) {
+      S.building = text.trim();
+      setChips([{ label: 'Build' }]);
+      describeLive(text.trim());
+      return;
+    }
+    const key = JSON.stringify(cmds) + idOf(target);
     if (key === S.key) return;
     S.key = key;
     S.cmds = cmds;
-    if (named) { S.target = named; S.chain = chainFrom(named); S.chainIdx = 0; }
-    if (cmds.length) S.locked = true;
     setChips(cmds);
     S.working = build(S.base, cmds, target, S.regions);
     render(S.working);
@@ -2615,7 +3149,7 @@
         try { s.rec.stop(); } catch { resolve(); }
       });
     }
-    finish(s);
+    if (S === s) finish(s);
   }
 
   function reset() {
@@ -2623,49 +3157,68 @@
     ui.hud.classList.remove('live');
     ui.typed.hidden = true;
     ui.line.hidden = false;
-    ui.line.innerHTML = idleLine;
+    if (talk) ui.line.textContent = `Listening — talking about ${selName()}`;
+    else ui.line.innerHTML = idleLine;
   }
 
   function cancel() {
     if (!S) return;
+    const s = S;
     render(history[histIdx]);
+    if (s.you) s.you.remove();
     reset();
   }
 
+  // ---------------------------------------------------------------------------
+  // Acting on what was said. Sentences queue up and run in order, so "build a pricing table"
+  // then "make it blue" turns the new table blue, even though the table took a moment to write.
+
+  let work = Promise.resolve();
+  const queue = (job) => (work = work.then(job).catch((error) => console.error('[lively]', error)));
+  const CANCEL_RE = /^\s*(never ?mind|cancel( that)?|forget (it|that)|scratch that|stop)[.!]?\s*$/i;
+
   function finish(s) {
     const text = s.text.trim();
-    const target = s.target;
-    const cmds = s.cmds;
-    const base = s.base;
-    const regionList = s.regions;
     reset();
+    if (s.answered != null) { if (s.you) s.you.classList.remove('live'); return pickOption(s.answered); }
+    if (!text) { render(history[histIdx]); if (s.you) s.you.remove(); return; }
+    youSaid(s, text, true);
+    if (CANCEL_RE.test(text)) { render(history[histIdx]); say('lv', 'Okay, ignored that.'); return; }
+    const m = say('lv', 'On it…', 'busy');
+    queue(() => act(s, text, m));
+  }
 
-    if (s.answered != null) return pickOption(s.answered);
-    if (s.build) { if (text) keepPreview(); return; }
-    if (s.building) {
-      $('.b-text').value = s.building;
-      keepPreview();
-      return;
-    }
-    if (!text) return render(history[histIdx]);
-    if (target) lastTarget = target;
-    if (openPanel === 'library') renderLibrary();
+  async function act(s, text, m) {
+    const { cmds, regions: regionList } = s;
+    if (s.build) { $('.b-text').value = text; return keepPreview(m, text); }
+    if (s.building) { $('.b-text').value = s.building; return keepPreview(m, s.building); }
+    // "this" is whatever is selected now, after earlier sentences finished (a new component, say)
+    const target = s.named && s.named.isConnected ? s.named : selection();
+    if (s.named && s.named !== root()) select(s.named, true);
     if (cmds.some((c) => c.meta === 'replay')) replay();
-    if (cmds.length && cmds.every((c) => c.meta === 'replay')) return;
+    if (cmds.length && cmds.every((c) => c.meta === 'replay')) return tell(m, 'Replayed the animations.');
 
     if (cmds.some((c) => c.ops?.some((o) => o.op === 'lib'))) {
       const { rest } = takeLibs(cmds);
-      if (!rest.length) { log.push({ at: new Date().toISOString(), said: text }); return; }
+      if (!rest.length) { log.push({ at: new Date().toISOString(), said: text }); return tell(m, 'Loaded it.'); }
       cmds.splice(0, cmds.length, ...rest);
     }
     if (cmds.length) {
-      const needsTarget = cmds.some((c) => c.ops && c.ops.some((o) => o.op !== 'show' && !o.target));
-      if (needsTarget && !target) return askWhere(base, cmds, regionList, text);
+      const base = clone(history[histIdx]);
       commit(build(base, cmds, target, regionList), text);
-      maybeClarify(base, cmds, target, regionList, text);
+      if (openPanel === 'library') renderLibrary();
+      const labels = [...new Set(cmds.map((c) => c.label))].join(', ');
+      tell(m, `${labels} — ${selName(target)}`);
+      maybeClarify(base, cmds, target, regionList);
       return;
     }
-    llm(text, base, target, regionList);
+    // Nothing the library knows. Inside something Lively built: rewrite that component.
+    const comp = target.closest?.('[data-lv-component]');
+    if (comp && !comp.hasAttribute('data-lv-preview')) return rewrite(comp, target, text, m);
+    // An empty page, or asking for a new thing: build it
+    const wants = text.match(BUILD_RE);
+    if (isEmptyPage() || (wants && BUILD_NOUNS.test(wants[1]))) return keepPreview(m, wants ? wants[1] : text);
+    return llm(text, target, regionList, m);
   }
 
   // "Make the page bigger" — bigger how? Apply the default, then offer alternatives.
@@ -2676,6 +3229,7 @@
     const remode = (mode) => cmds.map((c) => ({ ...c, ops: c.ops?.map((o) => (o.op === 'scale' && o.mode === 'all' ? { ...o, mode } : o)) }));
     const redo = (mode) => () => {
       history[histIdx] = build(base, remode(mode), target, regionList);
+      version++;
       render(history[histIdx]);
       persist();
     };
@@ -2688,17 +3242,6 @@
     setTimeout(() => { if (bubbleOpts[0]?.label === 'Everything') closeBubble(); }, 8000);
   }
 
-  function askWhere(base, cmds, regionList, text) {
-    const seen = new Set();
-    const opts = [];
-    for (const r of [...regionList].reverse()) {
-      if (seen.has(r.el) || opts.length >= 6) continue;
-      seen.add(r.el);
-      opts.push({ label: r.name, pick: () => { lastTarget = r.el; commit(build(base, cmds, r.el, regionList), text); } });
-    }
-    ask('Which part should change? Point at it while you talk, or pick one:', opts, null);
-  }
-
   // ---------------------------------------------------------------------------
   // LLM fallback: same operations, just a smarter parser.
 
@@ -2708,11 +3251,12 @@
     const styles = {};
     for (const p of ['display', 'background-color', 'background-image', 'color', 'font-size', 'font-weight', 'font-family', 'padding', 'border-radius', 'border', 'box-shadow', 'backdrop-filter', 'filter', 'max-width', 'grid-template-columns', 'flex-direction', 'animation-name']) styles[p] = cs.getPropertyValue(p);
     const effects = [...new Set([el, ...el.querySelectorAll('[data-lv-fx]')].flatMap((n) => (n.getAttribute('data-lv-fx') || '').split(' ')).filter((t) => FX[t]))].map((t) => `${t} (${FX[t].label})`);
-    return { name: nameOf(el).say, effects, tag: el.tagName.toLowerCase(), classes: [...el.classList].join(' '), text: (el.innerText || '').trim().slice(0, 140), children: el.children.length, hover: el.getAttribute('data-lv-hover') || null, styles };
+    return { name: isWhole(el) ? 'the whole screen' : nameOf(el).say, effects, tag: el.tagName.toLowerCase(), classes: [...el.classList].join(' '), text: (el.innerText || '').trim().slice(0, 140), children: el.children.length, hover: el.getAttribute('data-lv-hover') || null, styles };
   }
 
-  async function llm(text, base, target, regionList) {
+  async function llm(text, target, regionList, m) {
     shimmerEl = target || root();
+    tell(m, `Thinking about ${selName(target)}…`, 'busy');
     const toOps = (ops) => [{ label: text, ops: ops || [] }];
     try {
       const res = await fetch(`${ENDPOINT}/intent`, {
@@ -2728,22 +3272,29 @@
       const data = await res.json();
       shimmerEl = null;
       if (!res.ok) {
+        tell(m, data.error || 'Couldn\'t reach the Lively server', 'bad');
         toast(data.error || 'Couldn\'t reach the Lively server', 5000);
         if (data.code === 'no_key' && openPanel !== 'settings') togglePanel('settings');
         return;
       }
-      if (data.note) toast(data.note, 4000);
       if (data.clarify && data.clarify.options?.length) {
+        tell(m, data.clarify.question);
         return ask(data.clarify.question, data.clarify.options.map((o) => ({
           label: o.label,
-          pick: () => commit(build(base, toOps(o.ops), target || root(), regionList), `${text} → ${o.label}`),
+          pick: () => { commit(build(clone(history[histIdx]), toOps(o.ops), target || root(), regionList), `${text} → ${o.label}`); say('lv', `${o.label} — ${selName(target)}`); },
         })), target);
       }
-      if (data.ops?.length) commit(build(base, toOps(data.ops), target || root(), regionList), text);
-      else if (!data.note) toast('Not sure what to change — try pointing at it and being more specific');
+      if (data.ops?.length) {
+        commit(build(clone(history[histIdx]), toOps(data.ops), target || root(), regionList), text);
+        tell(m, `${data.note ? `${data.note} ` : ''}Done — ${selName(target)}`);
+        return;
+      }
+      // Needs a whole component: build one instead
+      if (data.note && /component|builder|section|multi-part/i.test(data.note)) return keepPreview(m, text);
+      tell(m, data.note || 'Not sure what to change — click the thing you mean and say it another way.', data.note ? '' : 'bad');
     } catch {
       shimmerEl = null;
-      toast('Couldn\'t reach the Lively server for that one — library phrases still work');
+      tell(m, 'Couldn\'t reach the Lively server for that one — library phrases still work.', 'bad');
     }
   }
 
@@ -2752,9 +3303,8 @@
 
   addEventListener('mousemove', (e) => {
     mouse = { x: e.clientX, y: e.clientY };
-    if (e.target === host) return;
+    if (e.target === host) { hovered = null; return; }
     hovered = e.target;
-    if (S && !S.locked) pointAt(hovered);
   }, { passive: true });
 
   // Focus inside the shadow root shows up as the host, so look through it
@@ -2765,61 +3315,107 @@
   }
   const editable = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
+  // ⌥: hold to talk; tap it twice to talk hands-free (tap twice again to stop)
+  let altDownAt = 0;
+  let altTapAt = 0;
   addEventListener('keydown', (e) => {
-    const typing = editable(deepActive());
-    if (e.key === 'Alt' && !e.repeat && !S && !typing) { e.preventDefault(); start('voice'); return; }
+    const active = deepActive();
+    const typing = editable(active);
+    if (e.key === 'Alt' && !e.repeat && !typing) {
+      e.preventDefault();
+      const now = performance.now();
+      if (altTapAt && now - altTapAt < 400) {
+        altTapAt = 0;
+        if (S && !S.handsFree) cancel();
+        toggleTalk();
+        return;
+      }
+      altDownAt = now;
+      if (!S && !talk) start('voice');
+      return;
+    }
     if (e.key === '/' && !S && !typing) {
       e.preventDefault();
       if (builderMode) $('.b-text').focus();
       else start('type');
       return;
     }
-    if (S && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && S.chain) {
+    if (S && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && S.chain && !typing) {
       e.preventDefault();
       S.chainIdx = Math.max(0, Math.min(S.chain.length - 1, S.chainIdx + (e.key === 'ArrowUp' ? 1 : -1)));
-      S.target = S.chain[S.chainIdx];
-      S.locked = true;
-      S.key = '';
-      if (S.text) onText(S.text);
+      select(S.chain[S.chainIdx], true);
     }
+    // Escape: talk about the whole screen
     if (e.key === 'Escape') {
-      if (S) cancel();
-      else if (picking) { picking = false; toast('Pick cancelled'); }
-      else if (openPanel) togglePanel(openPanel);
-      else if (builderMode) closeBuilder();
+      if (active === ui.typed && S) { cancel(); return; }
+      if (picking) { picking = false; return; }
+      if (bubbleOpts.length) { closeBubble(); return; }
+      if (!isWhole(selection())) { select(root()); toast('Talking about the whole screen', 1600); return; }
+      if (openPanel) togglePanel(openPanel);
+      else if (builderMode === 'docked') closeBuilder();
     }
     if (!S && (e.metaKey || e.ctrlKey) && e.altKey && e.code === 'KeyZ') { e.preventDefault(); undo(); }
   }, true);
 
   addEventListener('keyup', (e) => {
-    if (e.key === 'Alt' && S && S.mode === 'voice') end();
+    if (e.key !== 'Alt') return;
+    const held = performance.now() - altDownAt;
+    altTapAt = held < 260 ? performance.now() : 0;
+    if (S && S.mode === 'voice' && !S.handsFree) {
+      // A quick tap isn't speech: drop it quietly (it may be the first half of a double tap)
+      if (held < 260 && !S.text) cancel();
+      else end();
+    }
   }, true);
-  addEventListener('blur', () => { if (S && S.mode === 'voice') end(); });
+  addEventListener('blur', () => { if (S && S.mode === 'voice' && !S.handsFree) end(); });
 
-  // Picking an element from the library panel: the next click selects instead of acting
+  // Clicking selects. The selection stays until something else is clicked (Esc = whole screen).
+  // Hold ⌘ (Ctrl) to click through and use the page itself.
   addEventListener('click', (e) => {
-    if (!picking || e.target === host) return;
+    if (e.target === host || e.target.closest?.('[data-lively-ui]')) return;
+    if (e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     e.stopPropagation();
     picking = false;
-    lastTarget = componentize(e.target);
-    pinned = true;
-    renderLibrary();
+    select(componentize(e.target));
   }, true);
+  // Double-click selects what holds the selection
+  addEventListener('dblclick', (e) => {
+    if (e.target === host || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const sel = selection();
+    if (!isWhole(sel)) select(componentize(sel.parentElement || sel));
+  }, true);
+  // Links and submit buttons would act on mousedown-then-click; the click handler above stops them
 
   ui.typed.addEventListener('input', () => S && onText(ui.typed.value));
   ui.typed.addEventListener('keydown', (e) => {
     e.stopPropagation();
     if (e.key === 'Enter') { e.preventDefault(); end(); }
+    if (e.key === 'Escape') { e.preventDefault(); cancel(); }
   });
   ui.typed.addEventListener('blur', () => setTimeout(() => { if (S && S.mode === 'type' && !ui.typed.value.trim()) cancel(); }, 150));
 
+  // The mic: hold to talk, tap to go hands-free (tap again to stop)
+  let micDownAt = 0;
+  let micWasTalking = false;
   ui.mic.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    if (S) return;
-    start(noVoice() ? 'type' : 'voice');
+    micDownAt = performance.now();
+    micWasTalking = !!talk;
+    if (talk || S) return;
+    if (noVoice()) return start('type');
+    start('voice');
   });
-  ui.mic.addEventListener('pointerup', () => { if (S && S.mode === 'voice') end(); });
+  ui.mic.addEventListener('pointerup', () => {
+    const held = performance.now() - micDownAt;
+    if (micWasTalking) return stopTalk();
+    if (S && S.mode === 'voice' && !S.handsFree) {
+      if (held < 260 && !S.text) { cancel(); startTalk(); } else end();
+    }
+  });
+  ui.sel.addEventListener('click', () => togglePanel('library'));
+  $('.convo-close').addEventListener('click', () => { convoHidden = true; ui.convo.classList.remove('on'); });
   $('.undo').addEventListener('click', undo);
   $('.open-library').addEventListener('click', () => togglePanel('library'));
   $('.open-settings').addEventListener('click', () => togglePanel('settings'));
@@ -2828,13 +3424,12 @@
   $('.here').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const el = lastTarget && lastTarget.isConnected ? lastTarget : root();
+    const el = selection();
     if (b.dataset.say) { if (!apply(b.dataset.say, el)) toast('Nothing to change there'); renderLibrary(); }
     else if (b.dataset.unfx) { commit(build(history[histIdx], [{ label: `Remove ${FX[b.dataset.unfx].label}`, ops: [{ op: 'unfx', name: b.dataset.unfx }] }], el, regions()), `remove ${b.dataset.unfx}`); renderHere(); }
-    else if (b.dataset.part) { lastTarget = [...el.children].filter(isBoxy)[+b.dataset.part]; pinned = true; renderHere(); }
-    else if (b.dataset.up) { lastTarget = componentize(el.parentElement || el); pinned = true; renderHere(); }
-    else if (b.classList.contains('pick')) { picking = true; toast('Click anything on the page to pin it'); }
-    else if (b.classList.contains('unpin')) { pinned = false; renderHere(); }
+    else if (b.dataset.part) select([...el.children].filter(isBoxy)[+b.dataset.part]);
+    else if (b.dataset.up) select(componentize(el.parentElement || el));
+    else if (b.dataset.whole) select(root());
   });
   try { if (localStorage.getItem('lively:library') !== '0' && !isEmptyPage()) togglePanel('library', false); } catch {}
   $('.copy').addEventListener('click', async () => {
@@ -2858,7 +3453,8 @@
   });
   $('.remove').addEventListener('click', () => loadSettings({ removeKey: true }));
   $('.open-builder').addEventListener('click', () => (builderMode ? closeBuilder() : setBuilder('docked')));
-  $('.b-go').addEventListener('click', keepPreview);
+  $('.b-go').addEventListener('click', () => keepPreview());
+  $('.b-talk').addEventListener('click', () => { setBuilder(null); startTalk(); });
   $('.b-text').addEventListener('input', () => describeLive($('.b-text').value));
   $('.b-text').addEventListener('keydown', (e) => {
     e.stopPropagation();
@@ -2872,8 +3468,10 @@
     document.head.appendChild(pageStyle);
     document.body.appendChild(host);
     loadComponents();
+    renderSel();
     if (isEmptyPage()) { setBuilder('center'); ensureTailwind(); }
-    else loadSettings().then(() => { if (noVoice()) toast(IS_ELECTRON ? 'Add an OpenAI key in settings to talk — or press / to type changes' : 'Voice isn\'t supported here — press / to type changes', 4000); });
+    // Voice needs to know whether the server can transcribe (the desktop app), on every page
+    loadSettings().then(() => { if (noVoice() && !isEmptyPage()) toast(IS_ELECTRON ? 'Add an OpenAI key in settings to talk — or press / to type changes' : 'Voice isn\'t supported here — press / to type changes', 4000); });
   });
 
   // ---------------------------------------------------------------------------
