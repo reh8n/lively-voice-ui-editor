@@ -54,3 +54,8 @@ Branch: `feat/library-app` (git repo created 2026-11-29; nothing pushed, no remo
 ## How to verify
 - `npm run dev` then open http://localhost:4400/hub/ (Library) and http://localhost:4400/new.html (Live build).
 - `npm run app` runs the desktop app from source.
+
+## Windows installers (2026-12-07, branch `feat/windows-build`)
+- Done: `./scripts/build-win.sh` builds NSIS installers (x64, arm64, combined) into `~/build-out/lively-win`. Needs `brew install makensis` (no Rosetta on this Mac). Uploaded to the v0.2.0 GitHub release.
+- Not verified: install/run on real Windows, mic, self-update (updater only handles the mac zip; on Windows it falls back to opening the release page). Installers are unsigned, so SmartScreen will warn.
+- Next: test on a Windows machine; merge branch to main.
