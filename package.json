@@ -9,7 +9,8 @@
     "dev": "node server.js demo",
     "app": "electron .",
     "designs": "node tools/build-designs.mjs",
-    "dist": "electron-builder --mac dmg zip --arm64 --config.directories.output=$HOME/build-out/lively"
+    "dist": "electron-builder --mac dmg zip --arm64 --config.directories.output=$HOME/build-out/lively",
+    "dist:win": "electron-builder --win nsis --x64 --arm64 --config.directories.output=$HOME/build-out/lively-win"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.3.0"
@@ -68,6 +69,23 @@
     },
     "dmg": {
       "title": "Lively ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Lively-Setup-${version}-${arch}.${ext}"
     }
   }
 }
